@@ -1,4 +1,4 @@
-# Data Engineering Accelerator v0.5.0
+# Data Engineering Accelerator
 
 **Cloud-neutral factory · Codex + Claude Code · Spec-Driven Agentic SDLC**
 
