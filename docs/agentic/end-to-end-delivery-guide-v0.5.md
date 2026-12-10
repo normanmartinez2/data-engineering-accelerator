@@ -1618,3 +1618,7 @@ Consulta `VALIDATION.md` y `docs/agentic/validation-v0.5.md` para resultados rea
 ## Conclusión
 
 Selecciona cloud y plataforma en la inicialización, confirma arquitectura en G2 y trabaja en un único repo con Codex o Claude Code, artefactos trazables y revisiones humanas. La lógica de negocio no depende de la nube; la infraestructura, catálogo, semántica de persistencia, release y seguridad deben validarse de forma independiente. No sustituir pruebas reales por una estructura generada. El próximo paso en un cliente real es G0, no despliegue.
+
+## Repositorio publicado
+
+La solución (Data Engineering Accelerator v0.5.0) fue subida al repositorio https://github.com/normanmartinez2/data-engineering-accelerator (rama `main`, commit inicial). Esto registra la publicación del código fuente; no implica aprobación de gates ni despliegue en ningún cloud.
