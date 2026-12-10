@@ -1,0 +1,7 @@
+customer_id,email,country,updated_at
+C001, ALICE@EXAMPLE.COM ,ES,2026-01-01T10:00:00Z
+C001,alice.new@example.com,ES,2026-01-02T10:00:00Z
+C002,bob@example.com,UY,2026-01-01T10:00:00Z
+C003,invalid,ES,2026-01-01T10:00:00Z
+,missing@example.com,ES,2026-01-01T10:00:00Z
+C004,carol@example.com,ES,2026-01-01T10:00:00Z

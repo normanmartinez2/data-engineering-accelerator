@@ -1,0 +1,6 @@
+name = "data-engineer"
+description = "Implement portable data transformations and active-profile integration"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read docs/agentic/roles/data-engineer.md and follow it. Read dataset contracts and scoped AGENTS.md. Implement deterministic, testable transformations and quality handling. Do not modify identity or permissions.
+"""

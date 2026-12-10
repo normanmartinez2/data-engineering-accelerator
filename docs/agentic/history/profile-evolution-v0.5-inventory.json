@@ -1,0 +1,2501 @@
+{
+  "baseline": "v0.4-full",
+  "baseline_count": 321,
+  "counts": {
+    "modified": 92,
+    "moved-unchanged": 55,
+    "unchanged": 170,
+    "moved-modified": 4
+  },
+  "missing": 0,
+  "new_files_excluding_inventory": 59,
+  "final_files": 381,
+  "original_files": [
+    {
+      "original": ".agents/skills/analyze-dependencies/SKILL.md",
+      "current": ".agents/skills/analyze-dependencies/SKILL.md",
+      "status": "modified",
+      "original_sha256": "f7fb17a98a4c8a7cd2431946dcd72ebe23f6557592922640538fa0640d07822f",
+      "current_sha256": "59d1d94a996f1df2e532e48aa54ef1234a85d79fc5be7691aafb2e453e41bc4d"
+    },
+    {
+      "original": ".agents/skills/analyze-source-system/SKILL.md",
+      "current": ".agents/skills/analyze-source-system/SKILL.md",
+      "status": "modified",
+      "original_sha256": "36c271a7279a010c721971782b7073f9d9ca821eff517b36c64a5a49af2cad10",
+      "current_sha256": "33314835c9796c07acf7bf0ea96a8e08e38ff17b1c542879ae25787e247f6b5d"
+    },
+    {
+      "original": ".agents/skills/architecture-review/SKILL.md",
+      "current": ".agents/skills/architecture-review/SKILL.md",
+      "status": "modified",
+      "original_sha256": "fac919d79501e70a8e61f19e54c286811231295ed238c377cc08d2aa736faf6a",
+      "current_sha256": "0126bf8b30be5cdb090e67af7bae782473d1387d81ab61fdfd652cbb9f4fcd4c"
+    },
+    {
+      "original": ".agents/skills/create-adr/SKILL.md",
+      "current": ".agents/skills/create-adr/SKILL.md",
+      "status": "modified",
+      "original_sha256": "e046ac7c58f3fb96a955823ed2e1fd912cf6a07c5f64b8d868fe2f527ff1d1e3",
+      "current_sha256": "568410754c09c5eaf7e701ea5df49d8a49d8650b9ddb27a1db1e97d620322164"
+    },
+    {
+      "original": ".agents/skills/create-data-contract/SKILL.md",
+      "current": ".agents/skills/create-data-contract/SKILL.md",
+      "status": "modified",
+      "original_sha256": "85873b18acb0578513c47a122c51fb675cab570946c6a0acc2ab50b3e747919a",
+      "current_sha256": "541cf86b3ad3299131d1ef8be249a328d5e3d10e9545fbec6759e8b5d980440f"
+    },
+    {
+      "original": ".agents/skills/create-data-pipeline/SKILL.md",
+      "current": ".agents/skills/create-data-pipeline/SKILL.md",
+      "status": "modified",
+      "original_sha256": "8cf7697bd7b5666294cead7f89929e3f35d38699a0acfb4b3385ee632a4b1929",
+      "current_sha256": "c2506e7aa6808621f067c9d203e2a8e58658ed84104cf3695995cbd424ced5b9"
+    },
+    {
+      "original": ".agents/skills/create-exploration-notebook/SKILL.md",
+      "current": ".agents/skills/create-exploration-notebook/SKILL.md",
+      "status": "modified",
+      "original_sha256": "eef472d0d5e7653d23d7e4ad1e1b4aa1eb4a224703909cc4a7da7c8230271021",
+      "current_sha256": "19ed2510b33e5640f3658fe0575f8ff550a937164591277b4c97ac43d1926f4e"
+    },
+    {
+      "original": ".agents/skills/create-exploration-notebook/references/practice.md",
+      "current": ".agents/skills/create-exploration-notebook/references/practice.md",
+      "status": "modified",
+      "original_sha256": "f46479c3828bf905d6b07f6e370dfdbba8c78219ab489fd9db11047310efb8bd",
+      "current_sha256": "0472d9da312edd0b93ae603ed79f8f276fedd1cd6e6505d6276bba2a079cf042"
+    },
+    {
+      "original": ".agents/skills/create-glue-job/SKILL.md",
+      "current": "profiles/aws-glue/assets/.agents/skills/create-glue-job/SKILL.md",
+      "status": "moved-unchanged",
+      "original_sha256": "8fa0d3df802315ca208f0d31d8a55b316ab552f081e82f40829553a79dd65ea3",
+      "current_sha256": "8fa0d3df802315ca208f0d31d8a55b316ab552f081e82f40829553a79dd65ea3"
+    },
+    {
+      "original": ".agents/skills/create-implementation-plan/SKILL.md",
+      "current": ".agents/skills/create-implementation-plan/SKILL.md",
+      "status": "modified",
+      "original_sha256": "152626913c7fbb7f12db59f43b2cab319f3d6235b8500fa649920b1a914b4074",
+      "current_sha256": "2165bf52907c83c19f349964938dddd543e9df2d81003abc81d1666cb5d6e881"
+    },
+    {
+      "original": ".agents/skills/create-lambda/SKILL.md",
+      "current": "profiles/aws-glue/assets/.agents/skills/create-lambda/SKILL.md",
+      "status": "moved-unchanged",
+      "original_sha256": "4cb4790c01600d1e0f3e1e57296a3e0f8e2851d21071fde3ca60c6f5068dd376",
+      "current_sha256": "4cb4790c01600d1e0f3e1e57296a3e0f8e2851d21071fde3ca60c6f5068dd376"
+    },
+    {
+      "original": ".agents/skills/create-pyspark-transformation/SKILL.md",
+      "current": ".agents/skills/create-pyspark-transformation/SKILL.md",
+      "status": "modified",
+      "original_sha256": "6c9c3cb7acd737f49a7e3749239509cc879eddf7413be5b36ffaa98d77b69012",
+      "current_sha256": "c012d33dad5d5d69d008a064dee83b90e7a39af134bb766d8d41badc4d79ac89"
+    },
+    {
+      "original": ".agents/skills/create-pyspark-transformation/references/practice.md",
+      "current": ".agents/skills/create-pyspark-transformation/references/practice.md",
+      "status": "modified",
+      "original_sha256": "6127733de1e68b81aafa681c451705265f23a809ad8e0b70f9eca08f0aa62344",
+      "current_sha256": "ce07440b973ebd6c7ffe41df2e303b8ff7b44819f59f04eb833aaf6770387023"
+    },
+    {
+      "original": ".agents/skills/create-source-target-mapping/SKILL.md",
+      "current": ".agents/skills/create-source-target-mapping/SKILL.md",
+      "status": "modified",
+      "original_sha256": "78c115e982571fda66c49a4e1cc93d60838531b423fd21d98cc2bb981f3ec416",
+      "current_sha256": "1376400948777efb1ab6051f550ba5ef946e782b1d899cdaf49dbe0a275713f0"
+    },
+    {
+      "original": ".agents/skills/create-sql-transformation/SKILL.md",
+      "current": ".agents/skills/create-sql-transformation/SKILL.md",
+      "status": "modified",
+      "original_sha256": "e07845c51ab2cf6ea2eb9691aac8c48980803e303d3d493a1c991d0b3224f828",
+      "current_sha256": "a2a2958f0f95519ee7cec8292db3da91d20ba34bc99dddac801be7e5eed3bab0"
+    },
+    {
+      "original": ".agents/skills/create-sql-transformation/references/practice.md",
+      "current": ".agents/skills/create-sql-transformation/references/practice.md",
+      "status": "modified",
+      "original_sha256": "ca7a483190a193e06b9814915436d9c50fa2f9b06a16f1876cdd6d42ff401bcc",
+      "current_sha256": "b7985b3b22636bcf959c36d5f39ab3781461631f61096d995f47237441d0d631"
+    },
+    {
+      "original": ".agents/skills/create-terraform-module/SKILL.md",
+      "current": ".agents/skills/create-terraform-module/SKILL.md",
+      "status": "modified",
+      "original_sha256": "b32e3a26d94a4ff361d19e59f6dcf720414b0ad42f19b049a4df92727573ea19",
+      "current_sha256": "d67a85d774960f68afb22fec1179f06205a7c05b277f4b28d47a69eff08ea4a2"
+    },
+    {
+      "original": ".agents/skills/create-use-case/SKILL.md",
+      "current": ".agents/skills/create-use-case/SKILL.md",
+      "status": "modified",
+      "original_sha256": "5b6148a0fc24d222f7db3cce2cc0e044918f5089b12eac14358c88d5b6edd9ed",
+      "current_sha256": "e2a1515f99707f7ebea99e7ec60ed7ec1b369b02659191b0e89fa8571347ea84"
+    },
+    {
+      "original": ".agents/skills/create-use-case/assets/use-case-template.yaml",
+      "current": ".agents/skills/create-use-case/assets/use-case-template.yaml",
+      "status": "unchanged",
+      "original_sha256": "ae6dd155236c2fe1e57a7e7296c1e7445b3bd9ec290d8bdb0e49d2fe69fe1b0f",
+      "current_sha256": "ae6dd155236c2fe1e57a7e7296c1e7445b3bd9ec290d8bdb0e49d2fe69fe1b0f"
+    },
+    {
+      "original": ".agents/skills/create-use-case/references/practice.md",
+      "current": ".agents/skills/create-use-case/references/practice.md",
+      "status": "unchanged",
+      "original_sha256": "74c6840198cc94b7ba39c91eebcf5215eb36ddfd47ce82a170da2f5722781f69",
+      "current_sha256": "74c6840198cc94b7ba39c91eebcf5215eb36ddfd47ce82a170da2f5722781f69"
+    },
+    {
+      "original": ".agents/skills/data-profiling/SKILL.md",
+      "current": ".agents/skills/data-profiling/SKILL.md",
+      "status": "modified",
+      "original_sha256": "56e193be5be80b9cc524628b35db639f2506d003714d330f0694290a2808a4e3",
+      "current_sha256": "123061ceb95db45595def1386182dfa6e0fbd50221fca8aca86267fffc60c71a"
+    },
+    {
+      "original": ".agents/skills/data-profiling/references/practice.md",
+      "current": ".agents/skills/data-profiling/references/practice.md",
+      "status": "unchanged",
+      "original_sha256": "c91b848e5e000de0a8394dfed26dc9ba34a0ad654e825a31e93e7b75109b8084",
+      "current_sha256": "c91b848e5e000de0a8394dfed26dc9ba34a0ad654e825a31e93e7b75109b8084"
+    },
+    {
+      "original": ".agents/skills/discovery-assessment/SKILL.md",
+      "current": ".agents/skills/discovery-assessment/SKILL.md",
+      "status": "modified",
+      "original_sha256": "dbce95455059f29e5546832e02490232c17e8ecf6fb0e9ed39679f4c0c1752b2",
+      "current_sha256": "d7009b3909a148e7aa71253ce20b28f2bb6516ba4fc472ff0fbffaf28ef9f755"
+    },
+    {
+      "original": ".agents/skills/extract-business-rules/SKILL.md",
+      "current": ".agents/skills/extract-business-rules/SKILL.md",
+      "status": "modified",
+      "original_sha256": "4ebf80b6767a088582902a43c75c84891a41310780c42d1e0f7f5cc627c3246b",
+      "current_sha256": "ef1a4e1f2b96e8bf4b8aa3951785802e4afd43d39b2b0aac3fee76d4b7567224"
+    },
+    {
+      "original": ".agents/skills/generate-backlog/SKILL.md",
+      "current": ".agents/skills/generate-backlog/SKILL.md",
+      "status": "modified",
+      "original_sha256": "1567afd2b2de0433299be668d182d8b4fb4aee33e98e4a65f5dbeb3b6266f57a",
+      "current_sha256": "d78348ff2e402939f3038b754e073a8a873b3acc5751a84cfc4b86bc14d80d1a"
+    },
+    {
+      "original": ".agents/skills/generate-test-cases/SKILL.md",
+      "current": ".agents/skills/generate-test-cases/SKILL.md",
+      "status": "modified",
+      "original_sha256": "436e8bc4d31dcafd925fed5f23003b9f45356fa15b3fc1a97af80ed5ce126e53",
+      "current_sha256": "c0b81ffa5e778e5071f79a964094b0c3542029f1e7b9cf319fdad1e2666b623c"
+    },
+    {
+      "original": ".agents/skills/optimize-spark-job/SKILL.md",
+      "current": ".agents/skills/optimize-spark-job/SKILL.md",
+      "status": "modified",
+      "original_sha256": "a2c3511e68772dc5e49af779e5b6df333e3456c40bc8c55b8a81798370f21e93",
+      "current_sha256": "d0e54a1039e12d1b2d9392ab6c1b1b98c97b3360fd8b3deed6532279d3fb65a3"
+    },
+    {
+      "original": ".agents/skills/optimize-spark-job/references/practice.md",
+      "current": ".agents/skills/optimize-spark-job/references/practice.md",
+      "status": "unchanged",
+      "original_sha256": "973d0e821ae1ba97e788c4fb21ce12d19d033db199eb4955ea070b63b4a84717",
+      "current_sha256": "973d0e821ae1ba97e788c4fb21ce12d19d033db199eb4955ea070b63b4a84717"
+    },
+    {
+      "original": ".agents/skills/requirements-engineering/SKILL.md",
+      "current": ".agents/skills/requirements-engineering/SKILL.md",
+      "status": "modified",
+      "original_sha256": "663f17cdece9fff333ac49f004f17dc104d22f87a38cab544070c1e6634859eb",
+      "current_sha256": "c95f49c6c642207fe65ae52e3c0537f5b21e7a8d749ca59e4a3506630dd56885"
+    },
+    {
+      "original": ".agents/skills/review-data-quality/SKILL.md",
+      "current": ".agents/skills/review-data-quality/SKILL.md",
+      "status": "modified",
+      "original_sha256": "6757b90dd6c0845e6ad17d9a5c3d04cabb0a01056d9934313264378139e5f314",
+      "current_sha256": "fa3087f5745624cdcd96940133b783022c720efdff0e845b26fa96e0f8a85757"
+    },
+    {
+      "original": ".agents/skills/review-definition-of-done/SKILL.md",
+      "current": ".agents/skills/review-definition-of-done/SKILL.md",
+      "status": "modified",
+      "original_sha256": "1117f61ad63080c34542e88c6dc8864684766b32b42ccef86d4d5c62ef33276b",
+      "current_sha256": "4194301dfd443f077cbc6cd1b09a156b04e11d444d4c1465201ae9478f543a6d"
+    },
+    {
+      "original": ".agents/skills/review-security/SKILL.md",
+      "current": ".agents/skills/review-security/SKILL.md",
+      "status": "modified",
+      "original_sha256": "c384bf0cf8014fc7ed41c9d37de5d97a99c9232151b206c5e8e9c7f93e343bdf",
+      "current_sha256": "edc1af602f1c01d9a16dfd363230b5ea7375ae6a71dce1cb6cad1c678a67171c"
+    },
+    {
+      "original": ".agents/skills/validate-traceability/SKILL.md",
+      "current": ".agents/skills/validate-traceability/SKILL.md",
+      "status": "modified",
+      "original_sha256": "d825b82208606956a151407d3a873f0a7cdc7582a9d7c11cab5ebe72cd11a2ff",
+      "current_sha256": "1336756ce2740f6d0c5cf097ec94cb54d17c35ca9b2fdc3ce080c91d09fe824f"
+    },
+    {
+      "original": ".agents/skills/validate-transformation/SKILL.md",
+      "current": ".agents/skills/validate-transformation/SKILL.md",
+      "status": "modified",
+      "original_sha256": "7e2bc9b64a0493b13ccd33ee64eb82885e920a1a3b48f7100987f63da7aa8465",
+      "current_sha256": "fd580f8ec845040276afa8cdffc7817151173a100bf397b1c8cd248ae3b694c3"
+    },
+    {
+      "original": ".agents/skills/validate-transformation/references/practice.md",
+      "current": ".agents/skills/validate-transformation/references/practice.md",
+      "status": "unchanged",
+      "original_sha256": "6faed05c373792bf51d7747af7630ac52fb2279475257d915e2c417e1b47673d",
+      "current_sha256": "6faed05c373792bf51d7747af7630ac52fb2279475257d915e2c417e1b47673d"
+    },
+    {
+      "original": ".claude/agents/aws-infrastructure.md",
+      "current": ".claude/agents/cloud-infrastructure.md",
+      "status": "moved-modified",
+      "original_sha256": "17acbe5a4a135b8eaac7ca9271a11e0dd3c244b92f5a85693500d8585ec4cc24",
+      "current_sha256": "ca620dc4fdc8863e156551ba1106967f04810fe8b2172e5a1c8cba41bab443af"
+    },
+    {
+      "original": ".claude/agents/business-analyst.md",
+      "current": ".claude/agents/business-analyst.md",
+      "status": "unchanged",
+      "original_sha256": "a78c69bcf9ad4e6a5be8f2745fd62ae4ac19453b7399155378be46bd2d0164d7",
+      "current_sha256": "a78c69bcf9ad4e6a5be8f2745fd62ae4ac19453b7399155378be46bd2d0164d7"
+    },
+    {
+      "original": ".claude/agents/data-architect.md",
+      "current": ".claude/agents/data-architect.md",
+      "status": "unchanged",
+      "original_sha256": "bf68ea209d1429348816476867aa9f7a300d6d7662fbcfbc28492f5cb97935d3",
+      "current_sha256": "bf68ea209d1429348816476867aa9f7a300d6d7662fbcfbc28492f5cb97935d3"
+    },
+    {
+      "original": ".claude/agents/data-engineer.md",
+      "current": ".claude/agents/data-engineer.md",
+      "status": "unchanged",
+      "original_sha256": "a116fe614b1ff740735aba2a4689ad16a9a2935be9272bb9099547f942125b77",
+      "current_sha256": "a116fe614b1ff740735aba2a4689ad16a9a2935be9272bb9099547f942125b77"
+    },
+    {
+      "original": ".claude/agents/delivery-planner.md",
+      "current": ".claude/agents/delivery-planner.md",
+      "status": "unchanged",
+      "original_sha256": "2fcbc69912c0b6f2d71eba8b352163873eca23712c22f72527a202a37833a181",
+      "current_sha256": "2fcbc69912c0b6f2d71eba8b352163873eca23712c22f72527a202a37833a181"
+    },
+    {
+      "original": ".claude/agents/devops-engineer.md",
+      "current": ".claude/agents/devops-engineer.md",
+      "status": "unchanged",
+      "original_sha256": "d2d473714affe93af7fff5b1c0470f51d1d88aabed902e83eb7f93c915ddde7d",
+      "current_sha256": "d2d473714affe93af7fff5b1c0470f51d1d88aabed902e83eb7f93c915ddde7d"
+    },
+    {
+      "original": ".claude/agents/qa-engineer.md",
+      "current": ".claude/agents/qa-engineer.md",
+      "status": "unchanged",
+      "original_sha256": "45df8d11984213912fe90baba576f74e0afa11d536ad7daaa1ce5e638b26d06f",
+      "current_sha256": "45df8d11984213912fe90baba576f74e0afa11d536ad7daaa1ce5e638b26d06f"
+    },
+    {
+      "original": ".claude/agents/security-reviewer.md",
+      "current": ".claude/agents/security-reviewer.md",
+      "status": "unchanged",
+      "original_sha256": "9acb7aca353751d467f31c065274f8cfd66361f9a1672461aa957886dd0720c4",
+      "current_sha256": "9acb7aca353751d467f31c065274f8cfd66361f9a1672461aa957886dd0720c4"
+    },
+    {
+      "original": ".claude/rules/engineering.md",
+      "current": ".claude/rules/engineering.md",
+      "status": "unchanged",
+      "original_sha256": "f06597329a12a0a1bfaccfccd55c7af63e5142090f63d950045515de4c959444",
+      "current_sha256": "f06597329a12a0a1bfaccfccd55c7af63e5142090f63d950045515de4c959444"
+    },
+    {
+      "original": ".claude/settings.json",
+      "current": ".claude/settings.json",
+      "status": "modified",
+      "original_sha256": "6e3cf65c775de9f865c8c0ce045cf3dcf88508bacbc47afb23c2850e25e6edbc",
+      "current_sha256": "5c7c82859734b0eb7d7f982a3da21c8eaf20a240e8bdd65a6be607c7761658bd"
+    },
+    {
+      "original": ".claude/skills/analyze-dependencies/SKILL.md",
+      "current": ".claude/skills/analyze-dependencies/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "cce247dc5867c00b53937333fa7714a8007f56ee5ee6c05cdf45f5e24d5d2793",
+      "current_sha256": "cce247dc5867c00b53937333fa7714a8007f56ee5ee6c05cdf45f5e24d5d2793"
+    },
+    {
+      "original": ".claude/skills/analyze-source-system/SKILL.md",
+      "current": ".claude/skills/analyze-source-system/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "5bec59e7c28b9ee088cd4d471b8ae3282bb348827e112c65c33dfde1575c99af",
+      "current_sha256": "5bec59e7c28b9ee088cd4d471b8ae3282bb348827e112c65c33dfde1575c99af"
+    },
+    {
+      "original": ".claude/skills/architecture-review/SKILL.md",
+      "current": ".claude/skills/architecture-review/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "cb866a383fba313b34e04b0459f00ef181bf4c745d59f38c902d019734ce1327",
+      "current_sha256": "cb866a383fba313b34e04b0459f00ef181bf4c745d59f38c902d019734ce1327"
+    },
+    {
+      "original": ".claude/skills/create-adr/SKILL.md",
+      "current": ".claude/skills/create-adr/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "13f764d09783925cd5fb4ed6b907f348227c4dcb9738ab988a546c7e4f3f1a86",
+      "current_sha256": "13f764d09783925cd5fb4ed6b907f348227c4dcb9738ab988a546c7e4f3f1a86"
+    },
+    {
+      "original": ".claude/skills/create-data-contract/SKILL.md",
+      "current": ".claude/skills/create-data-contract/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "2a01998f71028ae1fc3b6d3111e5d2197663d3f37d17aab489b24709cfc5d9a8",
+      "current_sha256": "2a01998f71028ae1fc3b6d3111e5d2197663d3f37d17aab489b24709cfc5d9a8"
+    },
+    {
+      "original": ".claude/skills/create-data-pipeline/SKILL.md",
+      "current": ".claude/skills/create-data-pipeline/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "661cc931d4aaae981b66109052a48b9198d27fa7ce1cecf170eb608e48bebac7",
+      "current_sha256": "661cc931d4aaae981b66109052a48b9198d27fa7ce1cecf170eb608e48bebac7"
+    },
+    {
+      "original": ".claude/skills/create-exploration-notebook/SKILL.md",
+      "current": ".claude/skills/create-exploration-notebook/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "669f8b8d4d2a717916327d71adbb1e45b1d7c3ea7161071524a8b11346e4ad4e",
+      "current_sha256": "669f8b8d4d2a717916327d71adbb1e45b1d7c3ea7161071524a8b11346e4ad4e"
+    },
+    {
+      "original": ".claude/skills/create-glue-job/SKILL.md",
+      "current": "profiles/aws-glue/assets/.claude/skills/create-glue-job/SKILL.md",
+      "status": "moved-unchanged",
+      "original_sha256": "27c8dcf3c5838203ac94dee2e1fed17f6768d16d00febafc0bdaae046b802044",
+      "current_sha256": "27c8dcf3c5838203ac94dee2e1fed17f6768d16d00febafc0bdaae046b802044"
+    },
+    {
+      "original": ".claude/skills/create-implementation-plan/SKILL.md",
+      "current": ".claude/skills/create-implementation-plan/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "33cfa1534725ed4abb82adc50353c19fe7d8cf2beae596834621dc84c3a272da",
+      "current_sha256": "33cfa1534725ed4abb82adc50353c19fe7d8cf2beae596834621dc84c3a272da"
+    },
+    {
+      "original": ".claude/skills/create-lambda/SKILL.md",
+      "current": "profiles/aws-glue/assets/.claude/skills/create-lambda/SKILL.md",
+      "status": "moved-unchanged",
+      "original_sha256": "9d73b3b6364e191231e8a63f8711ae320fe79ee25030aac29f95d0bf78344393",
+      "current_sha256": "9d73b3b6364e191231e8a63f8711ae320fe79ee25030aac29f95d0bf78344393"
+    },
+    {
+      "original": ".claude/skills/create-pyspark-transformation/SKILL.md",
+      "current": ".claude/skills/create-pyspark-transformation/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "53966a2c14f6ad94b2f96934766045a5f5507b708cc9265518c58c3312e53bcb",
+      "current_sha256": "53966a2c14f6ad94b2f96934766045a5f5507b708cc9265518c58c3312e53bcb"
+    },
+    {
+      "original": ".claude/skills/create-source-target-mapping/SKILL.md",
+      "current": ".claude/skills/create-source-target-mapping/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "014064a6174ffe2a6a341b05d5772ef21a235402134a485466680f028cafb211",
+      "current_sha256": "014064a6174ffe2a6a341b05d5772ef21a235402134a485466680f028cafb211"
+    },
+    {
+      "original": ".claude/skills/create-sql-transformation/SKILL.md",
+      "current": ".claude/skills/create-sql-transformation/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "5c5dc6c094d21f888362b74d5008bc7d22de5e90914f01668b543a31e887011b",
+      "current_sha256": "5c5dc6c094d21f888362b74d5008bc7d22de5e90914f01668b543a31e887011b"
+    },
+    {
+      "original": ".claude/skills/create-terraform-module/SKILL.md",
+      "current": ".claude/skills/create-terraform-module/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "bed87ce9059387adf0a62fea8699ce0d6ef08ae73cd9faa0b8023c8a76cee020",
+      "current_sha256": "bed87ce9059387adf0a62fea8699ce0d6ef08ae73cd9faa0b8023c8a76cee020"
+    },
+    {
+      "original": ".claude/skills/create-use-case/SKILL.md",
+      "current": ".claude/skills/create-use-case/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "eb3cdc021ac44045111df44677f1b9526f24622d990c251743978b5d7f532ec1",
+      "current_sha256": "eb3cdc021ac44045111df44677f1b9526f24622d990c251743978b5d7f532ec1"
+    },
+    {
+      "original": ".claude/skills/data-profiling/SKILL.md",
+      "current": ".claude/skills/data-profiling/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "d67a88c210a6682109be3fba11165859b6293ea1ca932596cbe25198a3ae7c8e",
+      "current_sha256": "d67a88c210a6682109be3fba11165859b6293ea1ca932596cbe25198a3ae7c8e"
+    },
+    {
+      "original": ".claude/skills/discovery-assessment/SKILL.md",
+      "current": ".claude/skills/discovery-assessment/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "48c6495881e65950c8fbe2906a1d63da935e62eb0ad056381d46b01411872da9",
+      "current_sha256": "48c6495881e65950c8fbe2906a1d63da935e62eb0ad056381d46b01411872da9"
+    },
+    {
+      "original": ".claude/skills/extract-business-rules/SKILL.md",
+      "current": ".claude/skills/extract-business-rules/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "051d3858c6493683adcbbae3b1c35c3cdbce8c19a964385d3e110ee392dd1584",
+      "current_sha256": "051d3858c6493683adcbbae3b1c35c3cdbce8c19a964385d3e110ee392dd1584"
+    },
+    {
+      "original": ".claude/skills/generate-backlog/SKILL.md",
+      "current": ".claude/skills/generate-backlog/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "f0f9e7c738dc499770f9c229c0a5bdb599dda5735f21d87558bb76a254533052",
+      "current_sha256": "f0f9e7c738dc499770f9c229c0a5bdb599dda5735f21d87558bb76a254533052"
+    },
+    {
+      "original": ".claude/skills/generate-test-cases/SKILL.md",
+      "current": ".claude/skills/generate-test-cases/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "936cdbc9be3beb25cb3a2129270ad8cfbda8d1e2ba095d24f70ae51ffaac8621",
+      "current_sha256": "936cdbc9be3beb25cb3a2129270ad8cfbda8d1e2ba095d24f70ae51ffaac8621"
+    },
+    {
+      "original": ".claude/skills/optimize-spark-job/SKILL.md",
+      "current": ".claude/skills/optimize-spark-job/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "f7afe1f2f9fe7b0ed71b3998340df7b22c9b65fb7b0d5adac10562793563f99e",
+      "current_sha256": "f7afe1f2f9fe7b0ed71b3998340df7b22c9b65fb7b0d5adac10562793563f99e"
+    },
+    {
+      "original": ".claude/skills/requirements-engineering/SKILL.md",
+      "current": ".claude/skills/requirements-engineering/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "903eaa38d978d71d2b70c39a8d2d38f4cda9d51aaf0e9e6207c364c453e1a135",
+      "current_sha256": "903eaa38d978d71d2b70c39a8d2d38f4cda9d51aaf0e9e6207c364c453e1a135"
+    },
+    {
+      "original": ".claude/skills/review-data-quality/SKILL.md",
+      "current": ".claude/skills/review-data-quality/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "6aa7bec0ddc8ed451623a8c0b8d11ab42921cd794ce5afdce895f77125dfae93",
+      "current_sha256": "6aa7bec0ddc8ed451623a8c0b8d11ab42921cd794ce5afdce895f77125dfae93"
+    },
+    {
+      "original": ".claude/skills/review-definition-of-done/SKILL.md",
+      "current": ".claude/skills/review-definition-of-done/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "ac38369f315d576763313280e25156fa5251a36b873e59c36ac2327233355f3c",
+      "current_sha256": "ac38369f315d576763313280e25156fa5251a36b873e59c36ac2327233355f3c"
+    },
+    {
+      "original": ".claude/skills/review-security/SKILL.md",
+      "current": ".claude/skills/review-security/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "a49502741f4cb770ed676877a869df2e98c3e4ea3cdb8c1d718ab4947147fa5a",
+      "current_sha256": "a49502741f4cb770ed676877a869df2e98c3e4ea3cdb8c1d718ab4947147fa5a"
+    },
+    {
+      "original": ".claude/skills/validate-traceability/SKILL.md",
+      "current": ".claude/skills/validate-traceability/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "2f4bf261479a153734d3b658ba12de7601f9a545102034ff7d575f3b95d3d20b",
+      "current_sha256": "2f4bf261479a153734d3b658ba12de7601f9a545102034ff7d575f3b95d3d20b"
+    },
+    {
+      "original": ".claude/skills/validate-transformation/SKILL.md",
+      "current": ".claude/skills/validate-transformation/SKILL.md",
+      "status": "unchanged",
+      "original_sha256": "028d93bbd411ca657483cac65ba8611d7936aa10c4f774f90ebc898d0fcc9404",
+      "current_sha256": "028d93bbd411ca657483cac65ba8611d7936aa10c4f774f90ebc898d0fcc9404"
+    },
+    {
+      "original": ".codex/agents/aws-infrastructure.toml",
+      "current": ".codex/agents/cloud-infrastructure.toml",
+      "status": "moved-modified",
+      "original_sha256": "4362bd48558fd2cf2fdd5be32fe26afda747bfe39fbc748f87a19c033c2f0feb",
+      "current_sha256": "088a5fe3789723d8b7a5bd92fe8311afdafa75a723e253fcbd1314ac0921aa13"
+    },
+    {
+      "original": ".codex/agents/business-analyst.toml",
+      "current": ".codex/agents/business-analyst.toml",
+      "status": "unchanged",
+      "original_sha256": "ef2b69d883bceb389197f55dae3c6dcb6f184a820897579cd7c534dab57a2690",
+      "current_sha256": "ef2b69d883bceb389197f55dae3c6dcb6f184a820897579cd7c534dab57a2690"
+    },
+    {
+      "original": ".codex/agents/data-architect.toml",
+      "current": ".codex/agents/data-architect.toml",
+      "status": "unchanged",
+      "original_sha256": "19222dac5f1aaa0226ba2ad4053eb5803ba5a1a5de189cc937e4439116340623",
+      "current_sha256": "19222dac5f1aaa0226ba2ad4053eb5803ba5a1a5de189cc937e4439116340623"
+    },
+    {
+      "original": ".codex/agents/data-engineer.toml",
+      "current": ".codex/agents/data-engineer.toml",
+      "status": "modified",
+      "original_sha256": "405f8a5241af6e1c86b6fd78b5b40d54c91f6493e51ca45c73edfcd94757665a",
+      "current_sha256": "d71fbbb910f12fe2197d39d4be41e749d9b9440ddfd8de9af8894cbe7eceead7"
+    },
+    {
+      "original": ".codex/agents/delivery-planner.toml",
+      "current": ".codex/agents/delivery-planner.toml",
+      "status": "unchanged",
+      "original_sha256": "4f7759bbbc798dde43d5d2e2f7407df3d27285b35681c627298da948e22c0e88",
+      "current_sha256": "4f7759bbbc798dde43d5d2e2f7407df3d27285b35681c627298da948e22c0e88"
+    },
+    {
+      "original": ".codex/agents/devops-engineer.toml",
+      "current": ".codex/agents/devops-engineer.toml",
+      "status": "unchanged",
+      "original_sha256": "46f2624f80eb125f73df31d64dbd8ba56038f58e0969b6d3d5ba59156eaa2603",
+      "current_sha256": "46f2624f80eb125f73df31d64dbd8ba56038f58e0969b6d3d5ba59156eaa2603"
+    },
+    {
+      "original": ".codex/agents/qa-engineer.toml",
+      "current": ".codex/agents/qa-engineer.toml",
+      "status": "unchanged",
+      "original_sha256": "fd92ccc9276e524dcad84add3bfadb049b2901d538d209c83d04bba965debcca",
+      "current_sha256": "fd92ccc9276e524dcad84add3bfadb049b2901d538d209c83d04bba965debcca"
+    },
+    {
+      "original": ".codex/agents/security-reviewer.toml",
+      "current": ".codex/agents/security-reviewer.toml",
+      "status": "unchanged",
+      "original_sha256": "b4a9dd3bfe4b90ee59eec6251dccf67516f462c5360081b77ce85627f9b30401",
+      "current_sha256": "b4a9dd3bfe4b90ee59eec6251dccf67516f462c5360081b77ce85627f9b30401"
+    },
+    {
+      "original": ".codex/config.toml",
+      "current": ".codex/config.toml",
+      "status": "unchanged",
+      "original_sha256": "9602e0f05357b301e4ebb637687318c0e8d236640ff9eef244d0ea8353a99881",
+      "current_sha256": "9602e0f05357b301e4ebb637687318c0e8d236640ff9eef244d0ea8353a99881"
+    },
+    {
+      "original": ".codex/rules/security.rules",
+      "current": ".codex/rules/security.rules",
+      "status": "modified",
+      "original_sha256": "2edb81f994878da3e8bb0a0ada3c745dea004d31dd2d5b3a00a8dc2d91e088d7",
+      "current_sha256": "72cf3843b949f6204647b564ee88fecd52535de8aec7f351e3557ef9bcd27154"
+    },
+    {
+      "original": ".devcontainer/devcontainer.json",
+      "current": "profiles/aws-glue/assets/.devcontainer/devcontainer.json",
+      "status": "moved-unchanged",
+      "original_sha256": "58c9873005cc3da97498a5da1e76a26edfbeda23e82b3f08d329c924fbdc9a4a",
+      "current_sha256": "58c9873005cc3da97498a5da1e76a26edfbeda23e82b3f08d329c924fbdc9a4a"
+    },
+    {
+      "original": ".editorconfig",
+      "current": ".editorconfig",
+      "status": "unchanged",
+      "original_sha256": "05f9463d683e5957ca2f7cad77a5fec2986298b1ea3c6ca314174805fa1aff44",
+      "current_sha256": "05f9463d683e5957ca2f7cad77a5fec2986298b1ea3c6ca314174805fa1aff44"
+    },
+    {
+      "original": ".env.example",
+      "current": ".env.example",
+      "status": "modified",
+      "original_sha256": "0fadbe51a3d188949a8c4a124ec020e6d3b3a8ec82b84aeb9282c20a12300cac",
+      "current_sha256": "1597f010aee37ad5d62969fac8beeaa6cd236f0b231a6a76e69da21975f99f5d"
+    },
+    {
+      "original": ".github/pull_request_template.md",
+      "current": ".github/pull_request_template.md",
+      "status": "unchanged",
+      "original_sha256": "31047595d676b94a4bc5693866d68ff434db56768f94059250c9f11b34bf2f31",
+      "current_sha256": "31047595d676b94a4bc5693866d68ff434db56768f94059250c9f11b34bf2f31"
+    },
+    {
+      "original": ".github/workflows/ci.yml",
+      "current": ".github/workflows/ci.yml",
+      "status": "modified",
+      "original_sha256": "de96bee974870b0bd82af58085e7dd3e1eb475a208e90bc79e804ea0c5ad4606",
+      "current_sha256": "ee147e71f06249483a778cca6912f2a67e34da53c03361c21a8bbc3ec1e0773b"
+    },
+    {
+      "original": ".github/workflows/deploy.yml",
+      "current": "profiles/aws-glue/assets/.github/workflows/deploy.yml",
+      "status": "moved-modified",
+      "original_sha256": "92bb26a53c75769dd6b2f4e1c99d821432ebb6e7e5589e57c6ec06dc8f21f6b9",
+      "current_sha256": "2976359015988e2b5c40c5ad9282b1de8e485e0938616bc4879beeea667fae1e"
+    },
+    {
+      "original": ".gitignore",
+      "current": ".gitignore",
+      "status": "unchanged",
+      "original_sha256": "6b4a2ed4287a830381de9135c41dffe41792c88affa60fbce0988fdc74f93357",
+      "current_sha256": "6b4a2ed4287a830381de9135c41dffe41792c88affa60fbce0988fdc74f93357"
+    },
+    {
+      "original": ".vscode/extensions.json",
+      "current": ".vscode/extensions.json",
+      "status": "unchanged",
+      "original_sha256": "69d3977ba059f84ead0c79b9bfd5d60244f3797379ed9f92218fa66c120c3821",
+      "current_sha256": "69d3977ba059f84ead0c79b9bfd5d60244f3797379ed9f92218fa66c120c3821"
+    },
+    {
+      "original": ".vscode/launch.json",
+      "current": ".vscode/launch.json",
+      "status": "modified",
+      "original_sha256": "ce9b1fd58d737b5e69e73d778fde71963be668e46daebf261e1f260fb753409e",
+      "current_sha256": "74ee3952b0971999b847a8e16355bfbf8168b921233ddf225ed6e37685031c2b"
+    },
+    {
+      "original": ".vscode/settings.json",
+      "current": ".vscode/settings.json",
+      "status": "unchanged",
+      "original_sha256": "ee2dfe880df65a13bbc7cbac76d5ec3794bb9daa603a0a6912de7ada3bd483fd",
+      "current_sha256": "ee2dfe880df65a13bbc7cbac76d5ec3794bb9daa603a0a6912de7ada3bd483fd"
+    },
+    {
+      "original": ".vscode/tasks.json",
+      "current": ".vscode/tasks.json",
+      "status": "modified",
+      "original_sha256": "1e7c2b6cc2f3ffa1402f873ce4d4e77d38cb7d6f015777a1b5c96c9c98ef7eec",
+      "current_sha256": "5e249409ee2b4929d10809cd75672be76b5bb0fafac442cada372d1d120fe4f7"
+    },
+    {
+      "original": "AGENTS.md",
+      "current": "AGENTS.md",
+      "status": "modified",
+      "original_sha256": "06373831f66806c81cf261627541b3e4d40ac2bb966d8f93088c25091558cab0",
+      "current_sha256": "71650a054370a09d96e88f22fd91accfd052913e3937a1e52b3ce4596fbdd5a2"
+    },
+    {
+      "original": "CHANGELOG.md",
+      "current": "CHANGELOG.md",
+      "status": "modified",
+      "original_sha256": "3a0592eea8fd7a95cc9f7e47148673460937c095c068e75f5978991b4a17d306",
+      "current_sha256": "40673f086eff23cd0381a81b22b8ccc6c2216e6feee43a7d61f1b1d348de0d95"
+    },
+    {
+      "original": "CLAUDE.md",
+      "current": "CLAUDE.md",
+      "status": "modified",
+      "original_sha256": "6f22c25f7d02ae138ad76bef2f59defa033da3a9ebc8dce243adb94705218b33",
+      "current_sha256": "7ea13c6eefeeea9c36fbab6354ef82a879a690359385e9147768431476d9fb27"
+    },
+    {
+      "original": "README.md",
+      "current": "README.md",
+      "status": "modified",
+      "original_sha256": "2c6235844d12a19a8a51fac96351766abce8a2e21ebddec44c69a882a3902349",
+      "current_sha256": "a84cc23f8508b19665235cfa0a6ee7bb591b58075d2b509444c5c49451e4437b"
+    },
+    {
+      "original": "VALIDATION.md",
+      "current": "VALIDATION.md",
+      "status": "modified",
+      "original_sha256": "7e1b7f8b674663a193e411e4a91712db650fb3d4b065a66927cb31881f9c2015",
+      "current_sha256": "e1f33d8956820dc8dba886eec5694c3ddaae29e8d1870eee3e0afadde34523a6"
+    },
+    {
+      "original": "config/dev.yaml",
+      "current": "profiles/aws-glue/assets/config/dev.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "6fd707bc13508b9c832e2ef2c9954203b038f03fbe8b6922d404b2bc8d1d4bbe",
+      "current_sha256": "6fd707bc13508b9c832e2ef2c9954203b038f03fbe8b6922d404b2bc8d1d4bbe"
+    },
+    {
+      "original": "config/prod.yaml",
+      "current": "profiles/aws-glue/assets/config/prod.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "ad10a42866115fc63619384162b33c5714ac7d8b35560f980a9a19b849a584f2",
+      "current_sha256": "ad10a42866115fc63619384162b33c5714ac7d8b35560f980a9a19b849a584f2"
+    },
+    {
+      "original": "config/project-profile.yaml",
+      "current": "config/project-profile.yaml",
+      "status": "modified",
+      "original_sha256": "44fff05ba0f0757b0fdd8aa2981d21e4883a367bd2ede0f3eaef8155f051dceb",
+      "current_sha256": "46e870c1cea34616acf548de78593e5bbf255dfd26981cffa5c625d0d8ad34f6"
+    },
+    {
+      "original": "config/uat.yaml",
+      "current": "profiles/aws-glue/assets/config/uat.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "80810db3068c36953b9e63e6005634f7e937df3bce614f82c3416c41446eef0f",
+      "current_sha256": "80810db3068c36953b9e63e6005634f7e937df3bce614f82c3416c41446eef0f"
+    },
+    {
+      "original": "data/samples/customers.csv",
+      "current": "data/samples/customers.csv",
+      "status": "unchanged",
+      "original_sha256": "66394f1160f0d206962d19b01311b77cf04e81d0ecef4ab238babc27b20499a6",
+      "current_sha256": "66394f1160f0d206962d19b01311b77cf04e81d0ecef4ab238babc27b20499a6"
+    },
+    {
+      "original": "dist/customers_job.py",
+      "current": "profiles/aws-glue/reference-artifacts/customers_job.py",
+      "status": "moved-unchanged",
+      "original_sha256": "11a8daa753b3adb9eb62ee2cf9517bf7a8b3a627ce99841c1a207e9baddd6a1c",
+      "current_sha256": "11a8daa753b3adb9eb62ee2cf9517bf7a8b3a627ce99841c1a207e9baddd6a1c"
+    },
+    {
+      "original": "dist/datalake.zip",
+      "current": "profiles/aws-glue/reference-artifacts/datalake.zip",
+      "status": "moved-unchanged",
+      "original_sha256": "bc4cc08f21df4b45d8f0ec7b56de3a49cf8a538f85254b79c348ab5a235dbda4",
+      "current_sha256": "bc4cc08f21df4b45d8f0ec7b56de3a49cf8a538f85254b79c348ab5a235dbda4"
+    },
+    {
+      "original": "dist/file_validator.zip",
+      "current": "profiles/aws-glue/reference-artifacts/file_validator.zip",
+      "status": "moved-unchanged",
+      "original_sha256": "7fdb02adc2841900cd533558b3acbed8ec3ae6b8c896201d633535eb53fa1cb6",
+      "current_sha256": "7fdb02adc2841900cd533558b3acbed8ec3ae6b8c896201d633535eb53fa1cb6"
+    },
+    {
+      "original": "dist/manifest.json",
+      "current": "profiles/aws-glue/reference-artifacts/manifest.json",
+      "status": "moved-unchanged",
+      "original_sha256": "c1be7a4264dde404d6d3fcc370250b1e2f4eea76e84b07d50b10279cb9e9f1e9",
+      "current_sha256": "c1be7a4264dde404d6d3fcc370250b1e2f4eea76e84b07d50b10279cb9e9f1e9"
+    },
+    {
+      "original": "docker/Dockerfile",
+      "current": "profiles/aws-glue/assets/docker/Dockerfile",
+      "status": "moved-unchanged",
+      "original_sha256": "36c9be16c714e2febb0607fa5c3afe9eeb4a72c059a1ffbeacdda41145628288",
+      "current_sha256": "36c9be16c714e2febb0607fa5c3afe9eeb4a72c059a1ffbeacdda41145628288"
+    },
+    {
+      "original": "docs/AGENTS.md",
+      "current": "docs/AGENTS.md",
+      "status": "unchanged",
+      "original_sha256": "3fc90d9256d4a71de610a363a8a67e9908838633a7f116e6025dd1fa97cd4d89",
+      "current_sha256": "3fc90d9256d4a71de610a363a8a67e9908838633a7f116e6025dd1fa97cd4d89"
+    },
+    {
+      "original": "docs/adr/001-medallion-architecture.md",
+      "current": "docs/adr/001-medallion-architecture.md",
+      "status": "unchanged",
+      "original_sha256": "d5c9e3fe430449df92c608ce30ba5a760b81d130607547773d5e5685e14e0d2a",
+      "current_sha256": "d5c9e3fe430449df92c608ce30ba5a760b81d130607547773d5e5685e14e0d2a"
+    },
+    {
+      "original": "docs/adr/002-storage-format.md",
+      "current": "profiles/aws-glue/assets/docs/adr/002-storage-format.md",
+      "status": "moved-unchanged",
+      "original_sha256": "717d6ea952fe2df0734e5a531fa31965ad4e5f13dc46c0c325dfc937748bc493",
+      "current_sha256": "717d6ea952fe2df0734e5a531fa31965ad4e5f13dc46c0c325dfc937748bc493"
+    },
+    {
+      "original": "docs/adr/003-orchestration.md",
+      "current": "profiles/aws-glue/assets/docs/adr/003-orchestration.md",
+      "status": "moved-unchanged",
+      "original_sha256": "e961ebb566e53dbd8ddbc4dcd09fc21d2cf6e083dae4e73421c3280cfb473742",
+      "current_sha256": "e961ebb566e53dbd8ddbc4dcd09fc21d2cf6e083dae4e73421c3280cfb473742"
+    },
+    {
+      "original": "docs/adr/004-ai-assistant-portability.md",
+      "current": "docs/adr/004-ai-assistant-portability.md",
+      "status": "unchanged",
+      "original_sha256": "dc40cc70b82e26050f9e7c0dbc50a967de423aad5e2ccfc5b01599183e28148d",
+      "current_sha256": "dc40cc70b82e26050f9e7c0dbc50a967de423aad5e2ccfc5b01599183e28148d"
+    },
+    {
+      "original": "docs/adr/005-ci-cd-security.md",
+      "current": "profiles/aws-glue/assets/docs/adr/005-ci-cd-security.md",
+      "status": "moved-unchanged",
+      "original_sha256": "00fa41072faf167d01f66632af73a9c43d392bb5d7267cb7ef176221b35c0f8b",
+      "current_sha256": "00fa41072faf167d01f66632af73a9c43d392bb5d7267cb7ef176221b35c0f8b"
+    },
+    {
+      "original": "docs/adr/006-advanced-data-engineering-capabilities.md",
+      "current": "docs/adr/006-advanced-data-engineering-capabilities.md",
+      "status": "unchanged",
+      "original_sha256": "77f331bbd222b811d4b0d584d879353974bad68f951153b6a2688bf00dcee3e4",
+      "current_sha256": "77f331bbd222b811d4b0d584d879353974bad68f951153b6a2688bf00dcee3e4"
+    },
+    {
+      "original": "docs/adr/007-cloud-agnostic-core.md",
+      "current": "docs/adr/007-cloud-agnostic-core.md",
+      "status": "unchanged",
+      "original_sha256": "19e59d3cfbcfe5d434f60159d3e266c13c970e99081593aabcf0b37789dfc60f",
+      "current_sha256": "19e59d3cfbcfe5d434f60159d3e266c13c970e99081593aabcf0b37789dfc60f"
+    },
+    {
+      "original": "docs/agentic/agent-responsibility-matrix.md",
+      "current": "docs/agentic/agent-responsibility-matrix.md",
+      "status": "modified",
+      "original_sha256": "5029d593cd84f2e0da2c0f3399c06bed99fc45100fbd7705c4deb0f2f065e4d4",
+      "current_sha256": "5645d56d5104272caacfbe7dcf63c653b3883abe52d162a96e554f2fb495de35"
+    },
+    {
+      "original": "docs/agentic/agentic-sdlc-playbook.md",
+      "current": "docs/agentic/agentic-sdlc-playbook.md",
+      "status": "modified",
+      "original_sha256": "0490b4f0b969508f06bc415dccbd119ab6bb735bd63da8d02725630de1813b7a",
+      "current_sha256": "6dd9173ab8cc28d01a840b25750ff59a7bdb620583b30f05c01e07efe1a1f050"
+    },
+    {
+      "original": "docs/agentic/artifact-catalog.md",
+      "current": "docs/agentic/artifact-catalog.md",
+      "status": "unchanged",
+      "original_sha256": "56e77e539621ba8675b1bfbf33b9dc404a56d997c430118149c69292f95ce7c9",
+      "current_sha256": "56e77e539621ba8675b1bfbf33b9dc404a56d997c430118149c69292f95ce7c9"
+    },
+    {
+      "original": "docs/agentic/end-to-end-delivery-guide.md",
+      "current": "docs/agentic/end-to-end-delivery-guide.md",
+      "status": "modified",
+      "original_sha256": "9cbdd1bf7bd0f9b432e4373d12c2b261c013c9ecd64562dcbecf2114161724ea",
+      "current_sha256": "966e7357ddb5dbfc3e0819a204507bf1173ccf058884d539d6d1dfe5e4e43860"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/customers-profile.json",
+      "current": "docs/agentic/examples/synthetic-uc001/customers-profile.json",
+      "status": "unchanged",
+      "original_sha256": "98b35bc595d41559899a9b9e29d72a8080a6cd03f5e1b4c2658f7313a43016cf",
+      "current_sha256": "98b35bc595d41559899a9b9e29d72a8080a6cd03f5e1b4c2658f7313a43016cf"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/datasets.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/datasets.yaml",
+      "status": "unchanged",
+      "original_sha256": "9acdbee25bb720a41bda54ec37de3c7fce8e4f2ec949bfda71fcb97004072e41",
+      "current_sha256": "9acdbee25bb720a41bda54ec37de3c7fce8e4f2ec949bfda71fcb97004072e41"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/discovery-assessment.md",
+      "current": "docs/agentic/examples/synthetic-uc001/discovery-assessment.md",
+      "status": "unchanged",
+      "original_sha256": "473caefba9c286ecce65fe1c77fb2d5327077310881c1927332f559a4dbdcbc2",
+      "current_sha256": "473caefba9c286ecce65fe1c77fb2d5327077310881c1927332f559a4dbdcbc2"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/evidence.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/evidence.yaml",
+      "status": "unchanged",
+      "original_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2",
+      "current_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/gaps.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/gaps.yaml",
+      "status": "unchanged",
+      "original_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6",
+      "current_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/gates.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/gates.yaml",
+      "status": "unchanged",
+      "original_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae",
+      "current_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/mappings.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/mappings.yaml",
+      "status": "unchanged",
+      "original_sha256": "a13355ae37456703f15db2f6985a03c5b42c9668f858dded6d73c9a789776316",
+      "current_sha256": "a13355ae37456703f15db2f6985a03c5b42c9668f858dded6d73c9a789776316"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/optimization-assessment.md",
+      "current": "docs/agentic/examples/synthetic-uc001/optimization-assessment.md",
+      "status": "unchanged",
+      "original_sha256": "f217b276e8437dd6e6db0fc1777eef6902931a57352663e1197b56533565c6c0",
+      "current_sha256": "f217b276e8437dd6e6db0fc1777eef6902931a57352663e1197b56533565c6c0"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/pipelines.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/pipelines.yaml",
+      "status": "unchanged",
+      "original_sha256": "067d4fadbd558d1da3c4917d07a2e5e6a40d6b5ec4faa46f5a71648630a56787",
+      "current_sha256": "067d4fadbd558d1da3c4917d07a2e5e6a40d6b5ec4faa46f5a71648630a56787"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/requirements.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/requirements.yaml",
+      "status": "unchanged",
+      "original_sha256": "0e3b9d9c409d18a1f42af489704f8c5c87787a7f3a80de2c3f1d2e059e03e77f",
+      "current_sha256": "0e3b9d9c409d18a1f42af489704f8c5c87787a7f3a80de2c3f1d2e059e03e77f"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/rules.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/rules.yaml",
+      "status": "unchanged",
+      "original_sha256": "1cb1aaecad8902219a6e03fc17a0d05f68b5b2afa04e9e78e9f5321d1aa7f5b7",
+      "current_sha256": "1cb1aaecad8902219a6e03fc17a0d05f68b5b2afa04e9e78e9f5321d1aa7f5b7"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/sources.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/sources.yaml",
+      "status": "unchanged",
+      "original_sha256": "c0a36143c9d632251c231f92ef19579430ea2367f12dbc3c5068894e2426c977",
+      "current_sha256": "c0a36143c9d632251c231f92ef19579430ea2367f12dbc3c5068894e2426c977"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/status.md",
+      "current": "docs/agentic/examples/synthetic-uc001/status.md",
+      "status": "unchanged",
+      "original_sha256": "19d20a30f9708d605b1126570886047c9c82960a34b30caa06496870cb99ece8",
+      "current_sha256": "19d20a30f9708d605b1126570886047c9c82960a34b30caa06496870cb99ece8"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/stories.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/stories.yaml",
+      "status": "unchanged",
+      "original_sha256": "72e0dde733aa9501f5ec5fe6c9d8a06f1da05871fdf6efe5e923f8801b535173",
+      "current_sha256": "72e0dde733aa9501f5ec5fe6c9d8a06f1da05871fdf6efe5e923f8801b535173"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/synthetic-scope.md",
+      "current": "docs/agentic/examples/synthetic-uc001/synthetic-scope.md",
+      "status": "unchanged",
+      "original_sha256": "d5932cdbbb5b7fd22856427549a9c522aabda4a6b399f8299c84c7be4a2f71e3",
+      "current_sha256": "d5932cdbbb5b7fd22856427549a9c522aabda4a6b399f8299c84c7be4a2f71e3"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/test-cases.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/test-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "f6436f7024bf299b237998e2ac344a597a8a4bc07d7942f53eab36ff79f12c51",
+      "current_sha256": "f6436f7024bf299b237998e2ac344a597a8a4bc07d7942f53eab36ff79f12c51"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-uc001/use-cases.yaml",
+      "current": "docs/agentic/examples/synthetic-uc001/use-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "2842a76770fc0f93c86130ad3788472bd0496195c572aec7d2a521685ddbdc4c",
+      "current_sha256": "2842a76770fc0f93c86130ad3788472bd0496195c572aec7d2a521685ddbdc4c"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/README.md",
+      "current": "docs/agentic/examples/synthetic-workpack/README.md",
+      "status": "unchanged",
+      "original_sha256": "0da70683c3ce82c6b033bbb72305a05803fc9c546cf04727c090977c1194c724",
+      "current_sha256": "0da70683c3ce82c6b033bbb72305a05803fc9c546cf04727c090977c1194c724"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/datasets.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/datasets.yaml",
+      "status": "unchanged",
+      "original_sha256": "b542ee68dc7a25f902db539778da8169d35c3a75f1d0bfebbcdd9bc90938c9ae",
+      "current_sha256": "b542ee68dc7a25f902db539778da8169d35c3a75f1d0bfebbcdd9bc90938c9ae"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/evidence.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/evidence.yaml",
+      "status": "unchanged",
+      "original_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2",
+      "current_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/gaps.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/gaps.yaml",
+      "status": "unchanged",
+      "original_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6",
+      "current_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/gates.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/gates.yaml",
+      "status": "unchanged",
+      "original_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae",
+      "current_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/mappings.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/mappings.yaml",
+      "status": "unchanged",
+      "original_sha256": "4c254d161702577aa6b544d3adc620e7014883a3e136ef5764f9cda540948972",
+      "current_sha256": "4c254d161702577aa6b544d3adc620e7014883a3e136ef5764f9cda540948972"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/pipelines.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/pipelines.yaml",
+      "status": "unchanged",
+      "original_sha256": "adcf1fdece7c8e0ead676f9d1612f3bd86cc03ba93f09c926696e860e2035f33",
+      "current_sha256": "adcf1fdece7c8e0ead676f9d1612f3bd86cc03ba93f09c926696e860e2035f33"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/requirements.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/requirements.yaml",
+      "status": "unchanged",
+      "original_sha256": "94497226e883948b7438f03751b91fa6843d9006d56fcce22967149273d82756",
+      "current_sha256": "94497226e883948b7438f03751b91fa6843d9006d56fcce22967149273d82756"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/rules.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/rules.yaml",
+      "status": "unchanged",
+      "original_sha256": "72739d9a604c55ca63ca4e549dec010358cb311f5357e04922d76f75e78237c4",
+      "current_sha256": "72739d9a604c55ca63ca4e549dec010358cb311f5357e04922d76f75e78237c4"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/sources.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/sources.yaml",
+      "status": "unchanged",
+      "original_sha256": "2d161abf6a57d817ff1ab48169490ee5501facb02a67e84b903e35691d4302b0",
+      "current_sha256": "2d161abf6a57d817ff1ab48169490ee5501facb02a67e84b903e35691d4302b0"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/stories.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/stories.yaml",
+      "status": "unchanged",
+      "original_sha256": "2b2e9c6b99326ebd837a0ee20352db56185bfc841779312576c9b32fbcbaebac",
+      "current_sha256": "2b2e9c6b99326ebd837a0ee20352db56185bfc841779312576c9b32fbcbaebac"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/synthetic-scope.md",
+      "current": "docs/agentic/examples/synthetic-workpack/synthetic-scope.md",
+      "status": "unchanged",
+      "original_sha256": "6262b35f39ffbe1889261b381be35fa49467773f44668136a60f842b3b37037e",
+      "current_sha256": "6262b35f39ffbe1889261b381be35fa49467773f44668136a60f842b3b37037e"
+    },
+    {
+      "original": "docs/agentic/examples/synthetic-workpack/test-cases.yaml",
+      "current": "docs/agentic/examples/synthetic-workpack/test-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "5dac168601fec3aa76a942830cb353673604d4dc9ec2d972c88ffcfeb1f56b32",
+      "current_sha256": "5dac168601fec3aa76a942830cb353673604d4dc9ec2d972c88ffcfeb1f56b32"
+    },
+    {
+      "original": "docs/agentic/history/end-to-end-delivery-guide-v0.2.md",
+      "current": "docs/agentic/history/end-to-end-delivery-guide-v0.2.md",
+      "status": "unchanged",
+      "original_sha256": "4f3192704b638cd64a4c49579c6cc3ef2620e281586acb08d883d7e7ee2039ec",
+      "current_sha256": "4f3192704b638cd64a4c49579c6cc3ef2620e281586acb08d883d7e7ee2039ec"
+    },
+    {
+      "original": "docs/agentic/history/end-to-end-delivery-guide-v0.3.md",
+      "current": "docs/agentic/history/end-to-end-delivery-guide-v0.3.md",
+      "status": "unchanged",
+      "original_sha256": "9525c24928456fe02a99e6ad97965c41ddb71dda38655fb4126bdb18ed98a92e",
+      "current_sha256": "9525c24928456fe02a99e6ad97965c41ddb71dda38655fb4126bdb18ed98a92e"
+    },
+    {
+      "original": "docs/agentic/history/profile-evolution-inventory.json",
+      "current": "docs/agentic/history/profile-evolution-inventory.json",
+      "status": "unchanged",
+      "original_sha256": "7dd1ccf269df392d6c391b41ef2c8a57f9eb12f269bbc08c12f3ace2ee24b8f4",
+      "current_sha256": "7dd1ccf269df392d6c391b41ef2c8a57f9eb12f269bbc08c12f3ace2ee24b8f4"
+    },
+    {
+      "original": "docs/agentic/history/reconstruction-inventory.json",
+      "current": "docs/agentic/history/reconstruction-inventory.json",
+      "status": "unchanged",
+      "original_sha256": "b5e2313bde9626aa34753930753169fcd200fe60be11e7a647e64a3ce3f60fa2",
+      "current_sha256": "b5e2313bde9626aa34753930753169fcd200fe60be11e7a647e64a3ce3f60fa2"
+    },
+    {
+      "original": "docs/agentic/human-approval-policy.md",
+      "current": "docs/agentic/human-approval-policy.md",
+      "status": "unchanged",
+      "original_sha256": "02eecb94b4d3014ca240f7015ac1191ad50bc60e8126852f761c861a2d153e3f",
+      "current_sha256": "02eecb94b4d3014ca240f7015ac1191ad50bc60e8126852f761c861a2d153e3f"
+    },
+    {
+      "original": "docs/agentic/prompts/continue-stage.md",
+      "current": "docs/agentic/prompts/continue-stage.md",
+      "status": "modified",
+      "original_sha256": "73ce7cc929670cc1d7c8500829eed505d3f3f98932c3304bb2f0ef030ac6061a",
+      "current_sha256": "8b8a50b59177808fb42c20a7d0b94972100bfe63aadf8134321db10728b5fd3a"
+    },
+    {
+      "original": "docs/agentic/prompts/start-discovery.md",
+      "current": "docs/agentic/prompts/start-discovery.md",
+      "status": "modified",
+      "original_sha256": "64632d64bd3b6f409e6841fafd3500ce85575410121cf102335891f7fb018f25",
+      "current_sha256": "8f0b490485747d09a8794630d18338c9d0d9b7aaba7ce034f7d3d8ebc5bf9151"
+    },
+    {
+      "original": "docs/agentic/quality-gates.md",
+      "current": "docs/agentic/quality-gates.md",
+      "status": "unchanged",
+      "original_sha256": "8995ae92169a908a768f57776013260621f439d777adba987ca59203fb425364",
+      "current_sha256": "8995ae92169a908a768f57776013260621f439d777adba987ca59203fb425364"
+    },
+    {
+      "original": "docs/agentic/roles/aws-infrastructure.md",
+      "current": "docs/agentic/roles/cloud-infrastructure.md",
+      "status": "moved-modified",
+      "original_sha256": "b2018ac7d1a3cf5177fa9ac029aa3c65f646c6bedd9e246b9d9e51f4035c2789",
+      "current_sha256": "aca9771a9e51b4f02e1d2d139bac5ffefafb2cad46c5d2d556ddf651b34efd79"
+    },
+    {
+      "original": "docs/agentic/roles/business-analyst.md",
+      "current": "docs/agentic/roles/business-analyst.md",
+      "status": "modified",
+      "original_sha256": "2e9b3b80dad7b47d9edf5dd597a7bce893ba18136842c9daa60c38b597b36747",
+      "current_sha256": "e9088685c1358ff299eb272a217080e5fcd9fc337b1608a6299d6523af0648c4"
+    },
+    {
+      "original": "docs/agentic/roles/data-architect.md",
+      "current": "docs/agentic/roles/data-architect.md",
+      "status": "modified",
+      "original_sha256": "d73befb08c3c6d2d4e7da59747602c9d15bd9d427753b9a4002e51295eeb652a",
+      "current_sha256": "26a59300670d3a33edef56716687627b97c8ba88d18f44802222dc5d2f107cf0"
+    },
+    {
+      "original": "docs/agentic/roles/data-engineer.md",
+      "current": "docs/agentic/roles/data-engineer.md",
+      "status": "modified",
+      "original_sha256": "b2ab3de284a96e35e5b487023a86209bc16d975cd0cb2092cde7d2c5ad82d766",
+      "current_sha256": "210d96f4ef5bd7a6f7053aca3b3154afce9177dffd13b2bba01637429970787c"
+    },
+    {
+      "original": "docs/agentic/roles/delivery-planner.md",
+      "current": "docs/agentic/roles/delivery-planner.md",
+      "status": "modified",
+      "original_sha256": "91d3b39841eb0bca35688de71e5798314833bfc005686462401f0e83567e5a87",
+      "current_sha256": "40c614dcf7e07656bfd6c68eb28a99b8852140e2c0adb792336bfecf31a64051"
+    },
+    {
+      "original": "docs/agentic/roles/devops-engineer.md",
+      "current": "docs/agentic/roles/devops-engineer.md",
+      "status": "modified",
+      "original_sha256": "389a4ecea2b062e7c193d81fab3d098e2886b4e4062dd2c1e0bd20663161e5a6",
+      "current_sha256": "be24d762219ce9489a889f7710e07430295365d153a4148b0b76027998d6d3db"
+    },
+    {
+      "original": "docs/agentic/roles/qa-engineer.md",
+      "current": "docs/agentic/roles/qa-engineer.md",
+      "status": "modified",
+      "original_sha256": "94fa8a14522d00b5bc2d2ef6c6f6175c74409540d1bc8c555fadc3a44f884062",
+      "current_sha256": "8e3f7d12bd16380f81880db724017560f8152aaef99c5310c723a8e97af097ec"
+    },
+    {
+      "original": "docs/agentic/roles/security-reviewer.md",
+      "current": "docs/agentic/roles/security-reviewer.md",
+      "status": "modified",
+      "original_sha256": "878d905aafea65fd6bbd9ef824ebed66e1046bbc9a11bbff6baec8783b629157",
+      "current_sha256": "4e85f8cf712686e69ae8d01628e2cc0d4eeb2c34655fcfbea26956d852751c6d"
+    },
+    {
+      "original": "docs/agentic/skill-catalog.md",
+      "current": "docs/agentic/skill-catalog.md",
+      "status": "modified",
+      "original_sha256": "fba5e6efb695aaa9d8f9d541a0355c33d847c01a11f7ac1318e9b8aa90b6d6bc",
+      "current_sha256": "615f2bb57fbbf7971e091f8280dcf6ff81a90e5b50201727351b763722e7cc8c"
+    },
+    {
+      "original": "docs/agentic/technology-profile-guide.md",
+      "current": "docs/agentic/technology-profile-guide.md",
+      "status": "modified",
+      "original_sha256": "bbc4e1bb2ff9a5dbb4e8d6fddbe62680cd96ad7a28bdfd405d295009461a6118",
+      "current_sha256": "1823a0d3add2c2329feed5ac57c284d9701c8063f12a18dc9c165a9e4195f7b2"
+    },
+    {
+      "original": "docs/agentic/templates/adr.md",
+      "current": "docs/agentic/templates/adr.md",
+      "status": "unchanged",
+      "original_sha256": "8d8352f87e63bbf54cf7eae65fda0d88a74d8ee78cbcb6587f22f23cb1b90741",
+      "current_sha256": "8d8352f87e63bbf54cf7eae65fda0d88a74d8ee78cbcb6587f22f23cb1b90741"
+    },
+    {
+      "original": "docs/agentic/templates/architecture-review.md",
+      "current": "docs/agentic/templates/architecture-review.md",
+      "status": "unchanged",
+      "original_sha256": "32d05e56dac5f18124fbd10f1c2d54015a178b276d5e55bdb8c84a6f99359c14",
+      "current_sha256": "32d05e56dac5f18124fbd10f1c2d54015a178b276d5e55bdb8c84a6f99359c14"
+    },
+    {
+      "original": "docs/agentic/templates/backlog.md",
+      "current": "docs/agentic/templates/backlog.md",
+      "status": "unchanged",
+      "original_sha256": "b1bc6145712119d66d7713af0f117c2361111bc65ebf8e5b9c7ce2ebcaba6567",
+      "current_sha256": "b1bc6145712119d66d7713af0f117c2361111bc65ebf8e5b9c7ce2ebcaba6567"
+    },
+    {
+      "original": "docs/agentic/templates/datasets.yaml",
+      "current": "docs/agentic/templates/datasets.yaml",
+      "status": "unchanged",
+      "original_sha256": "76b6e4975753c741f7c993a549171d2ace826e2c3ed0d721586821dbd0ed4d96",
+      "current_sha256": "76b6e4975753c741f7c993a549171d2ace826e2c3ed0d721586821dbd0ed4d96"
+    },
+    {
+      "original": "docs/agentic/templates/definition-of-done-review.md",
+      "current": "docs/agentic/templates/definition-of-done-review.md",
+      "status": "unchanged",
+      "original_sha256": "f1d258e857db354d6405bac1f7255ec68f333f642f9b3324da4d296333b8c93f",
+      "current_sha256": "f1d258e857db354d6405bac1f7255ec68f333f642f9b3324da4d296333b8c93f"
+    },
+    {
+      "original": "docs/agentic/templates/dependencies.md",
+      "current": "docs/agentic/templates/dependencies.md",
+      "status": "unchanged",
+      "original_sha256": "a83217dfe3097a202c710c020d6cfb980c4fafc3a4921c50b2491ba23285b04a",
+      "current_sha256": "a83217dfe3097a202c710c020d6cfb980c4fafc3a4921c50b2491ba23285b04a"
+    },
+    {
+      "original": "docs/agentic/templates/discovery-assessment.md",
+      "current": "docs/agentic/templates/discovery-assessment.md",
+      "status": "unchanged",
+      "original_sha256": "6e614400fa326c7c4d55cc2ce2b5f2f383076b07c7396a23866483f5bd6b2711",
+      "current_sha256": "6e614400fa326c7c4d55cc2ce2b5f2f383076b07c7396a23866483f5bd6b2711"
+    },
+    {
+      "original": "docs/agentic/templates/evidence.yaml",
+      "current": "docs/agentic/templates/evidence.yaml",
+      "status": "unchanged",
+      "original_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2",
+      "current_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2"
+    },
+    {
+      "original": "docs/agentic/templates/gaps.yaml",
+      "current": "docs/agentic/templates/gaps.yaml",
+      "status": "unchanged",
+      "original_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6",
+      "current_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6"
+    },
+    {
+      "original": "docs/agentic/templates/gates.yaml",
+      "current": "docs/agentic/templates/gates.yaml",
+      "status": "unchanged",
+      "original_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae",
+      "current_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae"
+    },
+    {
+      "original": "docs/agentic/templates/implementation-plan.md",
+      "current": "docs/agentic/templates/implementation-plan.md",
+      "status": "unchanged",
+      "original_sha256": "c50f25df105f2a53650166f75e6bf08e0488234a552ce9c47012a57c1e1f29f2",
+      "current_sha256": "c50f25df105f2a53650166f75e6bf08e0488234a552ce9c47012a57c1e1f29f2"
+    },
+    {
+      "original": "docs/agentic/templates/mappings.yaml",
+      "current": "docs/agentic/templates/mappings.yaml",
+      "status": "unchanged",
+      "original_sha256": "93878a88ea06f4d07588f45bdbc7d22cfb1cd9046a11b79f4cbe20d19e617aa8",
+      "current_sha256": "93878a88ea06f4d07588f45bdbc7d22cfb1cd9046a11b79f4cbe20d19e617aa8"
+    },
+    {
+      "original": "docs/agentic/templates/pipelines.yaml",
+      "current": "docs/agentic/templates/pipelines.yaml",
+      "status": "unchanged",
+      "original_sha256": "359cc694416d71fdc2c43a1f7b369b8584d7f6994bd784b9ce2c74d2cc66890f",
+      "current_sha256": "359cc694416d71fdc2c43a1f7b369b8584d7f6994bd784b9ce2c74d2cc66890f"
+    },
+    {
+      "original": "docs/agentic/templates/release-readiness.md",
+      "current": "docs/agentic/templates/release-readiness.md",
+      "status": "unchanged",
+      "original_sha256": "e0083e22be8f89ad70c5eecdfc3149c9bed26f023018d2f286598aba928eef86",
+      "current_sha256": "e0083e22be8f89ad70c5eecdfc3149c9bed26f023018d2f286598aba928eef86"
+    },
+    {
+      "original": "docs/agentic/templates/requirements-summary.md",
+      "current": "docs/agentic/templates/requirements-summary.md",
+      "status": "unchanged",
+      "original_sha256": "c95c7fe5c44b7287b24c665cf1edc935a5ff688804f220d5b81757f45975a06b",
+      "current_sha256": "c95c7fe5c44b7287b24c665cf1edc935a5ff688804f220d5b81757f45975a06b"
+    },
+    {
+      "original": "docs/agentic/templates/requirements.yaml",
+      "current": "docs/agentic/templates/requirements.yaml",
+      "status": "unchanged",
+      "original_sha256": "dca4cfe3c44a03ee05ef2d7c1a680afff3a814fa0c6c4f339750fca0bab2fbc8",
+      "current_sha256": "dca4cfe3c44a03ee05ef2d7c1a680afff3a814fa0c6c4f339750fca0bab2fbc8"
+    },
+    {
+      "original": "docs/agentic/templates/rules.yaml",
+      "current": "docs/agentic/templates/rules.yaml",
+      "status": "unchanged",
+      "original_sha256": "e0dfa70eb69d47fe9cb2be8a4fcd53e74cf7fe26fcbb1f06912b57a9c028e4e0",
+      "current_sha256": "e0dfa70eb69d47fe9cb2be8a4fcd53e74cf7fe26fcbb1f06912b57a9c028e4e0"
+    },
+    {
+      "original": "docs/agentic/templates/source-inventory.md",
+      "current": "docs/agentic/templates/source-inventory.md",
+      "status": "unchanged",
+      "original_sha256": "63795c57b8c1bb134a631f9bf05f8b24f56037bf7a6cbcc03ba0be80c71c00e1",
+      "current_sha256": "63795c57b8c1bb134a631f9bf05f8b24f56037bf7a6cbcc03ba0be80c71c00e1"
+    },
+    {
+      "original": "docs/agentic/templates/sources.yaml",
+      "current": "docs/agentic/templates/sources.yaml",
+      "status": "unchanged",
+      "original_sha256": "f306b85b98942b7695337e5c1fe3613d282c917f3521216eb7be71e770e4259d",
+      "current_sha256": "f306b85b98942b7695337e5c1fe3613d282c917f3521216eb7be71e770e4259d"
+    },
+    {
+      "original": "docs/agentic/templates/stories.yaml",
+      "current": "docs/agentic/templates/stories.yaml",
+      "status": "unchanged",
+      "original_sha256": "f1432f563c5cc29c64a9237706db0aa5ae1ff05c1af42f34acf0c1d53110995b",
+      "current_sha256": "f1432f563c5cc29c64a9237706db0aa5ae1ff05c1af42f34acf0c1d53110995b"
+    },
+    {
+      "original": "docs/agentic/templates/test-cases.yaml",
+      "current": "docs/agentic/templates/test-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "bd05a23dbe256108a5aaf81f0f9df7f1152a245485bda0acb9ccc9fa9863d190",
+      "current_sha256": "bd05a23dbe256108a5aaf81f0f9df7f1152a245485bda0acb9ccc9fa9863d190"
+    },
+    {
+      "original": "docs/agentic/templates/traceability-report.md",
+      "current": "docs/agentic/templates/traceability-report.md",
+      "status": "unchanged",
+      "original_sha256": "1c44c85d3377ec63385c0809b1b41dd0615119cd11e0bb62ff34290f7fb1eced",
+      "current_sha256": "1c44c85d3377ec63385c0809b1b41dd0615119cd11e0bb62ff34290f7fb1eced"
+    },
+    {
+      "original": "docs/agentic/templates/use-cases.yaml",
+      "current": "docs/agentic/templates/use-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "fcedcd4d6809856233a6598539125ece6d4df526c36f7b527346fb405349c5f2",
+      "current_sha256": "fcedcd4d6809856233a6598539125ece6d4df526c36f7b527346fb405349c5f2"
+    },
+    {
+      "original": "docs/agentic/traceability-model.md",
+      "current": "docs/agentic/traceability-model.md",
+      "status": "unchanged",
+      "original_sha256": "9034149dded6772a8f755379522c649288c00863eca2e6d4024ea34d7732a2eb",
+      "current_sha256": "9034149dded6772a8f755379522c649288c00863eca2e6d4024ea34d7732a2eb"
+    },
+    {
+      "original": "docs/agentic/transformation-engineering-guide.md",
+      "current": "docs/agentic/transformation-engineering-guide.md",
+      "status": "modified",
+      "original_sha256": "a597659275f6be0a7329fd3d72b7081c7d54b3e3e4ffa906626434321ca02d6e",
+      "current_sha256": "c42710fe272b440c893e88036cc817d414a0b780d8eaaebfe442a38f197a2d41"
+    },
+    {
+      "original": "docs/agentic/validation-v0.2.md",
+      "current": "docs/agentic/validation-v0.2.md",
+      "status": "unchanged",
+      "original_sha256": "c2c427b1a51fb8105a8e3b1aa1a8f84ceabc7d36e585bd03e710a8b4fdbf94d0",
+      "current_sha256": "c2c427b1a51fb8105a8e3b1aa1a8f84ceabc7d36e585bd03e710a8b4fdbf94d0"
+    },
+    {
+      "original": "docs/agentic/validation-v0.3.md",
+      "current": "docs/agentic/validation-v0.3.md",
+      "status": "unchanged",
+      "original_sha256": "e3091d22ea61ff67f6ef4c1069a062b38cafeb91702f5ed1830fd9ee8c180573",
+      "current_sha256": "e3091d22ea61ff67f6ef4c1069a062b38cafeb91702f5ed1830fd9ee8c180573"
+    },
+    {
+      "original": "docs/agentic/validation-v0.4.md",
+      "current": "docs/agentic/validation-v0.4.md",
+      "status": "unchanged",
+      "original_sha256": "d533ef4d9e7ffa2f7d6ba831576482175613d63ba06ca884eeccd59399954166",
+      "current_sha256": "d533ef4d9e7ffa2f7d6ba831576482175613d63ba06ca884eeccd59399954166"
+    },
+    {
+      "original": "docs/agentic/workflow.md",
+      "current": "docs/agentic/workflow.md",
+      "status": "unchanged",
+      "original_sha256": "d070a69307ef0bb911f799cbe2a7a0cb4b6322dfe0f0ffceeb38bf2a3b31c8ec",
+      "current_sha256": "d070a69307ef0bb911f799cbe2a7a0cb4b6322dfe0f0ffceeb38bf2a3b31c8ec"
+    },
+    {
+      "original": "docs/agentic/workflows/README.md",
+      "current": "docs/agentic/workflows/README.md",
+      "status": "modified",
+      "original_sha256": "ff879e640682370cf4cec6f733686cab1550884255a588a0676b9c0cc0e8f7b2",
+      "current_sha256": "38f58223febf2aac594c92d936b3b00913f43d3ecaff1bc2e02426c14d11ee57"
+    },
+    {
+      "original": "docs/agentic/workflows/design.yaml",
+      "current": "docs/agentic/workflows/design.yaml",
+      "status": "modified",
+      "original_sha256": "e7833ec84ec98e595842d4fbb43658abea1fa1baf659968a2752ec1a595b135a",
+      "current_sha256": "478955793b7862226d7f66396cae98e84e8abad399a1154c010cbbc72abfb4e2"
+    },
+    {
+      "original": "docs/agentic/workflows/discovery.yaml",
+      "current": "docs/agentic/workflows/discovery.yaml",
+      "status": "modified",
+      "original_sha256": "3e07eba3562b2ec698854adbb1d43455b50a5549a3db060bb3df096dfa543e12",
+      "current_sha256": "15a05124a43d41ab8ecabbbb46e054401c196190d87123cf7358500b9b9b5076"
+    },
+    {
+      "original": "docs/agentic/workflows/implementation.yaml",
+      "current": "docs/agentic/workflows/implementation.yaml",
+      "status": "modified",
+      "original_sha256": "d69a7ca8fbb3b0ba8ea44578ec4da02da896f0906680a35294725e9090e9b3a1",
+      "current_sha256": "43f6f705c72e5ab0a13cefc968a83dd1ceb95fcc03a51be7d1c0e9c4edf3c255"
+    },
+    {
+      "original": "docs/agentic/workflows/planning.yaml",
+      "current": "docs/agentic/workflows/planning.yaml",
+      "status": "unchanged",
+      "original_sha256": "1de33ef5fabaefe40de57ec206209ef682595a44ca3ca7c6442e755ba518adc4",
+      "current_sha256": "1de33ef5fabaefe40de57ec206209ef682595a44ca3ca7c6442e755ba518adc4"
+    },
+    {
+      "original": "docs/agentic/workflows/requirements.yaml",
+      "current": "docs/agentic/workflows/requirements.yaml",
+      "status": "unchanged",
+      "original_sha256": "eb402723f8c517cf99f8fd0c719f99aebf38fbf10887988b9fbd7de112b0e233",
+      "current_sha256": "eb402723f8c517cf99f8fd0c719f99aebf38fbf10887988b9fbd7de112b0e233"
+    },
+    {
+      "original": "docs/agentic/workflows/validation.yaml",
+      "current": "docs/agentic/workflows/validation.yaml",
+      "status": "unchanged",
+      "original_sha256": "6a10072965453502cdbb594852335461c8ef6de5199364159b79c4eac5226482",
+      "current_sha256": "6a10072965453502cdbb594852335461c8ef6de5199364159b79c4eac5226482"
+    },
+    {
+      "original": "docs/architecture/cloud-agnostic-core.md",
+      "current": "docs/architecture/cloud-agnostic-core.md",
+      "status": "modified",
+      "original_sha256": "333ed725b9ca5e84c9583aa2243fcd2574027500209c117ba0ebbc2f7258ace4",
+      "current_sha256": "193967d00e1cb74f56503b767b0187fcfe50244224ed5c108042c8ab04b49bb1"
+    },
+    {
+      "original": "docs/architecture/high-level-design.md",
+      "current": "profiles/aws-glue/assets/docs/architecture/high-level-design.md",
+      "status": "moved-unchanged",
+      "original_sha256": "ceea46d2265a97537a933cb603bcda625029f531a7839cc83b2d90d785593b17",
+      "current_sha256": "ceea46d2265a97537a933cb603bcda625029f531a7839cc83b2d90d785593b17"
+    },
+    {
+      "original": "docs/architecture/low-level-design.md",
+      "current": "profiles/aws-glue/assets/docs/architecture/low-level-design.md",
+      "status": "moved-unchanged",
+      "original_sha256": "11ee169c4d91c4a50af7bacc5d5555d8cc975ff1983642bdc2b3461e4312ae33",
+      "current_sha256": "11ee169c4d91c4a50af7bacc5d5555d8cc975ff1983642bdc2b3461e4312ae33"
+    },
+    {
+      "original": "docs/architecture/references.md",
+      "current": "profiles/aws-glue/assets/docs/architecture/references.md",
+      "status": "moved-unchanged",
+      "original_sha256": "cd4e05a78be114141ae02b00711b31fb8f636813fe322625a32236c28658188b",
+      "current_sha256": "cd4e05a78be114141ae02b00711b31fb8f636813fe322625a32236c28658188b"
+    },
+    {
+      "original": "docs/discovery/AGENTS.md",
+      "current": "docs/discovery/AGENTS.md",
+      "status": "unchanged",
+      "original_sha256": "a7bef35066b933573e0213ec6d638de2029f93bf18c48941dbc17b0bc2a7cf5a",
+      "current_sha256": "a7bef35066b933573e0213ec6d638de2029f93bf18c48941dbc17b0bc2a7cf5a"
+    },
+    {
+      "original": "docs/discovery/README.md",
+      "current": "docs/discovery/README.md",
+      "status": "unchanged",
+      "original_sha256": "2780ff1027ca4f5f6e3c6da3715d46b45926b9850ae907ed64e9d635db23e6c8",
+      "current_sha256": "2780ff1027ca4f5f6e3c6da3715d46b45926b9850ae907ed64e9d635db23e6c8"
+    },
+    {
+      "original": "docs/discovery/inputs/README.md",
+      "current": "docs/discovery/inputs/README.md",
+      "status": "unchanged",
+      "original_sha256": "00117cd0ff329e7321236bd243f4f1e12468c413e4a3b2723c3f9d929d5d0ba3",
+      "current_sha256": "00117cd0ff329e7321236bd243f4f1e12468c413e4a3b2723c3f9d929d5d0ba3"
+    },
+    {
+      "original": "docs/operations/deployment-guide.md",
+      "current": "profiles/aws-glue/assets/docs/operations/deployment-guide.md",
+      "status": "moved-unchanged",
+      "original_sha256": "6b08c6bd22f06cca75a7d5fd12fd0fcb461d2c9602880914e175ae9d4b5138eb",
+      "current_sha256": "6b08c6bd22f06cca75a7d5fd12fd0fcb461d2c9602880914e175ae9d4b5138eb"
+    },
+    {
+      "original": "docs/operations/runbook.md",
+      "current": "profiles/aws-glue/assets/docs/operations/runbook.md",
+      "status": "moved-unchanged",
+      "original_sha256": "68e6fe42cd5d222e8f410d698afb1d368ea94caeeee126cc31f1a120a784c5e9",
+      "current_sha256": "68e6fe42cd5d222e8f410d698afb1d368ea94caeeee126cc31f1a120a784c5e9"
+    },
+    {
+      "original": "docs/operations/troubleshooting.md",
+      "current": "profiles/aws-glue/assets/docs/operations/troubleshooting.md",
+      "status": "moved-unchanged",
+      "original_sha256": "3d2802b1aaea35334453a12cddc65bda6147c0a99a0f0614c0962d5b4215b160",
+      "current_sha256": "3d2802b1aaea35334453a12cddc65bda6147c0a99a0f0614c0962d5b4215b160"
+    },
+    {
+      "original": "docs/planning/backlog.md",
+      "current": "docs/planning/backlog.md",
+      "status": "modified",
+      "original_sha256": "f5a12a96f1119498c3472a3f3f780a1b30a1cc825a557b7606ecccd45d14cc04",
+      "current_sha256": "8717372e702eac4d5f8ccd0333c3c5a4fdee57a5bd1e6ede742c03a3a4c0f875"
+    },
+    {
+      "original": "docs/planning/current-status.md",
+      "current": "docs/planning/current-status.md",
+      "status": "modified",
+      "original_sha256": "300f2b9600d3d8ef1757e01755c8c3b97b5b6286e77bc998d5ab9aaae1369cf3",
+      "current_sha256": "ac13c14513cd25ad127d285ef2a97371cc3935df89b1c98ee7fa0800d60a0929"
+    },
+    {
+      "original": "docs/planning/definition-of-done.md",
+      "current": "docs/planning/definition-of-done.md",
+      "status": "modified",
+      "original_sha256": "b3a6f75d96614b17468e975e668698851a4122f2ed7c71cb6c183ce793d3a8fe",
+      "current_sha256": "1a3c51c6b658f0c06148f3e8f575fe65d9f653bb70d38d7a59cec11aa4911d24"
+    },
+    {
+      "original": "docs/planning/definition-of-ready.md",
+      "current": "docs/planning/definition-of-ready.md",
+      "status": "modified",
+      "original_sha256": "40957d5765ed75f94bed8232a3f3de4097d6888b3b9c4d32e46fd3571b0ed33f",
+      "current_sha256": "6498cbceb722d449592b9480c0bc15cdb571cc9641c74661a3337ab844481e39"
+    },
+    {
+      "original": "docs/planning/roadmap.md",
+      "current": "docs/planning/roadmap.md",
+      "status": "modified",
+      "original_sha256": "0bf23e107641ad7bc9abb344f3dac01e65d749a4e6ce51dba903c7ad7298ff5c",
+      "current_sha256": "fedbe05f2741a7ffa7f0e0e309dddc1c1f574aee264185bccaebbb6439a881ac"
+    },
+    {
+      "original": "docs/project/AGENTS.md",
+      "current": "docs/project/AGENTS.md",
+      "status": "unchanged",
+      "original_sha256": "522ed7a826189dee111db288167621d91412116df5f6b2e6f4f8075b62eb8e26",
+      "current_sha256": "522ed7a826189dee111db288167621d91412116df5f6b2e6f4f8075b62eb8e26"
+    },
+    {
+      "original": "docs/project/README.md",
+      "current": "docs/project/README.md",
+      "status": "modified",
+      "original_sha256": "682e757addaae4737723dacea4dc1d367093f0b4be1de6fa02a7c8621b410bbf",
+      "current_sha256": "f23f89544e08780c3e14a00d23e02ecf9338527cfb8c02693638293ebe749996"
+    },
+    {
+      "original": "docs/project/datasets.yaml",
+      "current": "docs/project/datasets.yaml",
+      "status": "unchanged",
+      "original_sha256": "76b6e4975753c741f7c993a549171d2ace826e2c3ed0d721586821dbd0ed4d96",
+      "current_sha256": "76b6e4975753c741f7c993a549171d2ace826e2c3ed0d721586821dbd0ed4d96"
+    },
+    {
+      "original": "docs/project/evidence.yaml",
+      "current": "docs/project/evidence.yaml",
+      "status": "unchanged",
+      "original_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2",
+      "current_sha256": "d8fa5317f62cd57a43180b5bc3d8b2c14fa9a8cf8308c7923da61c0cdfb0b0d2"
+    },
+    {
+      "original": "docs/project/gaps.yaml",
+      "current": "docs/project/gaps.yaml",
+      "status": "unchanged",
+      "original_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6",
+      "current_sha256": "69ae29a8c82d0412859407fc59f23024d78026dd7c583223d22b29c0e6bf51a6"
+    },
+    {
+      "original": "docs/project/gates.yaml",
+      "current": "docs/project/gates.yaml",
+      "status": "unchanged",
+      "original_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae",
+      "current_sha256": "9f64f7c3007c0adabd2f18d2f5bf7853267026a04c3621824e2e1c203ac28dae"
+    },
+    {
+      "original": "docs/project/mappings.yaml",
+      "current": "docs/project/mappings.yaml",
+      "status": "unchanged",
+      "original_sha256": "93878a88ea06f4d07588f45bdbc7d22cfb1cd9046a11b79f4cbe20d19e617aa8",
+      "current_sha256": "93878a88ea06f4d07588f45bdbc7d22cfb1cd9046a11b79f4cbe20d19e617aa8"
+    },
+    {
+      "original": "docs/project/pipelines.yaml",
+      "current": "docs/project/pipelines.yaml",
+      "status": "unchanged",
+      "original_sha256": "359cc694416d71fdc2c43a1f7b369b8584d7f6994bd784b9ce2c74d2cc66890f",
+      "current_sha256": "359cc694416d71fdc2c43a1f7b369b8584d7f6994bd784b9ce2c74d2cc66890f"
+    },
+    {
+      "original": "docs/project/requirements.yaml",
+      "current": "docs/project/requirements.yaml",
+      "status": "unchanged",
+      "original_sha256": "dca4cfe3c44a03ee05ef2d7c1a680afff3a814fa0c6c4f339750fca0bab2fbc8",
+      "current_sha256": "dca4cfe3c44a03ee05ef2d7c1a680afff3a814fa0c6c4f339750fca0bab2fbc8"
+    },
+    {
+      "original": "docs/project/rules.yaml",
+      "current": "docs/project/rules.yaml",
+      "status": "unchanged",
+      "original_sha256": "e0dfa70eb69d47fe9cb2be8a4fcd53e74cf7fe26fcbb1f06912b57a9c028e4e0",
+      "current_sha256": "e0dfa70eb69d47fe9cb2be8a4fcd53e74cf7fe26fcbb1f06912b57a9c028e4e0"
+    },
+    {
+      "original": "docs/project/sources.yaml",
+      "current": "docs/project/sources.yaml",
+      "status": "unchanged",
+      "original_sha256": "f306b85b98942b7695337e5c1fe3613d282c917f3521216eb7be71e770e4259d",
+      "current_sha256": "f306b85b98942b7695337e5c1fe3613d282c917f3521216eb7be71e770e4259d"
+    },
+    {
+      "original": "docs/project/status.md",
+      "current": "docs/project/status.md",
+      "status": "unchanged",
+      "original_sha256": "b280f2db58efe34c63b1015a566fa7e9239b19b6b1689b0bc00d7573fa672171",
+      "current_sha256": "b280f2db58efe34c63b1015a566fa7e9239b19b6b1689b0bc00d7573fa672171"
+    },
+    {
+      "original": "docs/project/stories.yaml",
+      "current": "docs/project/stories.yaml",
+      "status": "unchanged",
+      "original_sha256": "f1432f563c5cc29c64a9237706db0aa5ae1ff05c1af42f34acf0c1d53110995b",
+      "current_sha256": "f1432f563c5cc29c64a9237706db0aa5ae1ff05c1af42f34acf0c1d53110995b"
+    },
+    {
+      "original": "docs/project/test-cases.yaml",
+      "current": "docs/project/test-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "bd05a23dbe256108a5aaf81f0f9df7f1152a245485bda0acb9ccc9fa9863d190",
+      "current_sha256": "bd05a23dbe256108a5aaf81f0f9df7f1152a245485bda0acb9ccc9fa9863d190"
+    },
+    {
+      "original": "docs/project/use-cases.yaml",
+      "current": "docs/project/use-cases.yaml",
+      "status": "unchanged",
+      "original_sha256": "fcedcd4d6809856233a6598539125ece6d4df526c36f7b527346fb405349c5f2",
+      "current_sha256": "fcedcd4d6809856233a6598539125ece6d4df526c36f7b527346fb405349c5f2"
+    },
+    {
+      "original": "docs/requirements/business-requirements.md",
+      "current": "profiles/aws-glue/assets/docs/requirements/business-requirements.md",
+      "status": "moved-unchanged",
+      "original_sha256": "9a0dbc0735b17cd3bf98779b906f5f0402517a58b799d75fda3b53fecbf552d0",
+      "current_sha256": "9a0dbc0735b17cd3bf98779b906f5f0402517a58b799d75fda3b53fecbf552d0"
+    },
+    {
+      "original": "docs/requirements/non-functional-requirements.md",
+      "current": "profiles/aws-glue/assets/docs/requirements/non-functional-requirements.md",
+      "status": "moved-unchanged",
+      "original_sha256": "dcf00240328967525aed603a2c5582d9e5575a70fa2d4efc02ea302275f70e10",
+      "current_sha256": "dcf00240328967525aed603a2c5582d9e5575a70fa2d4efc02ea302275f70e10"
+    },
+    {
+      "original": "docs/standards/data-engineering.md",
+      "current": "docs/standards/data-engineering.md",
+      "status": "unchanged",
+      "original_sha256": "495b3fec9fb00b3d105cd89ffa2dce1d1b6a7c5a156e2ceb48221f772761cf75",
+      "current_sha256": "495b3fec9fb00b3d105cd89ffa2dce1d1b6a7c5a156e2ceb48221f772761cf75"
+    },
+    {
+      "original": "docs/standards/naming-conventions.md",
+      "current": "docs/standards/naming-conventions.md",
+      "status": "modified",
+      "original_sha256": "7de8ff798e5ba18459799081c9fc2c63fc9fe81acf54e337af52aa2e119cc263",
+      "current_sha256": "90b8aa4e3bc44ce09bcfeb13182fd6fa9d3818b252bf2c54f525ae0e52f06c27"
+    },
+    {
+      "original": "docs/standards/platform-boundaries.md",
+      "current": "docs/standards/platform-boundaries.md",
+      "status": "modified",
+      "original_sha256": "18ab5279014b069bc6da647100be7f9efd75b1ebcbb7c69b7e70283237619e26",
+      "current_sha256": "530c0b6027cd5eee9030d80abec2ee18f486197b76bec8a980e847c2a46dcb17"
+    },
+    {
+      "original": "docs/standards/repository-management.md",
+      "current": "docs/standards/repository-management.md",
+      "status": "modified",
+      "original_sha256": "385de65a012b930ffb12eab84bb07ac73efc67f2f31e79381e99d3e85b4140e5",
+      "current_sha256": "8cabba7a10de884e43747231e18a13410458623fa51f58b2ab7fc6be2b153e1b"
+    },
+    {
+      "original": "docs/standards/security.md",
+      "current": "docs/standards/security.md",
+      "status": "modified",
+      "original_sha256": "08c041e4eb8d4e26b27addd3fe1b0f5cd573eb588ad339782a006431d69fb2e9",
+      "current_sha256": "fd8565baa0e56378b042cb53a1f3e1f569fce18e6dd98be344745faabe193e20"
+    },
+    {
+      "original": "docs/standards/testing.md",
+      "current": "docs/standards/testing.md",
+      "status": "modified",
+      "original_sha256": "134907a97009e8aaf06e5706b9d54523159d8068078f421b6c13bd3f91859ae0",
+      "current_sha256": "b4b56d90bac9a0abf7e6d45bd88e33c7297c9bd72c5d1a90e870bde750d5453f"
+    },
+    {
+      "original": "infrastructure/AGENTS.md",
+      "current": "profiles/aws-glue/assets/infrastructure/AGENTS.md",
+      "status": "moved-unchanged",
+      "original_sha256": "3bf62c6d843b61f8e6395912692d028170ceb1a72e171affdee9181ca9fc384f",
+      "current_sha256": "3bf62c6d843b61f8e6395912692d028170ceb1a72e171affdee9181ca9fc384f"
+    },
+    {
+      "original": "infrastructure/bootstrap/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/bootstrap/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "05fd9e6fc639b8e35da7b7c633c914a7ef209e35f4045a00ee81f1e92e1f93ee",
+      "current_sha256": "05fd9e6fc639b8e35da7b7c633c914a7ef209e35f4045a00ee81f1e92e1f93ee"
+    },
+    {
+      "original": "infrastructure/environments/dev/backend.hcl.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/dev/backend.hcl.example",
+      "status": "moved-unchanged",
+      "original_sha256": "c7786efdcb54a5655abf8929a706e96db8a34e1c730d25141b10890a26ffc7a1",
+      "current_sha256": "c7786efdcb54a5655abf8929a706e96db8a34e1c730d25141b10890a26ffc7a1"
+    },
+    {
+      "original": "infrastructure/environments/dev/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/dev/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "3d17fe33ffa9201e82c5357633c40b4e536d5e98ba887a53948e065f448ade39",
+      "current_sha256": "3d17fe33ffa9201e82c5357633c40b4e536d5e98ba887a53948e065f448ade39"
+    },
+    {
+      "original": "infrastructure/environments/dev/terraform.tfvars.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/dev/terraform.tfvars.example",
+      "status": "moved-unchanged",
+      "original_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa",
+      "current_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa"
+    },
+    {
+      "original": "infrastructure/environments/prod/backend.hcl.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/prod/backend.hcl.example",
+      "status": "moved-unchanged",
+      "original_sha256": "a426a916c6ce574d5cb86cf3ede8f82f8c1b2db8d87aed6c93de37129ca6041b",
+      "current_sha256": "a426a916c6ce574d5cb86cf3ede8f82f8c1b2db8d87aed6c93de37129ca6041b"
+    },
+    {
+      "original": "infrastructure/environments/prod/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/prod/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "de2ddece530ef85fc63a1c564c1f9b556a816a327148d9a50de5afa648869969",
+      "current_sha256": "de2ddece530ef85fc63a1c564c1f9b556a816a327148d9a50de5afa648869969"
+    },
+    {
+      "original": "infrastructure/environments/prod/terraform.tfvars.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/prod/terraform.tfvars.example",
+      "status": "moved-unchanged",
+      "original_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa",
+      "current_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa"
+    },
+    {
+      "original": "infrastructure/environments/uat/backend.hcl.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/uat/backend.hcl.example",
+      "status": "moved-unchanged",
+      "original_sha256": "a4336c684a2649ac8cba00a52cbd58e1fb55b631676f3325ae6a0bbf18480a92",
+      "current_sha256": "a4336c684a2649ac8cba00a52cbd58e1fb55b631676f3325ae6a0bbf18480a92"
+    },
+    {
+      "original": "infrastructure/environments/uat/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/uat/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "db4a1130011993984b4ed4451c1db61c6bb78923b3ab8c87db019289a29b0e25",
+      "current_sha256": "db4a1130011993984b4ed4451c1db61c6bb78923b3ab8c87db019289a29b0e25"
+    },
+    {
+      "original": "infrastructure/environments/uat/terraform.tfvars.example",
+      "current": "profiles/aws-glue/assets/infrastructure/environments/uat/terraform.tfvars.example",
+      "status": "moved-unchanged",
+      "original_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa",
+      "current_sha256": "8fa38a276ff48cc04e8be30ccb5f250a79851290821ba5029aba7e508a7bd5fa"
+    },
+    {
+      "original": "infrastructure/modules/catalog/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/modules/catalog/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "35111592be5c1f9dc23176234024655c322d881da2b2d5ed1ab8e7c119ed99b0",
+      "current_sha256": "35111592be5c1f9dc23176234024655c322d881da2b2d5ed1ab8e7c119ed99b0"
+    },
+    {
+      "original": "infrastructure/modules/platform/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/modules/platform/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "86be9e13cb530a330b04b7fb9b24753eebcc357d5f36013acbe90bf912ae835b",
+      "current_sha256": "86be9e13cb530a330b04b7fb9b24753eebcc357d5f36013acbe90bf912ae835b"
+    },
+    {
+      "original": "infrastructure/modules/processing/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/modules/processing/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "311ce27df68fadbacf9297fb127f20308289d78c8d5b699b166a9aa88dd65110",
+      "current_sha256": "311ce27df68fadbacf9297fb127f20308289d78c8d5b699b166a9aa88dd65110"
+    },
+    {
+      "original": "infrastructure/modules/storage/main.tf",
+      "current": "profiles/aws-glue/assets/infrastructure/modules/storage/main.tf",
+      "status": "moved-unchanged",
+      "original_sha256": "be08b6832321885f2367554942cfa41a27de7305f5e5f16651cbc297f19d4add",
+      "current_sha256": "be08b6832321885f2367554942cfa41a27de7305f5e5f16651cbc297f19d4add"
+    },
+    {
+      "original": "metadata/AGENTS.md",
+      "current": "metadata/AGENTS.md",
+      "status": "unchanged",
+      "original_sha256": "621fe1c42d460350e6cf659c1c125973b0491620088980a47b0dcf8cd9a776e5",
+      "current_sha256": "621fe1c42d460350e6cf659c1c125973b0491620088980a47b0dcf8cd9a776e5"
+    },
+    {
+      "original": "metadata/catalog/tables.yaml",
+      "current": "profiles/aws-glue/assets/metadata/catalog/tables.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "0ff477f93ce94022461941609a86ffeb8a174a07ec80dc0f9d00002daac1969d",
+      "current_sha256": "0ff477f93ce94022461941609a86ffeb8a174a07ec80dc0f9d00002daac1969d"
+    },
+    {
+      "original": "metadata/data-contracts/customers.yaml",
+      "current": "profiles/aws-glue/assets/metadata/data-contracts/customers.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "9601767d37bb9ae659bc371fdca52d63311182fbc43e55e2df7e408c89827203",
+      "current_sha256": "9601767d37bb9ae659bc371fdca52d63311182fbc43e55e2df7e408c89827203"
+    },
+    {
+      "original": "metadata/data-quality/customers.yaml",
+      "current": "profiles/aws-glue/assets/metadata/data-quality/customers.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "c4e077993b425c3d0b4c457509842c70fd93afc452d8189f2f6c0770d41fcc6b",
+      "current_sha256": "c4e077993b425c3d0b4c457509842c70fd93afc452d8189f2f6c0770d41fcc6b"
+    },
+    {
+      "original": "notebooks/examples/uc001_customer_analytics.ipynb",
+      "current": "notebooks/examples/uc001_customer_analytics.ipynb",
+      "status": "unchanged",
+      "original_sha256": "c89e951ea7b043662455e56bc97a493945a7455a55e1ecfe6407b37619f5e499",
+      "current_sha256": "c89e951ea7b043662455e56bc97a493945a7455a55e1ecfe6407b37619f5e499"
+    },
+    {
+      "original": "notebooks/templates/exploration.ipynb",
+      "current": "notebooks/templates/exploration.ipynb",
+      "status": "unchanged",
+      "original_sha256": "c89e951ea7b043662455e56bc97a493945a7455a55e1ecfe6407b37619f5e499",
+      "current_sha256": "c89e951ea7b043662455e56bc97a493945a7455a55e1ecfe6407b37619f5e499"
+    },
+    {
+      "original": "pipelines/AGENTS.md",
+      "current": "pipelines/AGENTS.md",
+      "status": "modified",
+      "original_sha256": "46aaeec4dcae8821de04df6e015de985306767f1d577040703f1ae2c5142a1be",
+      "current_sha256": "ee8c531a10178362252016bf0378a38dcb7d35140e61ce0535843df829da25d3"
+    },
+    {
+      "original": "pipelines/customers.yaml",
+      "current": "profiles/aws-glue/assets/pipelines/customers.yaml",
+      "status": "moved-unchanged",
+      "original_sha256": "db8db6712b921bce71a0905750ea03e16d9e086d3102636f12fbe398b92e23aa",
+      "current_sha256": "db8db6712b921bce71a0905750ea03e16d9e086d3102636f12fbe398b92e23aa"
+    },
+    {
+      "original": "profiles/README.md",
+      "current": "profiles/README.md",
+      "status": "modified",
+      "original_sha256": "4724a3b56bafbb6a2a4fb0693ecdef268e3f9376b2bccd5fed80254d6f099718",
+      "current_sha256": "d7dd33d5f10b3688963e73b8340f9d3894576453af7e51f59c564080662c4ce8"
+    },
+    {
+      "original": "profiles/aws-glue/README.md",
+      "current": "profiles/aws-glue/README.md",
+      "status": "modified",
+      "original_sha256": "48b97be20d2cd981235b94062069b90919e04adfdda933602b4146b501012ae9",
+      "current_sha256": "1035886234acaccd9f76c8f39a3af3a4f6c1a8f458dacb3f6ed7912b39edd4b5"
+    },
+    {
+      "original": "profiles/aws-glue/profile.yaml",
+      "current": "profiles/aws-glue/profile.yaml",
+      "status": "modified",
+      "original_sha256": "06513ab53f30517d7445fd77d4dfd7d92e908e2fb9afb1a5d5b6ae891e1e679e",
+      "current_sha256": "a2db927174e4572e59016f550e0a78bd2ce696576b5ae407b8b5f61f2b94b09d"
+    },
+    {
+      "original": "profiles/azure-databricks/README.md",
+      "current": "profiles/azure-databricks/README.md",
+      "status": "modified",
+      "original_sha256": "142d7ddb7621ca755bb64feb234931e20f36abdfe036a861d38e6dc6e0f8b0c9",
+      "current_sha256": "16a91e948c9ceedb80ae6f398c9a15e299944a8e03ade397245f048e52657274"
+    },
+    {
+      "original": "profiles/azure-databricks/external-skills.yaml",
+      "current": "profiles/azure-databricks/external-skills.yaml",
+      "status": "unchanged",
+      "original_sha256": "39d415c71adaf97e5add1ad08ce4d0c2c4e2f57041b08467ff7c92eb5003c9ae",
+      "current_sha256": "39d415c71adaf97e5add1ad08ce4d0c2c4e2f57041b08467ff7c92eb5003c9ae"
+    },
+    {
+      "original": "profiles/azure-databricks/profile.yaml",
+      "current": "profiles/azure-databricks/profile.yaml",
+      "status": "modified",
+      "original_sha256": "c4a3ce1e792973b17f09a88289eddf74773c0613fd35465c35eba94e395de583",
+      "current_sha256": "029282a9a23c2a28aa39249e94647c12ce6880c64b836b73c7378eead17a3e88"
+    },
+    {
+      "original": "profiles/azure-native/README.md",
+      "current": "profiles/azure-native/README.md",
+      "status": "modified",
+      "original_sha256": "a1e3503f4075e8f7026fcd503340fda713d2d1405b2d86fd8901056abd24fbeb",
+      "current_sha256": "cc6b8e98fe19939ff461bdc9d7c44eecb04fdf91c0351522212efaae1f85d47d"
+    },
+    {
+      "original": "profiles/azure-native/profile.yaml",
+      "current": "profiles/azure-native/profile.yaml",
+      "status": "modified",
+      "original_sha256": "46f1e03592b72693a4c0110d275094b83266338e4d727f1e1ce0b6f986e68875",
+      "current_sha256": "c93ae46e0f8d15689a5c3e1169341eca786e5de513cf32c10c3d3b3f072053a7"
+    },
+    {
+      "original": "profiles/core.yaml",
+      "current": "profiles/core.yaml",
+      "status": "modified",
+      "original_sha256": "c8f24db4b8f9c56b535892051fa69641d2aa75c35c810d19fb9716197b31c633",
+      "current_sha256": "6e3f716208997d55257d8babb86c4f5ff7a86771b712abb4e86c13a3d90be8e3"
+    },
+    {
+      "original": "pyproject.toml",
+      "current": "pyproject.toml",
+      "status": "modified",
+      "original_sha256": "a34dc0954ff0845f09ef9a7c63cf04f6a601ac4cd1b074a97e1b5dece8614901",
+      "current_sha256": "d7bc00f3cd266c80e751c1525afcddaec1823b87100b1ec4065c4bae137b79e1"
+    },
+    {
+      "original": "scripts/__init__.py",
+      "current": "scripts/__init__.py",
+      "status": "unchanged",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "scripts/build_artifacts.py",
+      "current": "profiles/aws-glue/assets/scripts/build_artifacts.py",
+      "status": "moved-unchanged",
+      "original_sha256": "1269835541404fa471ca69f92afad6267dcc6bb18b4adf2f0fdc11a2e85bf4a0",
+      "current_sha256": "1269835541404fa471ca69f92afad6267dcc6bb18b4adf2f0fdc11a2e85bf4a0"
+    },
+    {
+      "original": "scripts/build_notebooks.py",
+      "current": "scripts/build_notebooks.py",
+      "status": "unchanged",
+      "original_sha256": "1ef23e624e39e26f10c03e9cb546b7a9392e7d0dce2097bb61fe4bcbceecc475",
+      "current_sha256": "1ef23e624e39e26f10c03e9cb546b7a9392e7d0dce2097bb61fe4bcbceecc475"
+    },
+    {
+      "original": "scripts/build_sql_bundle.py",
+      "current": "scripts/build_sql_bundle.py",
+      "status": "modified",
+      "original_sha256": "0521b4918635c2533dc56c3e70b71d486ee659d67690af24966024cfd5180a87",
+      "current_sha256": "823b27b37cc6033ff9229a51049be61c6220fcc9c6726cce32b0711d3f18be35"
+    },
+    {
+      "original": "scripts/execute_notebook.py",
+      "current": "scripts/execute_notebook.py",
+      "status": "unchanged",
+      "original_sha256": "22e072c3efd5426488b65e97922cebd02cfddd04ae398f9db5ca3bcdf75f0ae3",
+      "current_sha256": "22e072c3efd5426488b65e97922cebd02cfddd04ae398f9db5ca3bcdf75f0ae3"
+    },
+    {
+      "original": "scripts/init_agentic.py",
+      "current": "scripts/init_agentic.py",
+      "status": "unchanged",
+      "original_sha256": "09ecd71b7f033cdeca810b4866f5c7134594f3ce058550f7157c9b35d0d5800a",
+      "current_sha256": "09ecd71b7f033cdeca810b4866f5c7134594f3ce058550f7157c9b35d0d5800a"
+    },
+    {
+      "original": "scripts/platforms/__init__.py",
+      "current": "scripts/platforms/__init__.py",
+      "status": "unchanged",
+      "original_sha256": "45c043c29a1e2c55e21c7da01ffc1a05f2d0669151d01ce1c3835094f39d3748",
+      "current_sha256": "45c043c29a1e2c55e21c7da01ffc1a05f2d0669151d01ce1c3835094f39d3748"
+    },
+    {
+      "original": "scripts/platforms/aws_glue.py",
+      "current": "profiles/aws-glue/assets/scripts/platforms/aws_glue.py",
+      "status": "moved-unchanged",
+      "original_sha256": "693003dac0c080e62d888d9c2cba8a5e38393cc93d2120a192715be8c003054f",
+      "current_sha256": "693003dac0c080e62d888d9c2cba8a5e38393cc93d2120a192715be8c003054f"
+    },
+    {
+      "original": "scripts/profile.py",
+      "current": "scripts/profile.py",
+      "status": "modified",
+      "original_sha256": "03a1bd1b728f698df0209dd6e90c4a3378277c4afdb54dde76a57bdf42262418",
+      "current_sha256": "62bc60ef826e288ac4edab2e7883b4dfe4ec0cd4477c0ae684d977ed0713ed9b"
+    },
+    {
+      "original": "scripts/profile_data.py",
+      "current": "scripts/profile_data.py",
+      "status": "unchanged",
+      "original_sha256": "50cf6dd4943059c38cc431209ea2d4eff6bc3da6b827a8d1bd5fce05ffd1dd04",
+      "current_sha256": "50cf6dd4943059c38cc431209ea2d4eff6bc3da6b827a8d1bd5fce05ffd1dd04"
+    },
+    {
+      "original": "scripts/profile_registry.py",
+      "current": "scripts/profile_registry.py",
+      "status": "modified",
+      "original_sha256": "979af6bc5319e1d819144bd386c69cad00475e0c2e9fc7d08670806e5736f431",
+      "current_sha256": "d42a373efa5fd24a598b5b68455abe4aa65fdd9548bcdc9e2aabfe4b7e1dba28"
+    },
+    {
+      "original": "scripts/run_local.py",
+      "current": "profiles/aws-glue/assets/scripts/run_local.py",
+      "status": "moved-unchanged",
+      "original_sha256": "48ad04b396dabfe8340fa795c893945d152587115c045d945609dba14ce6f23a",
+      "current_sha256": "48ad04b396dabfe8340fa795c893945d152587115c045d945609dba14ce6f23a"
+    },
+    {
+      "original": "scripts/run_uc001.py",
+      "current": "scripts/run_uc001.py",
+      "status": "unchanged",
+      "original_sha256": "dbdf993eb3dbf44fc2d333dcefad74865d77ff15aa44e81baafa11f00462b71f",
+      "current_sha256": "dbdf993eb3dbf44fc2d333dcefad74865d77ff15aa44e81baafa11f00462b71f"
+    },
+    {
+      "original": "scripts/setup.ps1",
+      "current": "scripts/setup.ps1",
+      "status": "modified",
+      "original_sha256": "206fd6aa18ae1fb273a44e45858dd2db396cce68337ca6b5523cf9c8b42c75ea",
+      "current_sha256": "cd63a551684d0cf0860f083eafbda1e5c084514eb0711a50687e8903727a0187"
+    },
+    {
+      "original": "scripts/setup.sh",
+      "current": "scripts/setup.sh",
+      "status": "modified",
+      "original_sha256": "cfd384ff91e3e8aff4fb027ed2fc9a0da71053b5ae98feba10e6828199b34524",
+      "current_sha256": "61e8d8586090fa164b9d3aab3f818c10e94196dba4f82c32d34079742ea86e1e"
+    },
+    {
+      "original": "scripts/test.ps1",
+      "current": "scripts/test.ps1",
+      "status": "modified",
+      "original_sha256": "544233c4a38c32a334a50f67b74fad3786df3f1f4259521f6495d5667f31c04b",
+      "current_sha256": "8bb84f31b9272e2d81fa3e1a35c8e9685ef045b0378666eacabbd1d089a417ae"
+    },
+    {
+      "original": "scripts/use_cases.py",
+      "current": "scripts/use_cases.py",
+      "status": "unchanged",
+      "original_sha256": "5b624b6607e51fde239936db1630b76bfed4bc0583a679deada1af87fc8c4ba2",
+      "current_sha256": "5b624b6607e51fde239936db1630b76bfed4bc0583a679deada1af87fc8c4ba2"
+    },
+    {
+      "original": "scripts/validate_agentic.py",
+      "current": "scripts/validate_agentic.py",
+      "status": "unchanged",
+      "original_sha256": "5b19f4ca695b674c2e6615c4e07769724cfa8257e788f2f489862e2847e653dd",
+      "current_sha256": "5b19f4ca695b674c2e6615c4e07769724cfa8257e788f2f489862e2847e653dd"
+    },
+    {
+      "original": "scripts/validate_metadata.py",
+      "current": "profiles/aws-glue/assets/scripts/validate_metadata.py",
+      "status": "moved-unchanged",
+      "original_sha256": "311c0e7cb862d83bd381048bdfc115efc1ee42a9c0314fb845569f38ca10acfc",
+      "current_sha256": "311c0e7cb862d83bd381048bdfc115efc1ee42a9c0314fb845569f38ca10acfc"
+    },
+    {
+      "original": "src/AGENTS.md",
+      "current": "src/AGENTS.md",
+      "status": "modified",
+      "original_sha256": "6bb9f18853150ecd5ee228e325ef6cc14c51402a857dc36495f523a541d01f20",
+      "current_sha256": "951b9dec830d38d3145d3d4fa391be8f2bf1e98fb1798e5dc42e56bd14f2b0d6"
+    },
+    {
+      "original": "src/datalake/__init__.py",
+      "current": "src/datalake/__init__.py",
+      "status": "unchanged",
+      "original_sha256": "d7a07922099766c6ffd4cc1cfd60b3500b868636f58efe30bd23e4cafa3f5b7b",
+      "current_sha256": "d7a07922099766c6ffd4cc1cfd60b3500b868636f58efe30bd23e4cafa3f5b7b"
+    },
+    {
+      "original": "src/datalake/benchmark.py",
+      "current": "src/datalake/benchmark.py",
+      "status": "unchanged",
+      "original_sha256": "88b9a3415dacd407826bd7ea2b6cb88e37a9b74edb183000e035df030ef1f294",
+      "current_sha256": "88b9a3415dacd407826bd7ea2b6cb88e37a9b74edb183000e035df030ef1f294"
+    },
+    {
+      "original": "src/datalake/customers.py",
+      "current": "src/datalake/customers.py",
+      "status": "unchanged",
+      "original_sha256": "bf7441bd9c6551818967ea8e352419fbeb33bd1ae0e83e316285dbb304b8eeea",
+      "current_sha256": "bf7441bd9c6551818967ea8e352419fbeb33bd1ae0e83e316285dbb304b8eeea"
+    },
+    {
+      "original": "src/datalake/pipeline.py",
+      "current": "profiles/aws-glue/assets/src/datalake/pipeline.py",
+      "status": "moved-unchanged",
+      "original_sha256": "06df402271c050a87f610592a6d5c47b73da31e9dabf0ad330d401520fe3fd58",
+      "current_sha256": "06df402271c050a87f610592a6d5c47b73da31e9dabf0ad330d401520fe3fd58"
+    },
+    {
+      "original": "src/datalake/profiling.py",
+      "current": "src/datalake/profiling.py",
+      "status": "unchanged",
+      "original_sha256": "f630ee9a825dd7bcc7ebb5fea238f075f0098de28719210d28f298116825c070",
+      "current_sha256": "f630ee9a825dd7bcc7ebb5fea238f075f0098de28719210d28f298116825c070"
+    },
+    {
+      "original": "src/datalake/sql_bundle.py",
+      "current": "src/datalake/sql_bundle.py",
+      "status": "unchanged",
+      "original_sha256": "5d1b205e8814d608bfa128228803e671f1707b41ebbafd3f8e5253dfd2950b19",
+      "current_sha256": "5d1b205e8814d608bfa128228803e671f1707b41ebbafd3f8e5253dfd2950b19"
+    },
+    {
+      "original": "src/datalake/sql_executor.py",
+      "current": "src/datalake/sql_executor.py",
+      "status": "unchanged",
+      "original_sha256": "804b632d307ee7c11adfa5c5b7388e9aeaf23d6ec5015cc60a929f8427772858",
+      "current_sha256": "804b632d307ee7c11adfa5c5b7388e9aeaf23d6ec5015cc60a929f8427772858"
+    },
+    {
+      "original": "src/datalake/transformation_validation.py",
+      "current": "src/datalake/transformation_validation.py",
+      "status": "unchanged",
+      "original_sha256": "272ea1ccbfdf8fc33dd970e3a57067efffe7b7506c9f05a0699677748fe16711",
+      "current_sha256": "272ea1ccbfdf8fc33dd970e3a57067efffe7b7506c9f05a0699677748fe16711"
+    },
+    {
+      "original": "src/datalake/transformations/__init__.py",
+      "current": "src/datalake/transformations/__init__.py",
+      "status": "unchanged",
+      "original_sha256": "4517baf304d09d58146be93eeeb8c435e2e1f76af138414c8a5b0b0f2f8f9703",
+      "current_sha256": "4517baf304d09d58146be93eeeb8c435e2e1f76af138414c8a5b0b0f2f8f9703"
+    },
+    {
+      "original": "src/datalake/transformations/customer_analytics.py",
+      "current": "src/datalake/transformations/customer_analytics.py",
+      "status": "unchanged",
+      "original_sha256": "409920c54143c4423bf42237069d1e740752c83ddc4367c1105bdf0a4c86263c",
+      "current_sha256": "409920c54143c4423bf42237069d1e740752c83ddc4367c1105bdf0a4c86263c"
+    },
+    {
+      "original": "src/glue/AGENTS.md",
+      "current": "profiles/aws-glue/assets/src/glue/AGENTS.md",
+      "status": "moved-unchanged",
+      "original_sha256": "f0874a1f219885392219d8926d769f7871bd545ddc26c46dcb0b1c3208b2eb66",
+      "current_sha256": "f0874a1f219885392219d8926d769f7871bd545ddc26c46dcb0b1c3208b2eb66"
+    },
+    {
+      "original": "src/glue/customers_job.py",
+      "current": "profiles/aws-glue/assets/src/glue/customers_job.py",
+      "status": "moved-unchanged",
+      "original_sha256": "11a8daa753b3adb9eb62ee2cf9517bf7a8b3a627ce99841c1a207e9baddd6a1c",
+      "current_sha256": "11a8daa753b3adb9eb62ee2cf9517bf7a8b3a627ce99841c1a207e9baddd6a1c"
+    },
+    {
+      "original": "src/lambdas/AGENTS.md",
+      "current": "profiles/aws-glue/assets/src/lambdas/AGENTS.md",
+      "status": "moved-unchanged",
+      "original_sha256": "534a30e194baa4947750d66a0c88fd0604dfde31d1b3197c8ad9526220e74826",
+      "current_sha256": "534a30e194baa4947750d66a0c88fd0604dfde31d1b3197c8ad9526220e74826"
+    },
+    {
+      "original": "src/lambdas/file_validator/handler.py",
+      "current": "profiles/aws-glue/assets/src/lambdas/file_validator/handler.py",
+      "status": "moved-unchanged",
+      "original_sha256": "95cab56cf14d1b3ad7b53de53ef3ca5c5d6abe4020ebd67a59606d2d82ebbf50",
+      "current_sha256": "95cab56cf14d1b3ad7b53de53ef3ca5c5d6abe4020ebd67a59606d2d82ebbf50"
+    },
+    {
+      "original": "src/sql/gold/customer_counts.sql",
+      "current": "src/sql/gold/customer_counts.sql",
+      "status": "unchanged",
+      "original_sha256": "57142c43845bb207e0fa84f8563c7532867c53e336fc9ed93ae7133532b888b5",
+      "current_sha256": "57142c43845bb207e0fa84f8563c7532867c53e336fc9ed93ae7133532b888b5"
+    },
+    {
+      "original": "tests/AGENTS.md",
+      "current": "tests/AGENTS.md",
+      "status": "unchanged",
+      "original_sha256": "ee83750e77b3d312e74c8f45fbb95883a84e6f35b463e52fa24452e5730d0850",
+      "current_sha256": "ee83750e77b3d312e74c8f45fbb95883a84e6f35b463e52fa24452e5730d0850"
+    },
+    {
+      "original": "tests/conftest.py",
+      "current": "tests/conftest.py",
+      "status": "unchanged",
+      "original_sha256": "cec2fe4e94b5935e51d1d1166fe3cc17b1965a8ea0eaa6cd158c1e46d6b3ea4c",
+      "current_sha256": "cec2fe4e94b5935e51d1d1166fe3cc17b1965a8ea0eaa6cd158c1e46d6b3ea4c"
+    },
+    {
+      "original": "tests/end_to_end/test_customers.py",
+      "current": "profiles/aws-glue/assets/tests/end_to_end/test_customers.py",
+      "status": "moved-unchanged",
+      "original_sha256": "eeda5cc1880bc49f69bf620825e13d7f6fd963de47f191707af25dc6d2590c90",
+      "current_sha256": "eeda5cc1880bc49f69bf620825e13d7f6fd963de47f191707af25dc6d2590c90"
+    },
+    {
+      "original": "tests/unit/test_advanced_spark.py",
+      "current": "tests/unit/test_advanced_spark.py",
+      "status": "unchanged",
+      "original_sha256": "c1002126ac02b9fedd44e3c1d99a70fd06ba7a8dedf5f94b489125494fe5a9e3",
+      "current_sha256": "c1002126ac02b9fedd44e3c1d99a70fd06ba7a8dedf5f94b489125494fe5a9e3"
+    },
+    {
+      "original": "tests/unit/test_advanced_tools.py",
+      "current": "tests/unit/test_advanced_tools.py",
+      "status": "modified",
+      "original_sha256": "93f4249d72aab93cb2b4e3ef9f2fd29b3564931f114a3725a29b1aa87c90b9df",
+      "current_sha256": "c9f99184ffc0635cc4cc36ca5cb2d0d541347082917c040211b41d7cf9cc0aaa"
+    },
+    {
+      "original": "tests/unit/test_agentic.py",
+      "current": "tests/unit/test_agentic.py",
+      "status": "unchanged",
+      "original_sha256": "c85d216520b3004ef2b87a02f4a5c67cf54fa9e3df18d4e4eae8d35203167fce",
+      "current_sha256": "c85d216520b3004ef2b87a02f4a5c67cf54fa9e3df18d4e4eae8d35203167fce"
+    },
+    {
+      "original": "tests/unit/test_lambda.py",
+      "current": "profiles/aws-glue/assets/tests/unit/test_lambda.py",
+      "status": "moved-unchanged",
+      "original_sha256": "85702b1e726bf30bb5f6bf91376e7bbe783a503a31992e1daf7baa8579dc89f7",
+      "current_sha256": "85702b1e726bf30bb5f6bf91376e7bbe783a503a31992e1daf7baa8579dc89f7"
+    },
+    {
+      "original": "tests/unit/test_metadata.py",
+      "current": "profiles/aws-glue/assets/tests/unit/test_metadata.py",
+      "status": "moved-unchanged",
+      "original_sha256": "5c2443cfcb0c2e24b07e6f373be4f7554e6582ebedb1d2383f65f174f323333b",
+      "current_sha256": "5c2443cfcb0c2e24b07e6f373be4f7554e6582ebedb1d2383f65f174f323333b"
+    },
+    {
+      "original": "tests/unit/test_profiles.py",
+      "current": "tests/unit/test_profiles.py",
+      "status": "modified",
+      "original_sha256": "49427b294777798efcaea258d22304064b94603281e02865682bb6a981d33565",
+      "current_sha256": "7c0989af993344ce62bf94b66185655a1436fed76ccde1a28f0614587d0bb4a4"
+    },
+    {
+      "original": "tests/unit/test_repository_integrity.py",
+      "current": "tests/unit/test_repository_integrity.py",
+      "status": "modified",
+      "original_sha256": "a475fb2cff91f97eabb33a6288ebaf41165dc24be45774b3b106f8e9c55f0057",
+      "current_sha256": "95ebd90d989064258fcf1d28fed554a1fc4f59a0b1c6c48544df30fcb95ed5d3"
+    },
+    {
+      "original": "tests/unit/test_use_cases.py",
+      "current": "tests/unit/test_use_cases.py",
+      "status": "unchanged",
+      "original_sha256": "ceebfde0062efa49e74707476c3bbf05ae96afb92871224477b15b6a35f4d807",
+      "current_sha256": "ceebfde0062efa49e74707476c3bbf05ae96afb92871224477b15b6a35f4d807"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "docs/adr/008-neutral-project-initialization.md",
+      "sha256": "c70fa263f47cbd4804708bffc872e3635c0f4e5a1c6a1d11afcd5a5c960e989b"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-README.md",
+      "sha256": "2c6235844d12a19a8a51fac96351766abce8a2e21ebddec44c69a882a3902349"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-VALIDATION.md",
+      "sha256": "7e1b7f8b674663a193e411e4a91712db650fb3d4b065a66927cb31881f9c2015"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-ci.yml",
+      "sha256": "de96bee974870b0bd82af58085e7dd3e1eb475a208e90bc79e804ea0c5ad4606"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-end-to-end-delivery-guide.md",
+      "sha256": "9cbdd1bf7bd0f9b432e4373d12c2b261c013c9ecd64562dcbecf2114161724ea"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-test_profiles.py.txt",
+      "sha256": "49427b294777798efcaea258d22304064b94603281e02865682bb6a981d33565"
+    },
+    {
+      "path": "docs/agentic/history/v0.4-test_repository_integrity.py.txt",
+      "sha256": "a475fb2cff91f97eabb33a6288ebaf41165dc24be45774b3b106f8e9c55f0057"
+    },
+    {
+      "path": "docs/agentic/validation-v0.5.md",
+      "sha256": "072822335602d2b6369096e86f76952404d7fe9039d8c0347655d74489424ced"
+    },
+    {
+      "path": "docs/requirements/README.md",
+      "sha256": "ebc1a971eb089fa27219d7a4d7d5c83cd2ff69c3a3975206850716bd54911150"
+    },
+    {
+      "path": "profiles/aws-glue/assets/.codex/rules/aws-security.rules",
+      "sha256": "bad05432a9de0dd5f0a4ee93f90302e12d05d98c49c2466ad40b073576bbc052"
+    },
+    {
+      "path": "profiles/aws-glue/assets/.github/workflows/ci.yml",
+      "sha256": "b76e2b51252b314e8415945bd2d9289d777783c75cb7a56fcf5d08e7d7c31719"
+    },
+    {
+      "path": "profiles/aws-glue/assets/docs/agentic/aws-delivery-guide.md",
+      "sha256": "9cbdd1bf7bd0f9b432e4373d12c2b261c013c9ecd64562dcbecf2114161724ea"
+    },
+    {
+      "path": "profiles/aws-glue/assets/docs/planning/aws-reference-backlog.md",
+      "sha256": "f5a12a96f1119498c3472a3f3f780a1b30a1cc825a557b7606ecccd45d14cc04"
+    },
+    {
+      "path": "profiles/aws-glue/assets/requirements-profile-test.txt",
+      "sha256": "5c0ade2c4e836263545fea0d7926140dab96c14644f6c72ff2d9fe9ad5220c39"
+    },
+    {
+      "path": "profiles/aws-glue/assets/tests/unit/test_aws_packaging.py",
+      "sha256": "871ce1dd4d4b55511d4f591934bfa30cab45575670fb021c9289833ce9397a3b"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.agents/skills/configure-unity-catalog/SKILL.md",
+      "sha256": "792a18c705e965dc1d9566c93fad541941fe96002856a41ed146446702de3d9a"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.agents/skills/create-databricks-bundle/SKILL.md",
+      "sha256": "ff294950798cf55883dd0e86364934f898b64db1e44304466a786e7ad2719316"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.agents/skills/create-databricks-job/SKILL.md",
+      "sha256": "1478542a730a7fc8c65ed22cd24bcaf56ae79813f25e5e6781a9b21de0ba890f"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.claude/skills/configure-unity-catalog/SKILL.md",
+      "sha256": "390cac6b64f055fe77ccd6f22859d41bab7f3d66671b6e9ef776c1434fef6a80"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.claude/skills/create-databricks-bundle/SKILL.md",
+      "sha256": "6f69af29ac7b09121420f8a810342d5a9fe108b6bfaeb681878431c2ad11809a"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.claude/skills/create-databricks-job/SKILL.md",
+      "sha256": "010bf1fd8f520d0eaf7ed980bbd27266d5c4f2cf35a232abbeb2db1682e7f256"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/.github/workflows/ci.yml",
+      "sha256": "477ea25b14474e94cdfadbece075a93c20a16eb31dacc072139e8298350d3608"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/infrastructure/README.md",
+      "sha256": "a0ebae1c79e34cc1b467bbe8f0eaea96c92602f43690638c50eb7fd1b61acf2c"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/platform/README.md",
+      "sha256": "600a433eb287a6aa12d41a3271056050da79a60dcda087463c67a69bb966e8d8"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/platform/bundle-plan.yaml",
+      "sha256": "f14f38f845df2523054bedc78ad7c9377cd3bddb8c069a95ca693678ba9c8e3d"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/platform/runtime-plan.yaml",
+      "sha256": "0d7d734c67ba09e94b777b1b44b0265d63290d086a68bad2825c9be48ed412e9"
+    },
+    {
+      "path": "profiles/azure-databricks/assets/src/platform_runtime/databricks_job.py",
+      "sha256": "3dfb8eed8063492b4f8f25de90730985662a1a7089364737df107c9e79a99ae4"
+    },
+    {
+      "path": "profiles/azure-fabric/README.md",
+      "sha256": "824231194c273ecff2039448f761d07abe6a6c27d321afab11af96a5b3f1b309"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.agents/skills/create-fabric-lakehouse/SKILL.md",
+      "sha256": "4f5bf0d64491fc6f37486b2a8edf8c5ad92882e28fc8b26e3eeb619e5cad5708"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.agents/skills/create-fabric-notebook/SKILL.md",
+      "sha256": "1aac69a78f5bc8ff4ed1121742bec27faacc1e0592c9d680cea7467d6862e01f"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.agents/skills/create-fabric-pipeline/SKILL.md",
+      "sha256": "13dda64fa3a95f34916f50e18356570b39d424d25387566707f71fa3a228bcb7"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.claude/skills/create-fabric-lakehouse/SKILL.md",
+      "sha256": "8b24cafd70fb0ee7cd83b1d6c27810a866e0c3ec8d5a30e9e3e4f68585bb3168"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.claude/skills/create-fabric-notebook/SKILL.md",
+      "sha256": "4513fc84347fae061cc8e2ac295bfe785ef8686fb9b0a924ded05aacae707e4f"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.claude/skills/create-fabric-pipeline/SKILL.md",
+      "sha256": "9e0b4a84e9b685fdfc7bae312af0c59ad7cc7b070425d8f2f489104e84de81ad"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/.github/workflows/ci.yml",
+      "sha256": "1c1b16fe1e74f84dea5050d512f275c9f11df946cbe8d6d90fafe196f42a201a"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/infrastructure/README.md",
+      "sha256": "d8e0c1444d9e907465ee28181121cfeab0504247a55a757defa71a27af03cf17"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/notebooks/platform/fabric_customers.ipynb",
+      "sha256": "a6d879239c70dd13e5f2ae7ff5466398da03dc5a6a2ef2766c4ccec5c9923189"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/platform/README.md",
+      "sha256": "0153baa036b19acff1ee4465ad93b508db0184866e1fc0000e1ce18a766378c0"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/platform/fabric-items-plan.yaml",
+      "sha256": "adff05b6fbabe9549abe8df621e07703a8d0ebd089678393edae60f29663f70f"
+    },
+    {
+      "path": "profiles/azure-fabric/assets/platform/runtime-plan.yaml",
+      "sha256": "7e2540dd4da86cc86c6f8817df47852a4401f65540711c4ac66bf0cabc070d39"
+    },
+    {
+      "path": "profiles/azure-fabric/profile.yaml",
+      "sha256": "456d36a7f4fd27cdda0e17a03517ba30c52c5d692502cca5bbef48dcc7a38905"
+    },
+    {
+      "path": "profiles/azure-native/assets/.agents/skills/create-adf-pipeline/SKILL.md",
+      "sha256": "9ae328be411decb4046e4d5302f698d9773cde173e58e092c613e3fb1a0190ce"
+    },
+    {
+      "path": "profiles/azure-native/assets/.agents/skills/create-azure-platform/SKILL.md",
+      "sha256": "fdf380cab49ccc01bf3c43b18bab4f34e5be08b5fdedc4f263c12ff91c67cb55"
+    },
+    {
+      "path": "profiles/azure-native/assets/.agents/skills/create-synapse-spark-job/SKILL.md",
+      "sha256": "e11258a62add009ff3ce17378dc9798e7610f3626c9e3859fb8000db8a777259"
+    },
+    {
+      "path": "profiles/azure-native/assets/.claude/skills/create-adf-pipeline/SKILL.md",
+      "sha256": "76eb0b694fd77ab23c8c5664f0628d92d1da4fac47e9c98e1c9d6b8974ccae56"
+    },
+    {
+      "path": "profiles/azure-native/assets/.claude/skills/create-azure-platform/SKILL.md",
+      "sha256": "d98544278ecdb4536b74c91d73547222c0748be47128ebc1fee38555013c96f8"
+    },
+    {
+      "path": "profiles/azure-native/assets/.claude/skills/create-synapse-spark-job/SKILL.md",
+      "sha256": "d376c50693a850265e661be9350280c160f8c89ec52a0c8ee543578024d819ce"
+    },
+    {
+      "path": "profiles/azure-native/assets/.github/workflows/ci.yml",
+      "sha256": "8534af2dd69d836ec751430e025d731c09efedcc7128b9235b70ed74e994c085"
+    },
+    {
+      "path": "profiles/azure-native/assets/infrastructure/README.md",
+      "sha256": "e327565253c195fc753e7314f22a11b9db1e22cba825b8a2429fb6075970ecc4"
+    },
+    {
+      "path": "profiles/azure-native/assets/platform/README.md",
+      "sha256": "3f8967188c839873d5375233cfaf43e18dfb5d4c75e4ccfee0eb8823ae440db3"
+    },
+    {
+      "path": "profiles/azure-native/assets/platform/adf-pipeline-plan.yaml",
+      "sha256": "42858d1af6a76cae8ff072a1362a3454e38296778c1294bcbc5bd4c3b368c766"
+    },
+    {
+      "path": "profiles/azure-native/assets/platform/runtime-plan.yaml",
+      "sha256": "d11954cc097bd50f2e2e3addd97ddb2d95a010f8e0afff955dd15feece6b0193"
+    },
+    {
+      "path": "profiles/azure-native/assets/src/platform_runtime/synapse_job.py",
+      "sha256": "63cc385268d78c193420e1a3ea189c859e5d35621ff3b838af0bd2b85e7a43ed"
+    },
+    {
+      "path": "profiles/export-manifest.json",
+      "sha256": "2eec7f8228d484561b22b3c8f63f3627a87ddeebfd24a8cf6c67b17c08e421a5"
+    },
+    {
+      "path": "profiles/shared/azure-spark/assets/scripts/platforms/azure_starter.py",
+      "sha256": "7c65610d5fb5300ade36ea819bacfcbc43706ae2167240c850197486074285d6"
+    },
+    {
+      "path": "profiles/shared/azure-spark/assets/src/platform_runtime/__init__.py",
+      "sha256": "644e0a85871dc3ac5518310f9d672635d41a1dd6ec17947c9209bbd4f272dba2"
+    },
+    {
+      "path": "profiles/shared/azure-spark/assets/src/platform_runtime/snapshot.py",
+      "sha256": "a78dcac641605c888c4be0e049cfb9d0ca237b7ca730625397f04590fabff6c4"
+    },
+    {
+      "path": "profiles/shared/azure-spark/assets/tests/unit/test_selected_azure_profile.py",
+      "sha256": "4c03c62e516914629ccb3d0e63a36d5228486fe50274f85620359ec7d4ee43b7"
+    },
+    {
+      "path": "scripts/init_project.py",
+      "sha256": "1f4ad42b0554f32a9db84db7baad1fe2ab0a2732c90b097a805b37dad83a5d07"
+    }
+  ],
+  "note": "Inventory itself is not hashed; original path movements are intentional. Historical copies retained where applicable."
+}

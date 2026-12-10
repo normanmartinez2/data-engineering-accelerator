@@ -1,0 +1,68 @@
+{
+  "sample_rows": 6,
+  "sample_limit": 10000,
+  "truncated": false,
+  "sampling": "first N rows, not representative",
+  "column_count": 4,
+  "missing_expected_columns": [],
+  "unexpected_columns": [],
+  "columns": {
+    "country": {
+      "nulls": 0,
+      "blank_strings": 0,
+      "missing_pct": 0.0,
+      "distinct_nonmissing": 2,
+      "observed_types": {
+        "string": 6
+      },
+      "type_mismatches": null,
+      "possible_sensitive_name": false
+    },
+    "customer_id": {
+      "nulls": 0,
+      "blank_strings": 1,
+      "missing_pct": 16.6667,
+      "distinct_nonmissing": 4,
+      "observed_types": {
+        "string": 5
+      },
+      "type_mismatches": null,
+      "possible_sensitive_name": false
+    },
+    "email": {
+      "nulls": 0,
+      "blank_strings": 0,
+      "missing_pct": 0.0,
+      "distinct_nonmissing": 6,
+      "observed_types": {
+        "string": 6
+      },
+      "type_mismatches": null,
+      "possible_sensitive_name": true
+    },
+    "updated_at": {
+      "nulls": 0,
+      "blank_strings": 0,
+      "missing_pct": 0.0,
+      "distinct_nonmissing": 2,
+      "observed_types": {
+        "string": 6
+      },
+      "type_mismatches": null,
+      "possible_sensitive_name": false
+    }
+  },
+  "notes": [
+    "Observed families are not a contract; distinct counts refer only to sample.",
+    "No raw values or sensitive numeric summaries emitted."
+  ],
+  "duplicate_rows": 0,
+  "key": {
+    "columns": [
+      "customer_id"
+    ],
+    "missing_rows": 1,
+    "duplicate_excess": 1
+  },
+  "file_bytes": 311
+}

@@ -1,0 +1,16 @@
+name: customers
+owner: customer-data-team
+classification: confidential
+input: csv
+processing: serialized-full-snapshot
+columns:
+  - {name: customer_id, type: string, nullable: false, key: true}
+  - {name: email, type: string, nullable: false, pii: true}
+  - {name: country, type: string, nullable: false}
+  - {name: updated_at, type: timestamp, nullable: false}
+quality:
+  required: [customer_id, email, country, updated_at]
+  unique: [customer_id]
+  duplicate_policy: latest timestamp, email and country ascending on ties
+  rejection: quarantine
+  freshness_hours: 24 # target; not enforced in this demo

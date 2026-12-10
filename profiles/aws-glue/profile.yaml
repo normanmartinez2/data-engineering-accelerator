@@ -1,0 +1,45 @@
+schema_version: 1
+id: aws-glue
+status: reference
+cloud: aws
+runtime: AWS Glue 5.0 / Spark 3.5.4
+storage: Amazon S3 / Parquet
+catalog: AWS Glue Data Catalog
+orchestration: AWS Glue Workflows
+deployment: Terraform / Glue Python ZIP
+profile_skills:
+  G4:
+  - create-glue-job
+  - create-lambda
+required_paths:
+- src/glue/customers_job.py
+- src/lambdas/file_validator/handler.py
+- infrastructure/bootstrap
+- infrastructure/modules
+- infrastructure/environments/dev
+- infrastructure/environments/uat
+- infrastructure/environments/prod
+- pipelines/customers.yaml
+- metadata/catalog/tables.yaml
+- config/dev.yaml
+- config/uat.yaml
+- config/prod.yaml
+- scripts/platforms/aws_glue.py
+- .github/workflows/ci.yml
+- .github/workflows/deploy.yml
+- src/datalake/pipeline.py
+- metadata/data-contracts/customers.yaml
+- metadata/data-quality/customers.yaml
+- docs/architecture/high-level-design.md
+- docs/architecture/low-level-design.md
+- docs/operations/deployment-guide.md
+- docker
+- tests/end_to_end/test_customers.py
+local_actions:
+- validate-metadata
+- build
+- run-local
+external_skills: null
+notes: AWS reference runtime and IaC retained. Real Spark, Terraform and cloud validation
+  outstanding.
+platform: glue

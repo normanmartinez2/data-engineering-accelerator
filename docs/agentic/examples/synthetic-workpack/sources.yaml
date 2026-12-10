@@ -1,0 +1,6 @@
+sources:
+- id: DOC-001
+  path: synthetic-scope.md
+  version: '1'
+  access: authorized
+  owner: Example author

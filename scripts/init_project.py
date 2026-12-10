@@ -1,0 +1,156 @@
+"""Initialize exactly one new customer repository from the neutral factory, offline.
+Never modifies the factory, existing destinations, Git, cloud resources or external skills.
+"""
+from pathlib import Path, PurePosixPath
+import argparse
+import json
+import shutil
+import sys
+import tempfile
+import yaml
+from scripts import profile_registry as registry
+
+ROOT=Path(__file__).resolve().parents[1]
+MANIFEST='profiles/export-manifest.json'
+
+
+def _exportable(rel):
+    p=PurePosixPath(rel)
+    forbidden={'.git','.venv','.terraform','__pycache__','.pytest_cache','.ruff_cache','dist','logs','local','.aws','build'}
+    if not p.parts or p.is_absolute() or any(x in forbidden or x in ('.','..') or x.endswith('.egg-info') for x in p.parts):
+        raise registry.ProfileError(f'Forbidden export path: {rel}')
+    if p.name.startswith('.env') and p.name!='.env.example' or p.name in ('backend.hcl','CLAUDE.local.md','AGENTS.override.md','settings.local.json') or p.suffix in ('.pem','.tfstate','.tfplan','.pyc') or (p.suffix=='.tfvars'):
+        raise registry.ProfileError(f'Forbidden private export path: {rel}')
+    if rel.startswith('docs/project/') and rel not in ('docs/project/README.md','docs/project/AGENTS.md'):
+        raise registry.ProfileError('Private workpack must not be exported')
+    if rel.startswith('docs/discovery/inputs/') and rel!='docs/discovery/inputs/README.md':
+        raise registry.ProfileError('Private discovery must not be exported')
+    if rel.startswith('profiles/') and (len(p.parts)<2 or p.parts[1] not in ('core.yaml','README.md',*registry.PROFILE_IDS)):
+        raise registry.ProfileError(f'Non-project profile assets: {rel}')
+    return rel
+
+
+def _regular(root,rel):
+    actual=registry._path(root,rel)
+    raw=Path(root)/rel
+    if any(p.is_symlink() for p in (raw,*raw.parents) if p!=Path(root).parent and p.is_relative_to(Path(root))):
+        raise registry.ProfileError(f'Symbolic links are not exportable: {rel}')
+    if not actual.is_file(): raise registry.ProfileError(f'Missing export asset: {rel}')
+    return actual
+
+
+def export_plan(root, name, cloud, platform):
+    root=Path(root).resolve()
+    name=registry.project_name(name); pid=registry.resolve_selection(cloud,platform)
+    if registry.config(root)['workspace']!='factory': raise registry.ProfileError('Initialize from the neutral factory, not a customer project')
+    registry.validate_workspace(root)
+    try: data=json.loads((root/MANIFEST).read_text(encoding='utf-8'))
+    except (OSError,ValueError) as exc: raise registry.ProfileError(f'Cannot load export inventory: {exc}') from exc
+    if set(data)!={'schema_version','common','shared_azure','packs'} or data['schema_version']!=1 or set(data['packs'])!=set(registry.PROFILE_IDS):
+        raise registry.ProfileError('Invalid export inventory')
+    files={}
+    def add(source,dest):
+        _exportable(dest)
+        if dest in files: raise registry.ProfileError(f'Conflicting export paths: {dest}')
+        files[dest]=_regular(root,source)
+    for rel in registry._strings(data['common'],'common export paths'): add(rel,rel)
+    if cloud=='azure':
+        for rel in registry._strings(data['shared_azure'],'shared Azure paths'): add(f'profiles/shared/azure-spark/assets/{rel}',rel)
+    for rel in registry._strings(data['packs'][pid],'profile pack paths'): add(f'profiles/{pid}/assets/{rel}',rel)
+    for filename in ('profile.yaml','README.md'):
+        rel=f'profiles/{pid}/{filename}'; add(rel,rel)
+    d=registry.describe(root,pid)
+    if d['external_skills']: add(d['external_skills'],d['external_skills'])
+    # The manifest is explicit: selected assets only, no recursive copy of user folders.
+    return {'schema_version':2,'workspace':'project','project':name,'cloud':cloud,'platform':platform,'profile':pid},files
+
+
+def initialize(root,name,cloud,platform,destination,*,dry_run=False):
+    root=Path(root).resolve(); dest=Path(destination).expanduser().resolve()
+    if dest==root or dest.is_relative_to(root) or root.is_relative_to(dest):
+        raise registry.ProfileError('Destination must be a new independent directory outside the factory')
+    if dest.exists() or dest.is_symlink(): raise registry.ProfileError(f'Destination already exists; no files changed: {dest}')
+    if not dest.parent.is_dir(): raise registry.ProfileError('Destination parent must exist')
+    selection,files=export_plan(root,name,cloud,platform)
+    report={'selection':selection,'destination':str(dest),'exported_template_files':len(files),'external_skills_installed':False,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
+    if dry_run: return report
+    # Stage only our own new files; validate before publishing a complete directory.
+    with tempfile.TemporaryDirectory(prefix='.accelerator-init-',dir=dest.parent) as temp:
+        stage=Path(temp)/'project'; stage.mkdir()
+        for rel,source in files.items():
+            target=stage/rel; target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,target)
+        if cloud=='aws':
+            permissions=stage/'.claude/settings.json'
+            settings=json.loads(permissions.read_text(encoding='utf-8'))
+            settings['permissions']['deny'].append('Bash(aws s3 rm *)')
+            permissions.write_text(json.dumps(settings,indent=2)+'\n',encoding='utf-8')
+        config=stage/'config/project-profile.yaml'; config.parent.mkdir(parents=True,exist_ok=True)
+        config.write_text(yaml.safe_dump(selection,sort_keys=False),encoding='utf-8')
+        project=stage/'docs/project'; project.mkdir(parents=True,exist_ok=True)
+        for template in sorted((stage/'docs/agentic/templates').glob('*.yaml')):
+            shutil.copyfile(template,project/template.name)
+        (project/'status.md').write_text(f'# Current project status\n\nProject: {name}\nCandidate cloud: {cloud}\nCandidate platform: {platform}\nSelected profile: {selection["profile"]}\n\nNot started. No gates approved. Selection is a proposal, not a G2 approval. Next: G0 discovery.\n',encoding='utf-8')
+        (stage/'PROJECT.md').write_text(f'# {name}\n\nCloud: `{cloud}` · Platform: `{platform}` · Profile: `{selection["profile"]}`.\n\nThe technology selection is not an approved architecture or deployment. Begin with the End-to-End guide, the selected profile README and authorized G0 discovery. All business requirements, rules and gates start empty. Synthetic examples are not client scope.\n',encoding='utf-8')
+        pid=selection['profile']
+        d=registry.active(stage)
+        status='Reference code/IaC; runtime validation remains required.' if d['status']=='reference' else 'Engineering starter: source templates and draft plans, no provisioned platform or active deployment workflow.'
+        (stage/'README.md').write_text(
+            f'# {name}\n\nData Engineering Accelerator v0.5 · `{pid}` · Codex and Claude Code\n\n'
+            f'Selected cloud: `{cloud}`; platform: `{platform}`. {status} Selection is a candidate until human G2 approval.\n\n'
+            '## Start in this repository\n\n'
+            'Open VS Code at this root. Prepare Python 3.11 and Java 17 for local Spark.\n\n'
+            '```powershell\n.\\scripts\\setup.ps1\n.\\.venv\\Scripts\\Activate.ps1\n'
+            'python -m scripts.profile show\npython -m scripts.profile validate\n'
+            'python -m scripts.validate_agentic --project docs/project\npython -m pytest -ra\n```\n\n'
+            'Local profile checks: `python -m scripts.profile run validate-metadata`, `python -m scripts.profile run build`, `python -m scripts.profile run run-local`. Use `REQUIRE_SPARK=1` for mandatory Spark validation. Local tests do not certify cloud runtime.\n\n'
+            '## Delivery and governance\n\n'
+            'Read [End-to-End Guide](docs/agentic/end-to-end-delivery-guide.md), [Technology Profile Guide](docs/agentic/technology-profile-guide.md), '
+            f'[selected profile](profiles/{pid}/README.md), AGENTS.md and CLAUDE.md. Copy only authorized originals to `docs/discovery/inputs/`. Begin G0, no automatic approval or deployment. '
+            'Use the shared canonical skills and only selected-profile skills, same workpack and gates in both assistants. No parallel version directories. Create Git baseline only after inspecting staged files. '
+            'Synthetic examples are not client scope. Never commit secrets, private data, state or unapproved artifacts. Review licenses and platform prerequisites. See VALIDATION.md.\n',encoding='utf-8')
+        (stage/'profiles/README.md').write_text(f'# Selected technology profile: {pid}\n\nThis workspace contains only the selected profile, plus the shared Core. Read `{pid}/README.md`. Do not change cloud/platform by editing the selector; a migration requires approved design and testing.\n',encoding='utf-8')
+        (stage/'docs/planning/current-status.md').write_text(f'# Current project status\n\n{name}: candidate `{pid}`. {status} No project gate approved. Use `docs/project/status.md` as the current increment ledger. Next: G0 discovery.\n',encoding='utf-8')
+        (stage/'docs/planning/backlog.md').write_text('# Project backlog\n\nNo customer stories yet. Generate `docs/project/stories.yaml` and the narrative backlog from approved requirements and design at G3. Synthetic demo and accelerator maintenance tasks are not customer scope.\n',encoding='utf-8')
+        registry.validate_workspace(stage,expected=selection['profile'])
+        # Reserve the destination atomically; do not overwrite even an empty directory.
+        try: dest.mkdir(exist_ok=False)
+        except FileExistsError as exc: raise registry.ProfileError(f'Destination appeared during initialization; no files overwritten: {dest}') from exc
+        # Publish only into the directory reserved by this process; exclusive file creation guards against races.
+        for path in sorted(stage.rglob('*')):
+            if path.is_file():
+                out=dest/path.relative_to(stage); out.parent.mkdir(parents=True,exist_ok=True)
+                with path.open('rb') as src,out.open('xb') as dst: shutil.copyfileobj(src,dst)
+                shutil.copymode(path,out)
+    return report
+
+
+def _choose(prompt,options):
+    for i,(key,label) in enumerate(options,1): print(f'{i}. {label} [{key}]')
+    raw=input(prompt).strip().lower()
+    if raw.isdigit() and 1<=int(raw)<=len(options): return options[int(raw)-1][0]
+    if raw in {x[0] for x in options}: return raw
+    raise registry.ProfileError('Invalid selection; no files changed')
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--name'); p.add_argument('--cloud',choices=['aws','azure']); p.add_argument('--platform',choices=['glue','native','fabric','databricks']); p.add_argument('--destination',type=Path); p.add_argument('--dry-run',action='store_true')
+    a=p.parse_args(argv)
+    try:
+        if not sys.stdin.isatty() and not all((a.name,a.cloud,a.platform,a.destination)):
+            raise registry.ProfileError('Non-interactive initialization requires --name --cloud --platform --destination')
+        interactive=not all((a.name,a.cloud,a.platform,a.destination))
+        if not a.cloud: a.cloud=_choose('Cloud: ',[('aws','Amazon Web Services'),('azure','Microsoft Azure / Fabric SaaS')])
+        if not a.platform:
+            a.platform=_choose('Data platform: ',[('glue','AWS Glue')] if a.cloud=='aws' else [('native','Azure Native (ADF + Synapse Spark)'),('fabric','Microsoft Fabric'),('databricks','Azure Databricks')])
+        if not a.name: a.name=input('Project name (lowercase slug): ').strip()
+        if not a.destination: a.destination=Path(input('New project directory (must not exist): ').strip())
+        if interactive and not a.dry_run:
+            print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=True),indent=2,ensure_ascii=False))
+            if input('Create this new project? [y/N]: ').strip().lower() not in ('y','yes','s','si','sí'):
+                print('Cancelled; no files changed.'); return 0
+        print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=a.dry_run),indent=2,ensure_ascii=False));return 0
+    except (registry.ProfileError,OSError,EOFError,KeyboardInterrupt) as exc:
+        p.exit(2,f'Initialization blocked: {exc}\n')
+
+if __name__=='__main__': raise SystemExit(main())

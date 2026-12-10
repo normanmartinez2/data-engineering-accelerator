@@ -1,0 +1,30 @@
+use-cases:
+- id: UC-001
+  name: Customer analytics
+  description: Count unique valid customers by country
+  business_objective: Synthetic customer distribution
+  business_owner: Synthetic owner (not approval)
+  status: draft
+  requirement_refs:
+  - FR-001
+  - FR-002
+  - NFR-001
+  rule_refs:
+  - BR-001
+  - BR-002
+  - BR-003
+  - BR-004
+  - BR-005
+  - BR-006
+  dataset_refs:
+  - DS-001
+  - DS-002
+  - DS-003
+  - DS-004
+  - DS-005
+  pipeline_refs:
+  - PL-001
+  depends_on: []
+  acceptance:
+  - 6=3+3, ES=2/UY=1; replay stable
+  use_case_refs: []

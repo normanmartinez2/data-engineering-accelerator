@@ -1,0 +1,30 @@
+schema_version: 1
+id: azure-databricks
+cloud: azure
+platform: databricks
+status: starter
+runtime: Azure Databricks Runtime (compatible Spark to approve)
+storage: ADLS Gen2 / Delta Lake
+catalog: Unity Catalog
+orchestration: Lakeflow Jobs / Spark Declarative Pipelines
+deployment: Terraform AzureRM/Databricks + Declarative Automation Bundles
+profile_skills:
+  G4:
+  - create-databricks-job
+  - create-databricks-bundle
+  - configure-unity-catalog
+required_paths:
+- platform/runtime-plan.yaml
+- platform/README.md
+- infrastructure/README.md
+- src/platform_runtime/snapshot.py
+- scripts/platforms/azure_starter.py
+- src/platform_runtime/databricks_job.py
+- platform/bundle-plan.yaml
+local_actions:
+- validate-metadata
+- build
+- run-local
+external_skills: profiles/azure-databricks/external-skills.yaml
+notes: Engineering starter with local adapter and runtime source templates. No cloud
+  resources provisioned; cloud release is blocked until implementation and validation.

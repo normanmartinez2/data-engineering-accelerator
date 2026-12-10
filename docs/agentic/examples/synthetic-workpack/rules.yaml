@@ -1,0 +1,12 @@
+rules:
+- id: BR-001
+  status: draft
+  description: Normalize email
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 1
+  behavior:
+    transform: trim then lowercase
+    null_handling: preserve

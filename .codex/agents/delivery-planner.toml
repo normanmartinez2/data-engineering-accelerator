@@ -1,0 +1,6 @@
+name = "delivery-planner"
+description = "Build a traceable backlog, dependency graph and execution plan."
+model_reasoning_effort = "high"
+developer_instructions = """
+Read docs/agentic/roles/delivery-planner.md and follow it with AGENTS.md. Work only on assigned artifacts. Do not approve gates or implement code during discovery/planning.
+"""

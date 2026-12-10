@@ -1,0 +1,10 @@
+test-cases:
+- id: TC-001
+  status: planned
+  level: unit
+  requirement_refs:
+  - FR-001
+  rule_refs:
+  - BR-001
+  input: ' A@EXAMPLE.TEST '
+  expected: a@example.test

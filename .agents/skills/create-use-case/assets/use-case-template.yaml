@@ -1,0 +1,14 @@
+use-cases:
+  - id: UC-001
+    name: Replace with scoped outcome
+    description: Describe consumer and expected output
+    business_objective: Describe measurable value
+    business_owner: null
+    status: draft
+    requirement_refs: []
+    rule_refs: []
+    dataset_refs: []
+    pipeline_refs: []
+    depends_on: []
+    acceptance: []
+    open_questions: []

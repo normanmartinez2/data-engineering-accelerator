@@ -1,0 +1,30 @@
+schema_version: 1
+provider: Databricks
+source: https://github.com/databricks/databricks-agent-skills
+state: not-installed
+approved_revision: null
+review_required: true
+skills:
+- name: databricks-core
+  purpose: Authentication and context
+- name: databricks-jobs
+  purpose: Lakeflow Jobs
+- name: databricks-pipelines
+  purpose: Declarative pipelines
+- name: databricks-dabs
+  purpose: Application deployment bundles
+- name: databricks-unity-catalog
+  purpose: Catalog and governance
+- name: databricks-dbsql
+  purpose: SQL implementation
+- name: databricks-python-sdk
+  purpose: SDK integration
+- name: databricks-lakeflow-connect
+  purpose: Managed ingestion
+- name: databricks-spark-structured-streaming
+  purpose: Streaming
+- name: databricks-docs
+  purpose: Documentation lookup
+installation_policy: Review license, exact revision and hashes, scope/permissions,
+  telemetry and compatibility; explicit human approval. No installation or execution
+  from this manifest.

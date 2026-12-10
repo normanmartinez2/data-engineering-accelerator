@@ -1,0 +1,32 @@
+stage: design
+gate: G2
+requires_approved:
+- G0
+- G1
+agents:
+- data-architect
+- data-engineer
+- cloud-infrastructure
+- security-reviewer
+- qa-engineer
+skills:
+- analyze-source-system
+- create-data-contract
+- create-source-target-mapping
+- architecture-review
+- create-adr
+- generate-test-cases
+outputs:
+- datasets.yaml
+- mappings.yaml
+- pipelines.yaml
+- test-cases.yaml
+- architecture-review.md
+- use-cases.yaml
+workpack: docs/project
+validate: python -m scripts.validate_agentic --project docs/project --gate G2
+stop_for_human_review: true
+deploy_allowed: false
+optional_skills:
+- data-profiling
+- create-exploration-notebook

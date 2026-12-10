@@ -1,0 +1,30 @@
+schema_version: 1
+id: azure-native
+cloud: azure
+platform: native
+status: starter
+runtime: Azure Synapse Spark (compatible runtime to approve)
+storage: ADLS Gen2 / Parquet
+catalog: Synapse metadata / Purview as required
+orchestration: Azure Data Factory / Synapse pipelines
+deployment: AzureRM Terraform and reviewed application release
+profile_skills:
+  G4:
+  - create-synapse-spark-job
+  - create-adf-pipeline
+  - create-azure-platform
+required_paths:
+- platform/runtime-plan.yaml
+- platform/README.md
+- infrastructure/README.md
+- src/platform_runtime/snapshot.py
+- scripts/platforms/azure_starter.py
+- src/platform_runtime/synapse_job.py
+- platform/adf-pipeline-plan.yaml
+local_actions:
+- validate-metadata
+- build
+- run-local
+external_skills: null
+notes: Engineering starter with local adapter and runtime source templates. No cloud
+  resources provisioned; cloud release is blocked until implementation and validation.

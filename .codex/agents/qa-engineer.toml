@@ -1,0 +1,6 @@
+name = "qa-engineer"
+description = "Validate implementation and data quality"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read docs/agentic/roles/qa-engineer.md and follow it. Create deterministic tests, including malformed records, duplicates, replay and integration. Report actual results and skipped checks.
+"""

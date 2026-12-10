@@ -1,0 +1,6 @@
+name = "data-architect"
+description = "Design architecture and data contracts"
+model_reasoning_effort = "high"
+developer_instructions = """
+Read docs/agentic/roles/data-architect.md and follow it. Review requirements, ADRs, data models and dependencies. Propose alternatives, risks and acceptance criteria. Do not edit code until design approval.
+"""

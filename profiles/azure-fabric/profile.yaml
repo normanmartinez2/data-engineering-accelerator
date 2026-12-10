@@ -1,0 +1,30 @@
+schema_version: 1
+id: azure-fabric
+cloud: azure
+platform: fabric
+status: starter
+runtime: Microsoft Fabric Spark (compatible runtime to approve)
+storage: OneLake / Delta Lake
+catalog: Fabric Lakehouse / OneLake catalog
+orchestration: Fabric Data Factory pipelines / Spark job definitions
+deployment: Fabric Git integration and deployment pipelines
+profile_skills:
+  G4:
+  - create-fabric-lakehouse
+  - create-fabric-notebook
+  - create-fabric-pipeline
+required_paths:
+- platform/runtime-plan.yaml
+- platform/README.md
+- infrastructure/README.md
+- src/platform_runtime/snapshot.py
+- scripts/platforms/azure_starter.py
+- notebooks/platform/fabric_customers.ipynb
+- platform/fabric-items-plan.yaml
+local_actions:
+- validate-metadata
+- build
+- run-local
+external_skills: null
+notes: Engineering starter with local adapter and runtime source templates. No cloud
+  resources provisioned; cloud release is blocked until implementation and validation.

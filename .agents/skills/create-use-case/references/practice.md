@@ -1,0 +1,3 @@
+# Use case schema and review checklist
+
+Use `docs/agentic/artifact-catalog.md` as source of truth. Start with `assets/use-case-template.yaml` or `docs/agentic/templates/use-cases.yaml`. Required references are IDs, not paths. Use `dataset_refs` and `pipeline_refs` only once DS/PL exist. Optional reciprocal `use_case_refs` on FR/BR/DS/MAP/PL/US/TC/EV records. One case can use several pipelines and vice versa. For every criterion record what fixture and expected outcome will prove it. Do not mark draft claims approved. The validator checks identity/date fields, not actual human authority. If a legacy workpack lacks the catalog, initialize missing templates deliberately and review G1 onward; do not generate approvals automatically.

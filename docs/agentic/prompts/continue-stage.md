@@ -1,0 +1,6 @@
+# Prompt: continue one stage only
+Read AGENTS.md, the playbook, current workpack and gate ledger. Confirm the previous gate has an explicit, applicable human approval and no material change has invalidated it. Follow the next stage manifest in docs/agentic/workflows/ and resolve shared and active-profile candidates using python -m scripts.profile skills --gate <current gate> and invoke only relevant canonical skills. Assign separate file owners, consolidate, validate, and update status. Produce only the current stage's artifacts. Do not invent missing facts or self-approve; stop for human review and report actual validation evidence. Do not deploy or push. If blocked, record exact missing inputs and stop affected work.
+
+In G1 include create-use-case; in G2 select optional profiling/notebook activities only if authorized; in G4 choose PySpark and/or SQL based on the story, and validate independently before active-profile runtime integration. Optional optimization requires evidence. Respect use-case catalog readiness and no silent deletion of existing artifacts.
+
+If no profile is selected or the adapter is unavailable, stop provider-specific work. Starter profiles require reviewed implementation and validation before cloud release. Do not switch profiles or install external skills to bypass checks.

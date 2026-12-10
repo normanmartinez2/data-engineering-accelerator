@@ -1,0 +1,3 @@
+# Testing
+
+Unit-test pure transformations, contracts, rules and metadata. Include negative cases, reconciliation, deterministic deduplication and replay. Use synthetic fixtures, no real PII. Separate common tests from selected-profile runtime, storage format, catalog, identity, security, and orchestration checks. `REQUIRE_SPARK=1` is mandatory for release CI; do not report skips as passes. Validate local metadata and packaging; only run provider validation and authorized DEV experiments once prerequisites and approvals exist. Cloud readiness needs actual evidence. Never treat a structure-only check or local PySpark as provider-runtime certification.

@@ -1,0 +1,27 @@
+datasets:
+- id: DS-001
+  status: draft
+  layer: bronze
+  name: example_customer
+  owner: Example team
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  schema:
+  - name: Email
+    type: string
+    nullable: true
+  contract_ref: datasets.yaml#DS-001
+- id: DS-002
+  status: draft
+  layer: silver
+  name: example_customer
+  owner: Example team
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  schema:
+  - name: email
+    type: string
+    nullable: true
+  contract_ref: datasets.yaml#DS-002

@@ -1,0 +1,13 @@
+mappings:
+- id: MAP-001
+  status: draft
+  source_dataset: DS-001
+  target_dataset: DS-002
+  rule_refs:
+  - BR-001
+  fields:
+  - source: Email
+    target: email
+    transform: lower(trim(Email))
+    rule_refs:
+    - BR-001

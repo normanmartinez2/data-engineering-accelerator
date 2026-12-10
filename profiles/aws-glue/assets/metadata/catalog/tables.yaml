@@ -1,0 +1,25 @@
+bronze_customers:
+  layer: bronze
+  name: customers
+  prefix: staged/customers/
+  columns:
+    - {name: customer_id, type: string}
+    - {name: email, type: string}
+    - {name: country, type: string}
+    - {name: updated_at, type: string}
+silver_customers:
+  layer: silver
+  name: customers
+  prefix: customers/
+  columns:
+    - {name: customer_id, type: string}
+    - {name: email, type: string}
+    - {name: country, type: string}
+    - {name: updated_at, type: timestamp}
+gold_customer_analytics:
+  layer: gold
+  name: customer_analytics
+  prefix: customer_analytics/
+  columns:
+    - {name: country, type: string}
+    - {name: customer_count, type: bigint}

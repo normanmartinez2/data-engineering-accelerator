@@ -1,0 +1,19 @@
+# Quality gates and readiness
+
+| Gate | Minimum exit evidence | Authorized reviewer |
+|---|---|---|
+| G0 | Registered authorized sources, assessment, gaps classified and no unresolved blocking gap | Architect / product owner |
+| G1 | Approved scoped requirements and applicable business rules, source locators, testable acceptance, no unresolved contradictions | Business owner |
+| G2 | Approved source/dataset contracts, mappings and pipeline specifications, security and QA design review, proposed/accepted ADR decisions, tests planned | Data architect with security/QA |
+| G3 | Approved vertical slice backlog, test coverage, acyclic dependencies, ready stories and implementation plan | Delivery lead / architect |
+| G4 | Code review, actual tests and build results, IaC validation where applicable, no missing evidence | Technical lead |
+| G5 | Acceptance and independent security/QA review, reconciliation and operational readiness | Business owner / security / QA |
+| G6 | Environment and release evidence, rollback, CI approvals, change ticket and release authorization | Release authority |
+
+The validator is a minimum structural check. It cannot verify signatures, semantic correctness, evidence authenticity, path ownership, confidentiality, security or whether a human actually made a decision. A passing result means ready for review, not approved. Reviewers must check scope, unresolved gaps and evidence independently. For a pipeline with no business rules or field mappings, document the reason and obtain human approval; the initial strict validator assumes a Medallion slice includes both.
+
+## v0.3 additions (no new gates)
+For new workpacks, G1 also needs human-approved UC records and approved requirements coverage; G2 adds approved DS/PL references plus planned UC tests covering FR/BR; G3 adds linked ready story coverage; G4 adds planned UC test links to ready stories and actual evidence according to the original checks. Legacy packs lacking use-cases.yaml retain the original schema checks; report missing UC validation. No agent may record approval. Profile/notebook/optimization results are optional except where project requirements make them necessary. Critical runtime skips block readiness. No PROD apply until exact-plan post-review approval and immutable promotion are implemented and verified.
+
+## v0.4 platform evidence
+At G2 record the selected profile, exact runtime/format and ADR review; at G3/G4 ensure a supported implementation exists and run `python -m scripts.profile validate`. G4/G5 require real profile-specific tests and G6 requires profile/account/commit/artifact references. These checks complement the existing human gates; the workpack validator does not authenticate profile approval or execute cloud checks.

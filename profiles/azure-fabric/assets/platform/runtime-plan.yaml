@@ -1,0 +1,26 @@
+schema_version: 1
+profile: azure-fabric
+status: draft
+format: delta
+stages:
+  bronze: []
+  silver:
+  - bronze
+  quarantine:
+  - silver
+  gold:
+  - silver
+environments:
+- dev
+- uat
+- prod
+resource_ownership:
+  platform: Fabric tenant/capacity/workspace administrators and approved automation
+  application: Fabric item definitions, Git integration and deployment pipelines
+runtime_parameters:
+  source: null
+  bronze: null
+  silver: null
+  quarantine: null
+  gold: null
+cloud_deployment_ready: false

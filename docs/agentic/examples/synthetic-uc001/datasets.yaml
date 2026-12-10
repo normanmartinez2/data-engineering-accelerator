@@ -1,0 +1,106 @@
+datasets:
+- id: DS-001
+  status: draft
+  layer: source
+  name: customers_csv
+  owner: Synthetic owner
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  - NFR-001
+  schema: &id001
+  - name: customer_id
+    type: string
+    nullable: true
+  - name: email
+    type: string
+    nullable: true
+  - name: country
+    type: string
+    nullable: true
+  - name: updated_at
+    type: string
+    nullable: true
+  contract_ref: datasets.yaml#DS-001
+  use_case_refs:
+  - UC-001
+- id: DS-002
+  status: draft
+  layer: bronze
+  name: customers_staged
+  owner: Synthetic owner
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  - NFR-001
+  schema: *id001
+  contract_ref: datasets.yaml#DS-002
+  use_case_refs:
+  - UC-001
+- id: DS-003
+  status: draft
+  layer: silver
+  name: customers_clean
+  owner: Synthetic owner
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  - NFR-001
+  schema:
+  - &id002
+    name: customer_id
+    type: string
+    nullable: true
+  - &id003
+    name: email
+    type: string
+    nullable: true
+  - &id004
+    name: country
+    type: string
+    nullable: true
+  - &id005
+    name: updated_at
+    type: timestamp
+    nullable: true
+  contract_ref: datasets.yaml#DS-003
+  use_case_refs:
+  - UC-001
+- id: DS-004
+  status: draft
+  layer: quarantine
+  name: customers_rejected
+  owner: Synthetic owner
+  classification: synthetic
+  requirement_refs:
+  - FR-001
+  schema:
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - name: rejection_reason
+    type: string
+    nullable: true
+  contract_ref: datasets.yaml#DS-004
+  use_case_refs:
+  - UC-001
+- id: DS-005
+  status: draft
+  layer: gold
+  name: customer_counts
+  owner: Synthetic owner
+  classification: synthetic
+  requirement_refs:
+  - FR-002
+  - NFR-001
+  schema:
+  - name: country
+    type: string
+    nullable: true
+  - name: customer_count
+    type: bigint
+    nullable: false
+  contract_ref: datasets.yaml#DS-005
+  use_case_refs:
+  - UC-001

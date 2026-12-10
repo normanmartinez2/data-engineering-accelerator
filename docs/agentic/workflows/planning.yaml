@@ -1,0 +1,23 @@
+stage: planning
+gate: G3
+requires_approved:
+- G0
+- G1
+- G2
+agents:
+- delivery-planner
+- data-architect
+- qa-engineer
+skills:
+- generate-backlog
+- analyze-dependencies
+- create-implementation-plan
+- validate-traceability
+outputs:
+- stories.yaml
+- dependencies.md
+- implementation-plan.md
+workpack: docs/project
+validate: python -m scripts.validate_agentic --project docs/project --gate G3
+stop_for_human_review: true
+deploy_allowed: false

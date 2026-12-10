@@ -1,0 +1,2 @@
+# Example workpack (synthetic only)
+Illustrates ID/reference conventions from one draft requirement to a planned test. No real source, approval, execution evidence or gate. Not a complete Medallion pipeline. Validate structurally with `python -m scripts.validate_agentic --project docs/agentic/examples/synthetic-workpack`; gate validation should fail. Do not copy these records into the real project.

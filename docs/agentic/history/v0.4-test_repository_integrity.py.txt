@@ -1,0 +1,36 @@
+from pathlib import Path
+import tomllib
+import yaml
+
+ROOT=Path(__file__).resolve().parents[2]
+SKILLS=set('analyze-dependencies analyze-source-system architecture-review create-adr create-data-contract create-data-pipeline create-exploration-notebook create-glue-job create-implementation-plan create-lambda create-pyspark-transformation create-source-target-mapping create-sql-transformation create-terraform-module create-use-case data-profiling discovery-assessment extract-business-rules generate-backlog generate-test-cases optimize-spark-job requirements-engineering review-data-quality review-definition-of-done review-security validate-traceability validate-transformation'.split())
+AGENTS=set('business-analyst delivery-planner data-architect data-engineer aws-infrastructure security-reviewer qa-engineer devops-engineer'.split())
+
+
+def test_canonical_and_adapters():
+    for skill in SKILLS:
+        path=ROOT/f'.agents/skills/{skill}/SKILL.md'
+        adapter=ROOT/f'.claude/skills/{skill}/SKILL.md'
+        for f in (path,adapter):
+            front=yaml.safe_load(f.read_text(encoding='utf-8').split('---',2)[1])
+            assert front['name']==skill and front['description']
+        assert f'.agents/skills/{skill}/SKILL.md' in adapter.read_text(encoding='utf-8')
+
+
+def test_agents_and_workflows():
+    for agent in AGENTS:
+        d=tomllib.loads((ROOT/f'.codex/agents/{agent}.toml').read_text(encoding='utf-8'))
+        assert d['name']==agent
+        assert (ROOT/f'.claude/agents/{agent}.md').is_file()
+        assert (ROOT/f'docs/agentic/roles/{agent}.md').is_file()
+    for p in (ROOT/'docs/agentic/workflows').glob('*.yaml'):
+        data=yaml.safe_load(p.read_text(encoding='utf-8'))
+        assert set(data['skills']+data.get('optional_skills',[]))<=SKILLS
+        assert set(data['agents'])<=AGENTS
+
+
+def test_critical_baseline_paths():
+    for path in ['src/glue/customers_job.py','src/datalake/customers.py','src/datalake/pipeline.py','src/lambdas/file_validator/handler.py','pipelines/customers.yaml','metadata/catalog/tables.yaml','.github/workflows/ci.yml','.github/workflows/deploy.yml','docs/agentic/validation-v0.2.md','docs/agentic/history/end-to-end-delivery-guide-v0.2.md','docs/agentic/end-to-end-delivery-guide.md']:
+        assert (ROOT/path).is_file(),path
+    for env in ('dev','uat','prod'):
+        assert (ROOT/f'infrastructure/environments/{env}/main.tf').is_file()

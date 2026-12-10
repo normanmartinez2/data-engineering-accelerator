@@ -1,0 +1,36 @@
+name: Validate selected project
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -e '.[test,spark,notebook]'
+      - run: python -m scripts.profile validate --expect azure-fabric
+      - run: python -m scripts.profile run validate-metadata
+      - run: python -m scripts.validate_agentic --project docs/agentic/examples/synthetic-uc001
+      - run: python -m scripts.build_sql_bundle --check
+      - run: python -m pytest -ra
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+          REQUIRE_SPARK: '1'
+      - run: python -m scripts.run_uc001
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+      - run: python -m ipykernel install --user --name accelerator-ci
+      - run: python -m scripts.execute_notebook --kernel accelerator-ci --output logs/uc001-executed.ipynb
+        env:
+          SPARK_LOCAL_IP: 127.0.0.1
+      - run: python -m scripts.profile run build

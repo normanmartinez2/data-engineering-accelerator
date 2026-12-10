@@ -1,0 +1,34 @@
+pipelines:
+- id: PL-001
+  status: draft
+  requirement_refs:
+  - FR-001
+  - FR-002
+  - NFR-001
+  dataset_refs:
+  - DS-001
+  - DS-002
+  - DS-003
+  - DS-004
+  - DS-005
+  mapping_refs:
+  - MAP-001
+  - MAP-002
+  stages:
+  - id: bronze
+    dataset_ref: DS-002
+    depends_on: []
+  - id: silver
+    dataset_ref: DS-003
+    depends_on:
+    - bronze
+  - id: quarantine
+    dataset_ref: DS-004
+    depends_on:
+    - bronze
+  - id: gold
+    dataset_ref: DS-005
+    depends_on:
+    - silver
+  use_case_refs:
+  - UC-001

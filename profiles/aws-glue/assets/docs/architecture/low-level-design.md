@@ -1,0 +1,6 @@
+# Low-level design
+- Input `bronze/raw/customers/customers.csv` is uploaded by authorized producer; raw is versioned, never changed by Glue. Strict CSV header and shape required; malformed files fail whole Bronze job.
+- Bronze writes Parquet to `staged/customers/`, Silver normalizes fields and deduplicates by latest timestamp and stable tie-break, quarantine retains invalid and superseded rows. Gold aggregates counts by country. All three are full overwrite snapshots. A failed stage may leave partial output: consumers must not read during runs; restore/replay before publication.
+- Three Glue 5.0 Spark jobs run sequentially via ON_DEMAND and conditional triggers. Max concurrency one; no direct individual job execution during workflow. Manifest determines paths and downstream dependencies. Lambda is a separate manual preflight; it checks key/size only, not CSV structure.
+- Static Glue tables derive from metadata/catalog/tables.yaml. Parquet columns are explicit; no crawler. Silver and quarantine include PII in real use; consumers must have restricted access.
+- Terraform publishes content-addressed artifacts, IAM roles per stage, TLS-only and KMS-encrypted versioned buckets. Local artifacts are not secrets. S3 list and artifact-temp permissions require DEV review. No Lake Formation grants are provisioned.

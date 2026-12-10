@@ -1,0 +1,19 @@
+stage: requirements
+gate: G1
+requires_approved:
+- G0
+agents:
+- business-analyst
+skills:
+- requirements-engineering
+- extract-business-rules
+- create-use-case
+outputs:
+- requirements.yaml
+- rules.yaml
+- requirements-summary.md
+- use-cases.yaml
+workpack: docs/project
+validate: python -m scripts.validate_agentic --project docs/project --gate G1
+stop_for_human_review: true
+deploy_allowed: false

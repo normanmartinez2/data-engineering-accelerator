@@ -1,0 +1,218 @@
+"""Profile routing, backward compatibility, negative and no-cloud guard tests."""
+from pathlib import Path
+import ast
+import json
+import shutil
+import subprocess
+import sys
+import yaml
+import pytest
+from scripts import profile_registry as registry
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture
+def workspace(tmp_path):
+    # Copy the real project, excluding regenerable caches; never edit the original.
+    dest = tmp_path / "project"
+    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(
+        "__pycache__", ".pytest_cache", ".ruff_cache", ".venv", ".git", "dist", "logs", "local", "*.egg-info",
+    ))
+    return dest
+
+
+def select(root, profile):
+    (root / "config/project-profile.yaml").write_text(
+        yaml.safe_dump({"schema_version": 1, "profile": profile}), encoding="utf-8"
+    )
+
+
+def edit_yaml(root, rel, mutate):
+    path = root / rel
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    mutate(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+
+def test_active_reference_and_complete_skill_partition():
+    data = registry.validate_workspace(ROOT, expected="aws-glue")
+    core = registry.core(ROOT)
+    common = set(core["skills"])
+    specific = {s for entries in data["profile_skills"].values() for s in entries}
+    installed = {p.parent.name for p in (ROOT / ".agents/skills").glob("*/SKILL.md")}
+    adapters = {p.parent.name for p in (ROOT / ".claude/skills").glob("*/SKILL.md")}
+    assert len(common) == 25 and specific == {"create-glue-job", "create-lambda"}
+    assert not common & specific
+    assert common | specific == installed == adapters
+    assert len(core["roles"]) == 8
+    assert data["status"] == "reference"
+
+
+@pytest.mark.parametrize("gate", registry.GATES)
+def test_routing_is_advisory(gate):
+    result = registry.stage_plan(ROOT, gate)
+    assert result["profile"] == "aws-glue"
+    assert result["gate"] == gate
+    assert result["human_approval_required"] and not result["deployment_authorized"]
+    assert result["required_prior_gates"] == list(registry.GATES[:registry.GATES.index(gate)])
+    if gate == "G4":
+        assert set(result["profile_skill_candidates"]) == {"create-glue-job", "create-lambda"}
+        assert "create-pyspark-transformation" in result["core_skill_candidates"]
+        assert "create-sql-transformation" in result["core_skill_candidates"]
+    else:
+        assert result["profile_skill_candidates"] == []
+    if gate == "G6":
+        assert result["release_template"].endswith("release-readiness.md")
+
+
+@pytest.mark.parametrize("profile_id", ["azure-native", "azure-databricks"])
+def test_planned_profiles_fail_closed(workspace, profile_id):
+    assert registry.describe(workspace, profile_id)["status"] == "planned"
+    select(workspace, profile_id)
+    assert registry.active(workspace)["id"] == profile_id
+    with pytest.raises(registry.ProfileError, match="planned, not executable"):
+        registry.validate_workspace(workspace)
+    for gate in ("G0", "G1", "G2"):
+        result = registry.stage_plan(workspace, gate)
+        assert result["provider_implementation_blocked"]
+        assert result["core_skill_candidates"] and not result["profile_skill_candidates"]
+    for gate in ("G3", "G4", "G5", "G6"):
+        with pytest.raises(registry.ProfileError, match="planned, not executable"):
+            registry.stage_plan(workspace, gate)
+    for action in registry.ACTIONS:
+        with pytest.raises(registry.ProfileError, match="planned, not executable"):
+            registry.run_action(workspace, action)
+    assert not (workspace / "dist").exists()
+    # Legacy entrypoints must also guard the active profile before work or Spark import.
+    for module in ("scripts.build_artifacts", "scripts.validate_metadata", "scripts.run_local"):
+        proc = subprocess.run([sys.executable, "-m", module], cwd=workspace, capture_output=True, text=True)
+        assert proc.returncode != 0 and "planned, not executable" in proc.stderr
+    assert not (workspace / "dist").exists()
+
+
+@pytest.mark.parametrize("profile_id", ["unknown", "../aws-glue", "AWS-GLUE", None, ["aws-glue"]])
+def test_unknown_selector_rejected(workspace, profile_id):
+    select(workspace, profile_id)
+    with pytest.raises(registry.ProfileError, match="Unknown profile"):
+        registry.require_active(workspace)
+
+
+def test_missing_or_duplicate_config_rejected(workspace):
+    config = workspace / "config/project-profile.yaml"
+    config.unlink()
+    with pytest.raises(registry.ProfileError, match="Cannot load"):
+        registry.active(workspace)
+    config.write_text("schema_version: 1\nprofile: aws-glue\nprofile: azure-native\n", encoding="utf-8")
+    with pytest.raises(registry.ProfileError, match="unique strings"):
+        registry.active(workspace)
+
+
+def test_invalid_schema_rejected(workspace):
+    (workspace / "config/project-profile.yaml").write_text("schema_version: 2\nprofile: aws-glue\n", encoding="utf-8")
+    with pytest.raises(registry.ProfileError, match="Invalid schema"):
+        registry.active(workspace)
+
+
+def test_planned_status_cannot_be_enabled_by_edit(workspace):
+    select(workspace, "azure-databricks")
+    edit_yaml(workspace, "profiles/azure-databricks/profile.yaml", lambda d: d.update(status="reference"))
+    with pytest.raises(registry.ProfileError, match="No registered implementation"):
+        registry.require_active(workspace)
+
+
+def test_planned_actions_injection_rejected(workspace):
+    edit_yaml(workspace, "profiles/azure-native/profile.yaml", lambda d: d.update(local_actions=["build"]))
+    with pytest.raises(registry.ProfileError, match="cannot declare executable assets"):
+        registry.describe(workspace, "azure-native")
+
+
+def test_path_escape_rejected(workspace):
+    edit_yaml(workspace, "profiles/aws-glue/profile.yaml", lambda d: d["required_paths"].append("../outside"))
+    with pytest.raises(registry.ProfileError, match="Invalid relative path"):
+        registry.require_active(workspace)
+
+
+def test_missing_asset_fails(workspace):
+    (workspace / "src/glue/customers_job.py").unlink()
+    with pytest.raises(registry.ProfileError, match="Missing required asset"):
+        registry.validate_workspace(workspace)
+
+
+def test_profile_specific_skill_in_common_workflow_rejected(workspace):
+    edit_yaml(workspace, "docs/agentic/workflows/implementation.yaml", lambda d: d["skills"].append("create-glue-job"))
+    with pytest.raises(registry.ProfileError, match="Non-core skill"):
+        registry.validate_workspace(workspace)
+
+
+def test_missing_skill_adapter_fails(workspace):
+    (workspace / ".claude/skills/create-use-case/SKILL.md").unlink()
+    with pytest.raises(registry.ProfileError, match="Missing skill or adapter"):
+        registry.validate_workspace(workspace)
+
+
+def test_expect_mismatch(workspace):
+    with pytest.raises(registry.ProfileError, match="Expected azure-native"):
+        registry.validate_workspace(workspace, expected="azure-native")
+
+
+def test_no_deployment_action(workspace):
+    with pytest.raises(registry.ProfileError, match="Unsupported local action"):
+        registry.run_action(workspace, "deploy")
+    assert not (workspace / "dist").exists()
+
+
+def test_external_candidates_are_not_installed(workspace):
+    d = registry.external_candidates(workspace)
+    assert d["state"] == "not-installed" and d["approved_revision"] is None
+    assert d["review_required"] is True
+    names = {s["name"] for s in d["skills"]}
+    assert {"databricks-core", "databricks-jobs", "databricks-dabs", "databricks-unity-catalog"} <= names
+    assert not any((workspace / f".agents/skills/{s}").exists() for s in names)
+    assert not any((workspace / f".claude/skills/{s}").exists() for s in names)
+    edit_yaml(workspace, "profiles/azure-databricks/external-skills.yaml", lambda d: d.update(state="installed"))
+    with pytest.raises(registry.ProfileError, match="not approved or installable"):
+        registry.validate_workspace(workspace)
+
+
+def test_common_core_does_not_import_cloud_sdks():
+    modules = [p for p in (ROOT / "src/datalake").rglob("*.py") if p.name != "sql_bundle.py"]
+    modules += [ROOT / f"scripts/{name}.py" for name in ("validate_agentic", "init_agentic", "use_cases", "profile_registry")]
+    banned = {"boto3", "botocore", "awsglue", "azure", "databricks"}
+    for module in modules:
+        for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                assert not {alias.name.split(".")[0] for alias in node.names} & banned, module
+            elif isinstance(node, ast.ImportFrom):
+                assert (node.module or "").split(".")[0] not in banned, module
+
+
+def test_static_dispatch_and_legacy_packaging_equivalent(workspace):
+    registry.run_action(workspace, "validate-metadata")
+    registry.run_action(workspace, "build")
+    first = (workspace / "dist/manifest.json").read_bytes()
+    proc = subprocess.run([sys.executable, "-m", "scripts.build_artifacts"], cwd=workspace, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    assert (workspace / "dist/manifest.json").read_bytes() == first
+    assert set(json.loads(first)) == {"customers_job.py", "datalake.zip", "file_validator.zip"}
+
+
+def test_cli_read_only_and_negative_exit(workspace):
+    proc = subprocess.run([sys.executable, "-m", "scripts.profile", "list"], cwd=workspace, capture_output=True, text=True)
+    assert proc.returncode == 0
+    assert {d["id"]: d["status"] for d in json.loads(proc.stdout)} == {
+        "aws-glue": "reference", "azure-native": "planned", "azure-databricks": "planned"
+    }
+    select(workspace, "azure-native")
+    proc = subprocess.run([sys.executable, "-m", "scripts.profile", "run", "build"], cwd=workspace, capture_output=True, text=True)
+    assert proc.returncode == 2 and "planned, not executable" in proc.stderr
+    assert not (workspace / "dist").exists()
+
+
+def test_ci_release_profile_guard_before_cloud_credentials():
+    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    deploy = (ROOT / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+    guard = "scripts.profile validate --expect aws-glue"
+    assert ci.index(guard) < ci.index("scripts.profile run validate-metadata")
+    assert deploy.index(guard) < deploy.index("configure-aws-credentials")
+    assert "Block PROD apply" in deploy and 'REQUIRE_SPARK: "1"' in ci and 'REQUIRE_SPARK: "1"' in deploy

@@ -1,0 +1,20 @@
+stage: discovery
+gate: G0
+requires_approved: []
+agents:
+- business-analyst
+- data-architect
+- data-engineer
+- security-reviewer
+- qa-engineer
+- cloud-infrastructure
+skills:
+- discovery-assessment
+outputs:
+- sources.yaml
+- gaps.yaml
+- discovery-assessment.md
+workpack: docs/project
+validate: python -m scripts.validate_agentic --project docs/project --gate G0
+stop_for_human_review: true
+deploy_allowed: false

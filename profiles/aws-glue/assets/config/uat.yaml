@@ -1,0 +1,3 @@
+environment: uat
+region: eu-west-1
+# Example only: runtime paths are supplied by Terraform from the pipeline manifest.

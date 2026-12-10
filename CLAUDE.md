@@ -1,0 +1,3 @@
+@AGENTS.md
+
+Claude Code adapter: read the nearest AGENTS.md manually, use `.claude/skills/` adapters and `.claude/agents/` that reference canonical skills and shared roles. Apply the same profile selector, workpack and gates as Codex. Start with `python -m scripts.init_project` only in the neutral factory, or inspect the already-selected project. Never create another version directory, remove engineering knowledge, install external skills or deploy without explicit approval. Use `/skill-name` when discovered; otherwise read `.agents/skills/<skill>/SKILL.md` directly. No assumption of default cloud.

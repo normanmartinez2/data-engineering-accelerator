@@ -1,0 +1,26 @@
+schema_version: 1
+profile: azure-native
+status: draft
+format: parquet
+stages:
+  bronze: []
+  silver:
+  - bronze
+  quarantine:
+  - silver
+  gold:
+  - silver
+environments:
+- dev
+- uat
+- prod
+resource_ownership:
+  platform: AzureRM Terraform after design approval
+  application: ADF/Synapse artifacts and reviewed CI/CD
+runtime_parameters:
+  source: null
+  bronze: null
+  silver: null
+  quarantine: null
+  gold: null
+cloud_deployment_ready: false
