@@ -1,0 +1,34 @@
+# Reference only; no automatic deployment. Set all variables explicitly per target.
+bundle:
+  name: dea-customer-order-reference
+include:
+  - resources/*.yml
+artifacts:
+  reference_wheel:
+    type: whl
+    path: .
+    build: python -m scripts.profile run build
+    files:
+      - source: dist/dea_databricks_reference-0.7.0-py3-none-any.whl
+variables:
+  catalog:
+    description: Dedicated dea_<project>_dev or _uat catalog provisioned by Terraform
+  cluster_id:
+    description: Approved existing Unity Catalog compatible compute ID
+  run_as_application_id:
+    description: Workspace-assigned runtime service principal application ID
+sync:
+  exclude:
+    - "**"
+# Wheel uploads are artifact-managed, not workspace file sync. Verify actual CLI sync plan.
+workspace:
+  root_path: /Workspace/Shared/.bundle/${bundle.name}/${var.catalog}/${bundle.target}
+run_as:
+  service_principal_name: ${var.run_as_application_id}
+targets:
+  dev:
+    mode: production
+    default: false
+  uat:
+    mode: production
+    default: false

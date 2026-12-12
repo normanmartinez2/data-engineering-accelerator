@@ -1,7 +1,3 @@
-# ADR-004: AI assistant portability
+# ADR 004 — Assistant portability (superseded)
 
-Status: Proposed baseline
-
-Decision: Use Codex AGENTS.md and canonical skills; Claude adapters read the same docs.
-
-Consequences: Keep assistant-specific configuration separate.
+Historical decision preserved in factory audit history. Superseded by ADR 010. Active assistant: Claude Code only.

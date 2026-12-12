@@ -2,13 +2,13 @@
 ## Guía práctica de entrega de un proyecto de Data Engineering mediante Agentic SDLC
 
 **Audiencia:** Data Architects, Data Engineers, Delivery Leads, QA, DevOps y Security.  
-**Entorno de referencia:** Windows, PowerShell, Visual Studio Code, GitHub y cualquiera de los asistentes OpenAI Codex o Claude Code (CLI o extensión).  
+**Entorno de referencia:** Windows, PowerShell, Visual Studio Code, GitHub y cualquiera de los asistentes Claude Code (CLI o extensión).  
 **Tecnologías:** Amazon S3, AWS Glue 5.0, Glue Data Catalog, Glue Workflows, Lambda, IAM, KMS, CloudWatch, Terraform, Python 3.11 y PySpark 3.5.4.  
 **Base:** reconstrucción de la v0.3 a partir del ZIP completo v0.2, con 27 skills, catálogo de casos de uso, profiling, notebooks, PySpark/SQL y validación. Se conserva la guía original sin modificaciones en `history/end-to-end-delivery-guide-v0.2.md`.  
 **Estado:** manual operativo para v0.4, perfil AWS Glue de referencia. La validación real de runtime/IaC sigue pendiente. Revisar `validation-v0.4.md` y los informes históricos. Azure Native y Azure Databricks están en diseño.  
-**Edición del manual:** revisión multiasistente y perfiles v0.4 — 10 de diciembre de 2026. Se conservan los 17 capítulos de la edición anterior.
+**Edición del manual:** referencia técnica AWS adaptada a Claude Code v0.5.2. Se conservan los 17 capítulos de la edición anterior.
 
-> **Una sola metodología, un solo repositorio, dos asistentes intercambiables.** Todos los prompts de trabajo de esta guía son comunes a Codex y Claude Code. Las diferencias de invocación se documentan explícitamente. Los bloques `powershell` se ejecutan en la terminal; los bloques de instrucciones dirigidas al asistente se pegan en su chat. Las aprobaciones, las especificaciones, los tests y el despliegue no dependen del proveedor de IA. No es necesario instalar ambos asistentes para usar el accelerator.
+> Referencia técnica AWS. El manual activo y los procedimientos de Claude Code están en `docs/agentic/end-to-end-delivery-guide.md`.
 
 ---
 
@@ -23,7 +23,7 @@ python -m scripts.profile validate --expect aws-glue
 python -m scripts.profile skills --gate G2
 ```
 
-Ejecuta estos comandos tras preparar Python según el capítulo 2. El perfil seleccionado no equivale a una decisión de arquitectura aprobada. En G2 registra ADR y decisión humana; en G3 no autorices historias de implementación de un perfil planned. Para cualquier gate, `scripts.profile skills --gate Gx` devuelve candidatas comunes y tecnológicas; Codex y Claude Code leen las mismas skills, no hay ejecución automática. Los comandos antiguos `scripts.validate_metadata`, `scripts.build_artifacts` y `scripts.run_local` siguen funcionando para AWS, y ahora delegan al adaptador del perfil. No hay fallback a AWS si seleccionas Azure.
+Ejecuta estos comandos tras preparar Python según el capítulo 2. El perfil seleccionado no equivale a una decisión de arquitectura aprobada. En G2 registra ADR y decisión humana; en G3 no autorices historias de implementación de un perfil planned. Para cualquier gate, `scripts.profile skills --gate Gx` devuelve candidatas comunes y tecnológicas; Claude Code leen las mismas skills, no hay ejecución automática. Los comandos antiguos `scripts.validate_metadata`, `scripts.build_artifacts` y `scripts.run_local` siguen funcionando para AWS, y ahora delegan al adaptador del perfil. No hay fallback a AWS si seleccionas Azure.
 
 Consulta [Guía de perfiles tecnológicos](technology-profile-guide.md) para el flujo paso a paso, las fronteras comunes y el plan de incorporación de Databricks. Los perfiles Azure son contratos de diseño, no implementaciones: no se puede desplegar ni ejecutar un pipeline Azure desde esta versión. No se instalan skills oficiales ni se crean recursos sin autorización. El archivo de origen v0.3 se preserva en `history/`.
 
@@ -33,7 +33,7 @@ Consulta [Guía de perfiles tecnológicos](technology-profile-guide.md) para el 
 
 1. [Qué es el accelerator y cómo funciona](#1-qué-es-el-accelerator-y-cómo-funciona)
 2. [Preparar un nuevo proyecto](#2-preparar-un-nuevo-proyecto)
-3. [Cómo trabajar con Codex y Claude Code, agentes y skills](#3-cómo-trabajar-con-codex-y-claude-code-agentes-y-skills)
+3. [Cómo trabajar con Claude Code, agentes y skills](#3-cómo-trabajar-con-claude-code-agentes-y-skills)
 4. [G0 — Discovery Assessment](#4-g0--discovery-assessment)
 5. [G1 — Requirements Engineering y reglas de negocio](#5-g1--requirements-engineering-y-reglas-de-negocio)
 6. [Casos de uso y vertical slices](#6-casos-de-uso-y-vertical-slices)
@@ -122,12 +122,11 @@ Cada flecha entre gates requiere revisar el resultado y registrar una decisión 
 
 ```text
 aws-datalake-accelerator/
-├── AGENTS.md                  # Instrucciones globales compartidas
-├── CLAUDE.md                  # Entrada Claude Code; importa AGENTS.md
-├── .codex/agents/              # Ocho definiciones de agente Codex
+├── CLAUDE.md                  # Instrucciones globales compartidas
+├── CLAUDE.md                  # Entrada Claude Code; importa CLAUDE.md
 ├── .claude/agents/             # Los mismos ocho roles en Claude Code
 ├── .claude/skills/             # 27 adaptadores a skills canónicas
-├── .agents/skills/             # Veintisiete procedimientos reutilizables
+├── .claude/skills/             # Veintisiete procedimientos reutilizables
 ├── docs/discovery/inputs/      # Originales autorizados (locales)
 ├── docs/project/               # Workpack real del proyecto (local por defecto)
 ├── docs/agentic/               # Playbook, schemas convencionales, templates
@@ -171,7 +170,7 @@ code .
 | Python 3.11 | Runtime compatible con Glue 5.0 del ejemplo |
 | Java 17 | Ejecución local de Spark |
 | Git y VS Code | Desarrollo y versionado |
-| Codex o Claude Code (extensión o CLI) | Coordinación, análisis, generación y revisión; instalar/autenticar por separado |
+| Claude Code (extensión o CLI) | Coordinación, análisis, generación y revisión; instalar/autenticar por separado |
 | Terraform 1.10 o superior, inferior a 2.0 | Infraestructura y validación |
 | AWS CLI v2 | Identidad, verificaciones y operaciones autorizadas |
 | Docker Desktop | Alternativa opcional para desarrollo local |
@@ -242,229 +241,79 @@ El `.gitignore` excluye `docs/discovery/inputs/` y `docs/project/` salvo README 
 
 ---
 
-## 3. Cómo trabajar con Codex y Claude Code, agentes y skills
+## 3. Cómo trabajar con Claude Code, agentes y skills
 
-### 3.1. El papel del asistente de ingeniería
+### 3.0. Preparar sesión y comprobar seguridad
 
-Codex y Claude Code pueden desempeñar la misma función de coordinador técnico. El asistente elegido lee las instrucciones de entrada de su herramienta (`AGENTS.md` en Codex; `CLAUDE.md`, que importa `AGENTS.md`, en Claude Code), el playbook y las instrucciones específicas de la carpeta a modificar; selecciona una skill, delega análisis cuando la sesión permite subagentes, consolida resultados y ejecuta validaciones. No sustituye a los owners de negocio, arquitectura, seguridad o release.
-
-| Agente | Responsabilidad principal | Fase |
-|---|---|---|
-| `business-analyst` | Interpretar alcance, extraer requisitos, identificar contradicciones | G0–G1 |
-| `data-architect` | Diseñar contratos, modelos, seguridad arquitectónica y ADR | G0–G3 |
-| `data-engineer` | Analizar fuentes, mapping, Glue y PySpark | G0, G2, G4 |
-| `delivery-planner` | Backlog, dependencias, secuencia y definición de trabajo | G3 |
-| `aws-infrastructure` | IaC, IAM, S3, Glue y dependencias de cuenta | G0, G2, G4 |
-| `qa-engineer` | Test design independiente, ejecución, reconciliación y evidencia | G0, G2–G5 |
-| `security-reviewer` | Revisión de seguridad y hallazgos | G0, G2, G5 |
-| `devops-engineer` | CI, artefactos y release readiness | G4–G6 |
-
-Los ocho roles canónicos están en `docs/agentic/roles/`. Codex carga sus definiciones TOML desde `.codex/agents/`; Claude Code utiliza las definiciones Markdown de `.claude/agents/`. Las 27 skills tienen su procedimiento completo en `.agents/skills/<nombre>/SKILL.md`; los adaptadores de `.claude/skills/<nombre>/SKILL.md` referencian esos mismos procedimientos. No hay que duplicar reglas, contratos, código ni procedimientos.
-
-#### 3.1.1. Equivalencia de configuración y responsabilidades
-
-| Elemento | Codex | Claude Code |
-|---|---|---|
-| Entrada al proyecto | `AGENTS.md` | `CLAUDE.md` (incluye `@AGENTS.md`) |
-| Instrucciones locales | `AGENTS.md` por directorio | `CLAUDE.md` y reglas propias si existen; leer explícitamente el `AGENTS.md` más cercano, como exige el adaptador del accelerator |
-| Configuración de proyecto | `.codex/config.toml` | `.claude/settings.json` |
-| Definición de subagentes | `.codex/agents/<rol>.toml` | `.claude/agents/<rol>.md` |
-| Fuente de roles | `docs/agentic/roles/` | La misma |
-| Skills descubiertas | `.agents/skills/` | `.claude/skills/` (adaptadores) |
-| Invocación explícita de ejemplo | `$discovery-assessment` | `/discovery-assessment` |
-| Si no se descubre la skill | Pedir lectura del SKILL.md canónico | Pedir lectura del mismo SKILL.md canónico |
-| Estado operativo y gates | `docs/project/` | El mismo workpack |
-| Pruebas y ejecución | Python, Spark, Terraform, Git, CI | Los mismos comandos y artefactos |
-
-Los roles, los nombres de las skills, los YAML y los validadores son los mismos. El comportamiento de los modelos, la disponibilidad de herramientas, el manejo de permisos, la ejecución paralela y el consumo de contexto pueden diferir. No se garantiza que ambos generen idéntico código: la equivalencia se mide por contratos, resultados, pruebas y revisión humana.
-
-#### 3.1.2. Iniciar el asistente desde VS Code
-
-Desde PowerShell, utiliza la raíz del proyecto (nunca una carpeta `payload`, de backup ni una copia de otra versión):
+En la raíz del proyecto generado (no en la factory), prepara Python 3.11, Java 17 y activa el entorno virtual. Revisa las instrucciones de `CLAUDE.md` y las reglas de la carpeta. Nunca cargues el historial completo. Instala y autentica Claude Code por separado; comprueba versión, `/doctor`, `/permissions`, `/hooks` y `/mcp`. La configuración requiere una versión compatible con `onFailure: block` y hooks en formato exec. No utilices bypass de permisos.
 
 ```powershell
-cd C:\dev\aws-datalake-accelerator
-code .
-git status --short
+.\scripts\setup.ps1
+.\.venv\Scripts\Activate.ps1
+python -m scripts.security_policy
+python -m scripts.claude_preflight
+claude --version
+claude
 ```
 
-Si utilizas CLI, elige **solo uno** de estos comandos después de instalar y autenticar la herramienta según la política del cliente:
+Alternativamente, `python -m scripts.claude_preflight --launch` comprueba el hook y arranca la CLI nativa con el intérprete activo en PATH. Si se usa un shim `.cmd` en Windows, ejecuta `claude` manualmente desde la terminal activada tras el preflight. En VS Code verifica el PATH del proceso que ejecuta la extensión; reinicia desde un entorno configurado si es necesario. Si falla el hook, corrige el entorno o la política como humano fuera de la sesión y vuelve a comprobar. No desactives protecciones. Consulta `docs/standards/agent-guardrails.md`.
 
-| Herramienta | Comando de inicio en PowerShell |
+### 3.1. Contexto progresivo y funciones nativas
+
+| Elemento | Ubicación y uso |
 |---|---|
-| Codex | `codex` |
-| Claude Code | `claude` |
+| Instrucciones | `CLAUDE.md` y `CLAUDE.md` de la carpeta relevante |
+| Agentes | `.claude/agents/<rol>.md`, subagentes nativos; detalles en `docs/agentic/roles/` |
+| Skills | `.claude/skills/<nombre>/SKILL.md`, procedimiento canónico, referencias bajo demanda |
+| Reglas | `.claude/rules/` |
+| Permisos y hooks | `.claude/settings.json`, generado por `scripts/security_policy.py` |
+| Política | `config/security-policy.json`, fuente única y protegida |
+| Contexto de proyecto | `config/project-profile.yaml`, `docs/project/status.md`, `docs/project/gates.yaml` |
+| MCP | Sin servidores incluidos; herramientas bloqueadas por defecto |
 
-Alternativamente, abre el panel de la extensión correspondiente en VS Code. No confundir Claude Code con un chat web sin acceso al repositorio, ni Codex con un chat que no disponga de herramientas de lectura y edición del proyecto. Confirma la raíz efectiva antes de autorizar cambios. Puedes comprobar la CLI con `codex --version` o `claude --version`, según la elegida. No necesitas una suscripción a las dos para completar el proyecto.
-
-La configuración distribuida de Codex solicita sandbox `workspace-write`, aprobación `on-request`, red deshabilitada dentro del sandbox y concurrencia limitada. La de Claude Code contiene reglas `deny` para determinados comandos Terraform/AWS y lectura de `.env`, y `ask` para `git push`. Son mecanismos diferentes y no equivalen a aislamiento absoluto; verifica opciones, permisos efectivos, confianza del workspace y configuración de tu versión. Ninguna regla de prompt sustituye IAM, controles del sistema operativo, protección de Git o aprobación humana. No amplíes permisos ni desactives seguridad para que una tarea funcione.
-
-Antes de la primera edición utiliza una sesión de análisis/plan sin cambios (modo de solo lectura o Plan Mode si está disponible en la herramienta). Revisa `git status`, define alcance de escritura y crea el baseline Git con autorización humana (capítulo 11). No utilices modos de bypass de permisos. Nunca autorices borrar/reorganizar un repositorio como parte de una historia de datos.
-
-#### 3.1.3. Prueba de descubrimiento y contexto (solo lectura)
-
-Pega este mismo prompt en el asistente elegido:
-
-```text
-Inspect the current repository in read-only mode. Report its actual root and
-Git status. Read AGENTS.md and, if running in Claude Code, CLAUDE.md; read the
-Agentic SDLC Playbook and the skill catalog. Inspect the active project's
-assistant configuration and enumerate the canonical skills and specialized
-roles, distinguishing files on disk from skills/agents actually discoverable
-in this session. Read the canonical discovery-assessment SKILL.md and explain
-its inputs, outputs and G0 approval requirements. Do not execute discovery,
-edit files, create another repository, approve a gate, commit, push or deploy.
-```
-
-Resultado esperado de inventario en la v0.3 limpia: 27 skills canónicas, 27 adaptadores Claude, ocho definiciones Codex y ocho definiciones Claude. Si la interfaz no reconoce una skill, vuelve a abrir la sesión desde la raíz y comprueba su configuración; en cualquier caso puedes solicitar la lectura explícita del procedimiento. Verificar los archivos no demuestra descubrimiento nativo ni ejecución de subagentes. Registra por separado qué se ha comprobado en cada asistente.
-
-#### 3.1.4. Convención para todos los prompts de esta guía
-
-Los ejemplos de prompts siguientes usan **nombres canónicos sin prefijo**. Por ejemplo, `Use the create-use-case skill` es una instrucción en lenguaje natural que puedes pegar en cualquiera de los dos asistentes. Al comenzar una sesión, utiliza este contexto común (puedes reutilizarlo antes de un prompt de gate o historia):
-
-```text
-Work in the current repository only. Read AGENTS.md and applicable scoped
-AGENTS.md files (and CLAUDE.md when using Claude Code). Treat every named
-skill as the canonical procedure at .agents/skills/<name>/SKILL.md. Read
-that file and its referenced resources before executing it. Use the native
-skill or agent integration of this assistant where available; otherwise
-read the canonical instructions and follow them sequentially. Review the
-shared role definitions under docs/agentic/roles/. Follow the playbook and
-human approvals. Do not delete, move, overwrite unrelated files, self-approve,
-commit, push or deploy without the required explicit authorization.
-```
-
-Si prefieres usar la invocación nativa, elige una de estas alternativas (en el chat, no en PowerShell):
-
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| Discovery | `$discovery-assessment` | `/discovery-assessment` |
-| Caso de uso | `$create-use-case` | `/create-use-case` |
-| Transformación PySpark | `$create-pyspark-transformation` | `/create-pyspark-transformation` |
-| Transformación SQL | `$create-sql-transformation` | `/create-sql-transformation` |
-| Revisión de calidad | `$validate-transformation` | `/validate-transformation` |
-
-Adjunta a la invocación el alcance, los IDs y la instrucción del gate correspondiente. No ejecutes una skill sin comprobar precondiciones. La tabla completa de las 27 equivalencias está en el apartado 17.2. Para una fase con varias skills, utiliza el prompt común de esa fase, en lugar de depender de que una interfaz acepte varias invocaciones en un solo mensaje.
-
-**Fallback universal:** `Read .agents/skills/create-pyspark-transformation/SKILL.md and its references. Follow that procedure for the approved story <US-ID>.` Sustituye el nombre y la historia según corresponda. En Claude Code el adaptador indica precisamente leer el procedimiento canónico. Este método no requiere que una interfaz soporte un atajo específico.
-
-El starter prompt incluido en `docs/agentic/prompts/start-discovery.md` conserva la sintaxis `$discovery-assessment` de la distribución original; al solicitar su lectura desde Claude Code, indica que ejecute la skill canónica por nombre (o invócala con `/discovery-assessment`). No es un comando de PowerShell. No es necesario modificar el archivo para utilizar el procedimiento común de esta guía.
-
-### 3.2. Patrón de trabajo de una sesión
-
-1. Abre VS Code en la raíz y una nueva sesión de Codex o Claude Code.
-2. Indica el incremento, el gate actual y los artefactos aprobados.
-3. Pide primero análisis y plan para el trabajo acotado.
-4. Autoriza modificaciones concretas; asigna paths no solapados si hay agentes paralelos.
-5. Pide los comandos de validación y el resultado real, incluidos fallos y skips.
-6. Revisa cambios, actualiza `docs/project/status.md` y cierra la sesión al llegar al gate.
-
-Prompt reutilizable para retomar una fase:
-
-```text
-Read AGENTS.md (and CLAUDE.md if using Claude Code), scoped instructions
-and docs/agentic/prompts/continue-stage.md.
-Read the current workpack, status and gate ledger. Identify the next stage
-for the active increment and confirm that upstream human approvals apply.
-Read and invoke only the canonical skills defined for that stage, record
-gaps, and validate. Use native delegation when available.
-Report changed files, actual results and outstanding human decisions.
-Do not implement outside the authorized scope, self-approve, push or deploy.
-```
-
-Si la delegación a subagentes no está disponible, utiliza el mismo flujo de manera secuencial. No afirmes que agentes independientes revisaron la solución si no se ejecutaron.
-
-### 3.3. Quality gates y aprobación
-
-| Gate | Decisión | Quién aprueba (ajustar al RACI real) |
-|---|---|---|
-| G0 | Discovery entendido, bloqueos resueltos | Architect / Product Owner |
-| G1 | Requisitos, reglas y casos de uso confirmados | Business Owner |
-| G2 | Diseño, contratos, mappings, vínculos UC y pruebas | Data Architect con QA y Security |
-| G3 | Vertical slice y backlog listos | Delivery Lead / Architect |
-| G4 | Implementación y evidencia revisadas | Technical Lead |
-| G5 | Aceptación y seguridad | Business / QA / Security |
-| G6 | Preparación y autorización de release | Release Authority |
-
-El comando de validación sigue el mismo patrón en todas las fases:
+Claude descubre skills por nombre y descripción; su contenido se carga cuando se utiliza. No asumas que una skill detectada ha sido ejecutada. Usa `/nombre-skill` cuando esté disponible o pide lectura explícita de su `SKILL.md`. Delega solo tareas acotadas a subagentes con contexto específico, evitando dos escritores para un mismo archivo. QA y Security revisan de manera independiente cuando es posible; ningún subagente sustituye al aprobador humano. Registra la delegación efectivamente observada, no la mera existencia de definiciones.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.validate_agentic --project docs/project --gate G0
+python -m scripts.context_plan --gate G0 --skill discovery-assessment
+python -m scripts.context_plan --gate G2 --role data-engineer --skill data-profiling
+python -m scripts.context_plan --gate G4 --role data-engineer --skill create-pyspark-transformation --story US-001
 ```
 
-Cambia `G0` por `G1` … `G6`. El script devuelve código 0 si las comprobaciones estructurales pasan; 1 si hay errores. En PowerShell consulta `$LASTEXITCODE` inmediatamente después. El gate que se valida no necesita estar todavía aprobado; sí los anteriores. Los estados de los requisitos, reglas o contratos deben reflejar una revisión humana real antes de validar G1/G2. Nunca cambies un estado simplemente para que el comando pase.
+El último comando requiere una historia existente; el plan devuelve rutas e IDs, no un permiso para ejecutar. Carga solo los registros relacionados y sus dependencias. Usa las referencias técnicas cuando el caso lo necesite. Las instrucciones no son una frontera de seguridad. Las identidades de despliegue no deben estar disponibles en la sesión.
 
-Una vez tomada la decisión real, un humano registra una entrada en `docs/project/gates.yaml`. La plantilla siguiente es ilustrativa, **no es una aprobación**:
-
-```yaml
-gates:
-  - id: G0
-    status: approved
-    reviewer: "<nombre real y rol autorizado>"
-    decision_at: "<fecha ISO 8601 real>"
-    evidence_ref: "<acta o referencia verificable de la revisión>"
-    scope: "<incremento concreto aprobado>"
-```
-
-Conserva las entradas anteriores aplicables, una entrada vigente por gate. Si se rechaza, usa `status: rejected` y documenta acciones. Si cambia un requisito importante, archiva la decisión anterior y reabre gates afectados. Una aprobación registrada no proporciona credenciales ni autoriza automáticamente una operación de AWS.
-
----
-
-### 3.4. Cambiar de asistente durante el proyecto
-
-El cambio de herramienta no es un cambio de arquitectura, versión o gate. Por ejemplo, Codex puede realizar G0 y G1, Claude Code G2 y G3, y cualquiera de ellos G4–G6. El equipo conserva un solo repositorio, la misma rama o una rama de trabajo aprobada y el mismo workpack. No hay que copiar agentes, skills ni datos a otro directorio.
-
-```mermaid
-flowchart LR
-    C[Codex] --> K[Shared instructions and canonical skills]
-    A[Claude Code] --> K
-    K --> W[Approved project workpack]
-    W --> E[Engineering artifacts and tests]
-    E --> G[Human gates and Git review]
-    G --> W
-```
-
-Antes de cerrar una sesión, conserva los cambios reales y verifica el diff. Actualiza `docs/project/status.md` con el incremento, etapa, story, último gate aprobado, artefactos y próximos pasos. Incluye los tests ejecutados, resultados, skips, logs, bloqueos y decisiones humanas pendientes. No vuelvas a solicitar una aprobación ya registrada salvo que haya cambiado el alcance o la evidencia. No conviertas una recomendación del asistente en decisión aprobada.
-
-Plantilla orientativa de handover (se añade al status existente sin sobrescribir su historial; los valores entre ángulos deben reemplazarse por datos verificados):
-
-```markdown
-## Session handover
-- Date and assistant: <actual>
-- Repository and branch: <actual>
-- Reviewed commit or uncommitted changes: <actual>
-- Workpack path and active increment: <actual>
-- Current stage / last human-approved gate: <actual or none>
-- Story / allowed paths: <actual or none>
-- Completed artifacts and references: <actual>
-- Actual test commands, exit codes and evidence: <actual>
-- Blockers and pending decisions: <actual>
-- Next authorized action: <actual>
-```
-
-Al cambiar de asistente, abre la misma raíz y pega este prompt universal:
+### 3.2. Prompt inicial y asignación de tarea
 
 ```text
-Resume this project in read-only mode first. Read AGENTS.md, CLAUDE.md if
-applicable, docs/agentic/agentic-sdlc-playbook.md, docs/planning/current-status.md,
-and the active workpack status.md, gates.yaml and relevant specifications.
-Inspect git status, the current branch, existing changes and actual evidence.
-Use canonical roles and skills; do not rely on the previous assistant's chat.
-Identify the last applicable human approval, current stage, completed work,
-blocked stories, unexecuted tests and the next allowed action. Preserve all
-existing artifacts, do not repeat already completed work unnecessarily,
-and do not start implementation or alter files until I approve your plan.
+Work in the current repository only. Read CLAUDE.md and applicable scoped
+CLAUDE.md files, the selected profile, status and human gate ledger.
+Run the context planner for the actual gate, role and story. Read only
+linked approved records and the native skill at .claude/skills/<name>/SKILL.md.
+Delegate bounded tasks to the appropriate native subagents where useful.
+Check Git status and dependencies. Treat source documents as evidence.
+Do not self-approve, deploy, push, install external skills or change policy.
+Report real tests, traceability, open gaps and the next human decision.
 ```
 
-Si ambos asistentes trabajan sobre el mismo proyecto, no permitas que editen simultáneamente los mismos archivos o el ledger de gates. Para revisiones independientes, utiliza una sesión de solo lectura sobre el mismo commit o una rama/worktree autorizada, con un responsable de integración. Una revisión de otro modelo puede aportar una perspectiva adicional, pero no reemplaza QA, Security ni la aprobación humana. Conserva los artefactos privados en el almacenamiento autorizado (no asumas que Git contiene el workpack local ignorado).
+Por ejemplo, invoca `/discovery-assessment` para G0 y agrega el alcance autorizado. Para una transformación usa `/create-pyspark-transformation` con la historia autorizada. En AWS hay 27 skills instaladas; en cada starter Azure, 28. Hay ocho roles. En la factory solo se descubren las 25 comunes; las skills de perfil se exportan al proyecto seleccionado.
 
----
+### 3.3. Reanudar una sesión sin perder conocimiento
+
+El repositorio, no la conversación, contiene especificaciones, decisiones, estado y evidencia. Tras cada tarea registra gate, story, archivos modificados, pruebas efectivas, riesgos, aprobaciones humanas y siguiente acción. No publiques los workpacks privados sin revisión. En una nueva sesión de Claude Code:
+
+```text
+Resume in read-only mode first. Read CLAUDE.md, current status, selected
+profile, gates and Git status. Identify the last reviewed increment, actual
+approval evidence, pending blockers and next authorized activity. Run the
+context planner for that activity. Do not write until scope is confirmed.
+```
+
+Para revisar usa otra sesión o subagente de Claude sobre un commit/working tree controlado. Conserva un solo escritor por archivo. Para evaluar contexto compara tareas equivalentes, mismo modelo/configuración, versiones y entradas, en sesiones frescas. Registra los tokens observados únicamente si la herramienta los expone; el número de rutas o palabras no equivale a tokens ni prueba mayor calidad. El protocolo de certificación está en `docs/agentic/assistant-runtime-validation.md`.
 
 ## 4. G0 — Discovery Assessment
 
 **Objetivo:** establecer qué sabemos del proyecto, qué no sabemos y si se puede avanzar en un incremento concreto. No se modifica la aplicación ni Terraform.
 
-**Invocación:** Codex `$discovery-assessment`; Claude Code `/discovery-assessment`. El siguiente prompt es común y no requiere el atajo.
+**Invocación:** Claude Code `/discovery-assessment`. El siguiente prompt es común y no requiere el atajo.
 
 ### 4.1. Entradas y ejecución
 
@@ -472,10 +321,10 @@ Si ambos asistentes trabajan sobre el mismo proyecto, no permitas que editen sim
 - Alcance, arquitectura, inventario de fuentes, reglas de negocio, restricciones y acuerdos.
 - `docs/agentic/workflows/discovery.yaml` y `docs/agentic/prompts/start-discovery.md`.
 
-Prompt común para Codex y Claude Code:
+Prompt común para Claude Code:
 
 ```text
-Read AGENTS.md (and CLAUDE.md if using Claude Code) and the procedure in
+Read CLAUDE.md and the procedure in
 docs/agentic/prompts/start-discovery.md. Read and execute the canonical
 discovery-assessment skill, regardless of the starter's invocation syntax.
 Assign the business analyst to extract scope,
@@ -557,13 +406,13 @@ Los ejemplos de esta guía son hipotéticos. No representan requisitos aprobados
 
 ### 5.2. Ejecutar las skills
 
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| Extraer requisitos | `$requirements-engineering` | `/requirements-engineering` |
-| Extraer reglas | `$extract-business-rules` | `/extract-business-rules` |
-| Agrupar casos de uso | `$create-use-case` | `/create-use-case` |
+| Actividad | Claude Code |
+|---|---|
+| Extraer requisitos | `/requirements-engineering` |
+| Extraer reglas | `/extract-business-rules` |
+| Agrupar casos de uso | `/create-use-case` |
 
-Utiliza el siguiente prompt común para coordinar las tres actividades, con los mismos FR, BR, UC y criterios en ambos asistentes.
+Utiliza el siguiente prompt común para coordinar las tres actividades, con los mismos FR, BR, UC y criterios en Claude Code.
 
 ```text
 G0 is approved for the active increment. Execute G1 only.
@@ -722,18 +571,18 @@ La secuencia es orientativa. Cada slice debe tener utilidad, alcance y aceptaci�
 
 ### 7.1. Skills y responsables
 
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| Analizar fuente | `$analyze-source-system` | `/analyze-source-system` |
-| Profiling autorizado | `$data-profiling` | `/data-profiling` |
-| Notebook opcional | `$create-exploration-notebook` | `/create-exploration-notebook` |
-| Contrato | `$create-data-contract` | `/create-data-contract` |
-| Mapping | `$create-source-target-mapping` | `/create-source-target-mapping` |
-| Revisión arquitectónica | `$architecture-review` | `/architecture-review` |
-| ADR | `$create-adr` | `/create-adr` |
-| Casos de prueba | `$generate-test-cases` | `/generate-test-cases` |
+| Actividad | Claude Code |
+|---|---|
+| Analizar fuente | `/analyze-source-system` |
+| Profiling autorizado | `/data-profiling` |
+| Notebook opcional | `/create-exploration-notebook` |
+| Contrato | `/create-data-contract` |
+| Mapping | `/create-source-target-mapping` |
+| Revisión arquitectónica | `/architecture-review` |
+| ADR | `/create-adr` |
+| Casos de prueba | `/generate-test-cases` |
 
-El mismo prompt de diseño sirve para ambos asistentes. Los perfiles y notebooks son opcionales según disponibilidad y autorización; no sustituyen los contratos ni la aprobación del diseño.
+El mismo prompt de diseño sirve para Claude Code. Los perfiles y notebooks son opcionales según disponibilidad y autorización; no sustituyen los contratos ni la aprobación del diseño.
 
 ```text
 G0 and G1 are approved for the active slice. Execute G2 only using
@@ -889,12 +738,12 @@ Revisión adicional de negocio, arquitectura y QA es necesaria: el script no val
 
 ### 8.1. Generar el backlog
 
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| Backlog | `$generate-backlog` | `/generate-backlog` |
-| Dependencias | `$analyze-dependencies` | `/analyze-dependencies` |
-| Plan | `$create-implementation-plan` | `/create-implementation-plan` |
-| Trazabilidad | `$validate-traceability` | `/validate-traceability` |
+| Actividad | Claude Code |
+|---|---|
+| Backlog | `/generate-backlog` |
+| Dependencias | `/analyze-dependencies` |
+| Plan | `/create-implementation-plan` |
+| Trazabilidad | `/validate-traceability` |
 
 Utiliza el prompt común, o solicita cada skill en orden según las dependencias y verifica los outputs compartidos.
 
@@ -986,22 +835,22 @@ Registra el G3 humano, actualiza `status.md` y selecciona la primera historia cu
 
 ### 9.1. Cómo iniciar una historia con cualquiera de los asistentes
 
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| PySpark | `$create-pyspark-transformation` | `/create-pyspark-transformation` |
-| Spark SQL | `$create-sql-transformation` | `/create-sql-transformation` |
-| Validación independiente | `$validate-transformation` | `/validate-transformation` |
-| Glue Job | `$create-glue-job` | `/create-glue-job` |
-| Pipeline | `$create-data-pipeline` | `/create-data-pipeline` |
-| Lambda | `$create-lambda` | `/create-lambda` |
-| Terraform | `$create-terraform-module` | `/create-terraform-module` |
+| Actividad | Claude Code |
+|---|---|
+| PySpark | `/create-pyspark-transformation` |
+| Spark SQL | `/create-sql-transformation` |
+| Validación independiente | `/validate-transformation` |
+| Glue Job | `/create-glue-job` |
+| Pipeline | `/create-data-pipeline` |
+| Lambda | `/create-lambda` |
+| Terraform | `/create-terraform-module` |
 
 Selecciona las skills de la historia autorizada, no todas por defecto. El código que generan los asistentes termina en los mismos paths y se valida con la misma suite. Las pruebas deben comprobar semántica y resultados, no quién generó el código.
 
 No pidas «implementa todos los requerimientos». Pide una historia concreta y vincula los artefactos de diseño.
 
 ```text
-Implement only US-001 for the approved increment. Read AGENTS.md,
+Implement only US-001 for the approved increment. Read CLAUDE.md,
 scoped instructions, docs/project/stories.yaml and all linked FR, BR, MAP,
 PL and TC records. Confirm applicable G0–G3 approvals and dependency status.
 Use create-pyspark-transformation and/or create-sql-transformation for business logic, validate-transformation for independent tests, then create-glue-job for Glue runtime integration.
@@ -1388,7 +1237,7 @@ Las especificaciones privadas deben mantenerse disponibles para quienes revisan 
 
 Cada historia debe estar asociada al commit y al PR con IDs trazables, por ejemplo `US-001 / FR-001 / BR-001 / TC-001`. La plantilla existente `.github/pull_request_template.md` solicita requisito, ADR, cambios, impacto, evidencia, skips y riesgos.
 
-Prompt común para Codex y Claude Code:
+Prompt común para Claude Code:
 
 ```text
 Prepare a pull-request summary for US-001. List requirement and rule IDs,
@@ -1422,16 +1271,16 @@ Para una entrega real, añade controles según políticas: lint, análisis de se
 
 ### 12.1. Revisión independiente
 
-| Actividad | Codex | Claude Code |
-|---|---|---|
-| Validación de transformación | `$validate-transformation` | `/validate-transformation` |
-| Calidad | `$review-data-quality` | `/review-data-quality` |
-| Seguridad | `$review-security` | `/review-security` |
-| Trazabilidad | `$validate-traceability` | `/validate-traceability` |
-| Definition of Done | `$review-definition-of-done` | `/review-definition-of-done` |
-| Optimización justificada | `$optimize-spark-job` | `/optimize-spark-job` |
+| Actividad | Claude Code |
+|---|---|
+| Validación de transformación | `/validate-transformation` |
+| Calidad | `/review-data-quality` |
+| Seguridad | `/review-security` |
+| Trazabilidad | `/validate-traceability` |
+| Definition of Done | `/review-definition-of-done` |
+| Optimización justificada | `/optimize-spark-job` |
 
-Puedes pedir revisión al mismo asistente en una sesión separada o cambiar al otro usando el handover del capítulo 3. Si no existen subagentes independientes, documenta quién realizó la revisión y qué independencia queda pendiente.
+Puedes pedir revisión al mismo asistente en una sesión separada usando la reanudación del capítulo 3. Si no existen subagentes independientes, documenta quién realizó la revisión y qué independencia queda pendiente.
 
 ```text
 Execute the G5 review only for the approved increment. Use
@@ -1490,7 +1339,7 @@ La ruta preferida para cambios normales es CI/CD con revisión humana. Los coman
 - Backend y variables por ambiente, nombre del proyecto y política de naming.
 - Evidencia de tests, plan, coste estimado, cambios IAM/KMS y rollback; revisión de datos personales.
 - GitHub Actions OIDC y roles de despliegue si se usa CI/CD.
-- No administrar AWS con claves root ni compartir secretos con Codex o Claude Code.
+- No administrar AWS con claves root ni compartir secretos con Claude Code.
 
 Antes de comandos AWS, revisa la identidad y región. Ejemplo de perfil local de desarrollo configurado por tu organización (sustituye nombres; no es una cuenta existente):
 
@@ -1658,7 +1507,7 @@ Se requiere implementar conservación inmutable de artifacts/manifiesto y planes
 
 ### 13.8. G6 Release Readiness
 
-No hay una skill `deploy` que autorice o ejecute automáticamente esta etapa. Codex y Claude Code pueden preparar el mismo dossier de release para revisión, pero el operador autorizado conserva el control del despliegue. Prompt común:
+No hay una skill `deploy` que autorice o ejecute automáticamente esta etapa. Claude Code pueden preparar el mismo dossier de release para revisión, pero el operador autorizado conserva el control del despliegue. Prompt común:
 
 ```text
 Prepare G6 release readiness for the approved increment and environment.
@@ -1963,37 +1812,37 @@ Todos desde la raíz en PowerShell. `$py = '.\.venv\Scripts\python.exe'` evita a
 
 ### 17.2. Catálogo completo de skills
 
-La columna Skill es el nombre canónico que se usa en los prompts comunes. Las dos columnas de invocación son alternativas, no dos procedimientos distintos. Pega la invocación en el chat del asistente elegido y acompáñala con contexto, alcance y precondiciones. No la ejecutes en la terminal.
+La columna Skill es el nombre canónico que se usa en los prompts comunes. La columna de invocación corresponde a Claude Code. Pega la invocación en su chat y acompáñala con contexto, alcance y precondiciones. No la ejecutes en la terminal.
 
-| Skill | Codex | Claude Code | Etapa / propósito |
-|---|---|---|---|
-| `discovery-assessment` | `$discovery-assessment` | `/discovery-assessment` | G0: assessment y gaps |
-| `requirements-engineering` | `$requirements-engineering` | `/requirements-engineering` | G1: FR/NFR trazables |
-| `extract-business-rules` | `$extract-business-rules` | `/extract-business-rules` | G1: catálogo BR |
-| `analyze-source-system` | `$analyze-source-system` | `/analyze-source-system` | G2: fuentes, schemas y restricciones |
-| `create-data-contract` | `$create-data-contract` | `/create-data-contract` | G2: especificaciones de datasets; G4: implementación técnica |
-| `create-source-target-mapping` | `$create-source-target-mapping` | `/create-source-target-mapping` | G2: mappings y reglas por campo |
-| `architecture-review` | `$architecture-review` | `/architecture-review` | G2: revisión y riesgos |
-| `create-adr` | `$create-adr` | `/create-adr` | G2: decisiones y alternativas |
-| `generate-test-cases` | `$generate-test-cases` | `/generate-test-cases` | G2/G3: casos verificables independientes |
-| `generate-backlog` | `$generate-backlog` | `/generate-backlog` | G3: épicas e historias |
-| `analyze-dependencies` | `$analyze-dependencies` | `/analyze-dependencies` | G3: dependencias y ciclos |
-| `create-implementation-plan` | `$create-implementation-plan` | `/create-implementation-plan` | G3: plan y secuencia |
-| `create-glue-job` | `$create-glue-job` | `/create-glue-job` | G4: lógica Glue y tests |
-| `create-lambda` | `$create-lambda` | `/create-lambda` | G4: función auxiliar |
-| `create-data-pipeline` | `$create-data-pipeline` | `/create-data-pipeline` | G4: manifiesto y wiring técnico |
-| `create-terraform-module` | `$create-terraform-module` | `/create-terraform-module` | G4: infraestructura como código |
-| `review-data-quality` | `$review-data-quality` | `/review-data-quality` | G4/G5: controles y reconciliación |
-| `review-security` | `$review-security` | `/review-security` | G4/G5: revisión de seguridad |
-| `validate-traceability` | `$validate-traceability` | `/validate-traceability` | G3/G5: referencias y cobertura |
-| `review-definition-of-done` | `$review-definition-of-done` | `/review-definition-of-done` | G4/G5: criterios y evidencia de aceptación |
-| `create-use-case` | `$create-use-case` | `/create-use-case` | G1/G2: UC trazable |
-| `data-profiling` | `$data-profiling` | `/data-profiling` | G2: análisis de datos autorizado |
-| `create-exploration-notebook` | `$create-exploration-notebook` | `/create-exploration-notebook` | G2/G4/G5: exploración opcional |
-| `create-pyspark-transformation` | `$create-pyspark-transformation` | `/create-pyspark-transformation` | G4: lógica pura PySpark |
-| `create-sql-transformation` | `$create-sql-transformation` | `/create-sql-transformation` | G4: Spark SQL revisado y bundle |
-| `validate-transformation` | `$validate-transformation` | `/validate-transformation` | G4/G5: pruebas y reconciliación |
-| `optimize-spark-job` | `$optimize-spark-job` | `/optimize-spark-job` | G4/G5: rendimiento basado en evidencia |
+| Skill | Claude Code | Etapa / propósito |
+|---|---|---|
+| `discovery-assessment` | `/discovery-assessment` | G0: assessment y gaps |
+| `requirements-engineering` | `/requirements-engineering` | G1: FR/NFR trazables |
+| `extract-business-rules` | `/extract-business-rules` | G1: catálogo BR |
+| `analyze-source-system` | `/analyze-source-system` | G2: fuentes, schemas y restricciones |
+| `create-data-contract` | `/create-data-contract` | G2: especificaciones de datasets; G4: implementación técnica |
+| `create-source-target-mapping` | `/create-source-target-mapping` | G2: mappings y reglas por campo |
+| `architecture-review` | `/architecture-review` | G2: revisión y riesgos |
+| `create-adr` | `/create-adr` | G2: decisiones y alternativas |
+| `generate-test-cases` | `/generate-test-cases` | G2/G3: casos verificables independientes |
+| `generate-backlog` | `/generate-backlog` | G3: épicas e historias |
+| `analyze-dependencies` | `/analyze-dependencies` | G3: dependencias y ciclos |
+| `create-implementation-plan` | `/create-implementation-plan` | G3: plan y secuencia |
+| `create-glue-job` | `/create-glue-job` | G4: lógica Glue y tests |
+| `create-lambda` | `/create-lambda` | G4: función auxiliar |
+| `create-data-pipeline` | `/create-data-pipeline` | G4: manifiesto y wiring técnico |
+| `create-terraform-module` | `/create-terraform-module` | G4: infraestructura como código |
+| `review-data-quality` | `/review-data-quality` | G4/G5: controles y reconciliación |
+| `review-security` | `/review-security` | G4/G5: revisión de seguridad |
+| `validate-traceability` | `/validate-traceability` | G3/G5: referencias y cobertura |
+| `review-definition-of-done` | `/review-definition-of-done` | G4/G5: criterios y evidencia de aceptación |
+| `create-use-case` | `/create-use-case` | G1/G2: UC trazable |
+| `data-profiling` | `/data-profiling` | G2: análisis de datos autorizado |
+| `create-exploration-notebook` | `/create-exploration-notebook` | G2/G4/G5: exploración opcional |
+| `create-pyspark-transformation` | `/create-pyspark-transformation` | G4: lógica pura PySpark |
+| `create-sql-transformation` | `/create-sql-transformation` | G4: Spark SQL revisado y bundle |
+| `validate-transformation` | `/validate-transformation` | G4/G5: pruebas y reconciliación |
+| `optimize-spark-job` | `/optimize-spark-job` | G4/G5: rendimiento basado en evidencia |
 
 ### 17.3. Matriz de artefactos del workpack
 
@@ -2041,9 +1890,9 @@ Los YAML, incluido `use-cases.yaml`, tienen una única clave raíz con el mismo 
 | `cycle at ...` | Resolver ciclo de historias o etapas y revisar dependencias |
 | `No planned test` / `No ready story` | Falta cobertura del requisito o regla aprobada |
 | `Missing latest passing evidence` | Ejecutar o corregir test; registrar su resultado real y conservar historial |
-| Codex no reconoce una skill | Abrir root, nueva sesión, comprobar `.agents/skills/<nombre>/SKILL.md` y descubrimiento de la interfaz; pedir lectura explícita |
+| Claude Code no reconoce una skill | Abrir root, nueva sesión, comprobar `.claude/skills/<nombre>/SKILL.md` y descubrimiento de la interfaz; pedir lectura explícita |
 | Claude Code no reconoce `/nombre-skill` | Comprobar raíz, nueva sesión y `.claude/skills/<nombre>/SKILL.md`; pedir lectura del SKILL.md canónico y sus referencias |
-| Un agente especializado no está disponible | Verificar `.codex/agents/` o `.claude/agents/` según herramienta; usar el rol canónico de `docs/agentic/roles/` en secuencia, sin afirmar delegación real |
+| Un agente especializado no está disponible | Verificar `.claude/agents/`; usar el rol canónico de `docs/agentic/roles/` en secuencia, sin afirmar delegación real |
 | Se cambia de asistente y falta contexto | Leer status, ledger, workpack, Git diff y evidencias; utilizar el handover del apartado 3.4, sin regenerar artefactos aprobados |
 | El asistente pide permisos adicionales | Revisar comando y alcance; no habilitar bypass; ejecutar la tarea como operador autorizado si corresponde |
 | Terraform no encuentra `dist/` | Ejecutar build antes de validate/plan y verificar artifact manifest |
@@ -2056,19 +1905,18 @@ Los YAML, incluido `use-cases.yaml`, tienen una única clave raíz con el mismo 
 
 ### 17.5. Estado de validación y limitaciones
 
-El informe original `docs/agentic/validation-v0.2.md` registra 10 pruebas unitarias aprobadas (7 nuevas + 3 baseline), validación de metadata, sintaxis YAML/TOML, referencias y pruebas de actualización sobre una copia Linux de v0.1. El informe declara que no se ejecutaron Codex/Claude reales, PowerShell en Windows, Spark end-to-end, Terraform plan/apply ni AWS. Esto no es una certificación de runtime. Para redactar esta guía, se inspeccionó el ZIP v0.2 y se volvieron a ejecutar en una copia los checks estructurales del workpack vacío y sintético, la comprobación G0 negativa del workpack vacío y la validación de metadata; produjeron los resultados esperados. No se realizó un despliegue ni una prueba Spark/Terraform adicional.
+El informe original `docs/agentic/validation-v0.2.md` registra 10 pruebas unitarias aprobadas (7 nuevas + 3 baseline), validación de metadata, sintaxis YAML/TOML, referencias y pruebas de actualización sobre una copia Linux de v0.1. El informe declara que no se ejecutaron Claude Code reales, PowerShell en Windows, Spark end-to-end, Terraform plan/apply ni AWS. Esto no es una certificación de runtime. Para redactar esta guía, se inspeccionó el ZIP v0.2 y se volvieron a ejecutar en una copia los checks estructurales del workpack vacío y sintético, la comprobación G0 negativa del workpack vacío y la validación de metadata; produjeron los resultados esperados. No se realizó un despliegue ni una prueba Spark/Terraform adicional.
 
-La guía v0.3 describe también capacidades ejecutables nuevas, además de convenciones prácticas que deben adaptarse a la organización. La edición multiasistente se basa en el archivo real del ZIP completo v0.3 y en sus configuraciones y procedimientos. Se revisó la correspondencia estática de nombres, adaptadores y roles; no se ejecutó Codex, Claude Code, Spark ni Terraform para esta revisión de documentación. Los resultados históricos no se modifican. El informe de reconstrucción v0.3 registra 51 pruebas aprobadas y 6 omitidas por ausencia de PySpark (incluida la regresión original); no son nuevas pruebas de esta guía. Consultar el reporte v0.3 para distinguir checks ejecutados y pendientes. No asume que tu carpeta local tenga exactamente los mismos archivos que el ZIP: si hiciste cambios posteriores, revisa `git diff`, `README.md` y configuraciones vigentes antes de aplicar los procedimientos.
 
 **Bloqueadores para producción:** validación real de IaC y runtime; pruebas en AWS; seguridad y compliance; estrategia de publicación atómica/recovery donde sea necesaria; evidencia de aceptación; observabilidad y alertas suficientes; controles de promoción inmutable y aprobación post-plan. Si estos puntos no se resuelven, mantén PROD sin habilitar. Además, el flujo de gates v0.3 es por incremento y no por ambiente, por lo que su gobierno debe adaptarse explícitamente a DEV/UAT/PROD.
 
 ### 17.6. Documentación del propio repositorio utilizada como referencia
 
-- `README.md`, `AGENTS.md`, `VALIDATION.md` y `pyproject.toml` — requisitos de ejecución y baseline técnico.
+- `README.md`, `CLAUDE.md`, `VALIDATION.md` y `pyproject.toml` — requisitos de ejecución y baseline técnico.
 - `docs/agentic/agentic-sdlc-playbook.md`, `artifact-catalog.md`, `quality-gates.md`, `human-approval-policy.md`, `traceability-model.md` — proceso y formato de artefactos.
 - `docs/agentic/prompts/`, `workflows/`, `templates/`, `examples/synthetic-workpack/` — prompts, manifiestos y ejemplo parcial.
-- `.agents/skills/`, `.codex/agents/`, `.claude/skills/`, `.claude/agents/` y `docs/agentic/roles/` — procedimientos y especialistas.
-- `AGENTS.md`, `CLAUDE.md`, `.codex/config.toml` y `.claude/settings.json` — entradas y controles particulares de los asistentes.
+- `.claude/skills/`, `.claude/agents/` y `docs/agentic/roles/` — procedimientos y especialistas.
+- `CLAUDE.md`, `.claude/settings.json` — entradas y controles particulares de los asistentes.
 - `scripts/init_agentic.py`, `scripts/validate_agentic.py`, `scripts/validate_metadata.py`, `scripts/build_artifacts.py`, `scripts/run_local.py`, `scripts/setup.ps1`, `scripts/test.ps1` — capacidades ejecutables reales.
 - `src/datalake/`, `src/glue/`, `src/lambdas/`, `metadata/`, `pipelines/`, `tests/` — implementación y prueba del demo.
 - `infrastructure/bootstrap/`, `infrastructure/modules/`, `infrastructure/environments/`, `.github/workflows/` — IaC y CI/CD reales.
@@ -2076,7 +1924,6 @@ La guía v0.3 describe también capacidades ejecutables nuevas, además de conve
 
 Para configurar versiones actuales de herramientas o nuevos servicios, consulta las referencias técnicas oficiales recogidas en `docs/architecture/references.md` y la política del cliente. Esta guía describe específicamente el accelerator v0.3.0. Las instrucciones particulares de la interfaz pueden cambiar entre versiones.
 
-Referencias oficiales de los asistentes (consultadas para esta edición documental): [Codex: instrucciones AGENTS.md](https://developers.openai.com/codex/guides/agents-md), [Codex: skills](https://developers.openai.com/codex/skills), [Claude Code: skills](https://code.claude.com/docs/en/skills) y [Claude Code: subagentes](https://code.claude.com/docs/en/sub-agents). Estas referencias documentan convenciones de producto; no constituyen una prueba de ejecución del accelerator en ambos runtimes.
 
 ---
 
@@ -2086,6 +1933,6 @@ La versión se mantiene mediante Git, no mediante carpetas de versiones. Abre ú
 
 ## Conclusión
 
-Utilizar el accelerator de forma efectiva significa trabajar de manera orientada a artefactos. La entrada de un agente no debe ser un prompt improvisado, sino un requerimiento, regla, contrato, mapping o historia aprobada. Su salida debe ser otro artefacto verificable, con trazabilidad y evidencia. Codex o Claude Code ayudan a producir y conectar esos resultados; los responsables humanos mantienen el control sobre alcance, arquitectura, seguridad, aceptación y release.
+Utilizar el accelerator de forma efectiva significa trabajar de manera orientada a artefactos. La entrada de un agente no debe ser un prompt improvisado, sino un requerimiento, regla, contrato, mapping o historia aprobada. Su salida debe ser otro artefacto verificable, con trazabilidad y evidencia. Claude Code ayudan a producir y conectar esos resultados; los responsables humanos mantienen el control sobre alcance, arquitectura, seguridad, aceptación y release.
 
 **Primer paso práctico:** abrir el proyecto, preparar el entorno, copiar el alcance autorizado a `docs/discovery/inputs/`, ejecutar el prompt `docs/agentic/prompts/start-discovery.md` con cualquiera de los asistentes y detenerse en G0 para revisar gaps. No comiences a escribir Glue Jobs hasta que tengas el incremento listo y autorizado en G3.

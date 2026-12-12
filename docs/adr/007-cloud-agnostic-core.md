@@ -16,7 +16,7 @@ The accelerator is a complete AWS Glue reference plus a reusable Agentic SDLC. A
 
 - One `config/project-profile.yaml`, a core inventory and three descriptors. Only AWS Glue is a reference implementation; Azure descriptors are planned and fail closed for execution. Status is not a gate approval.
 - Extract original local metadata/build/demo implementation into `scripts/platforms/aws_glue.py`; legacy commands delegate. Retain the original runtime paths, contracts, Terraform, Glue/Lambda and tests. The original Parquet snapshot is profile-specific I/O.
-- Keep eight role IDs and the 27 skills. Infrastructure role retains the legacy `aws-infrastructure` ID to preserve references. Common workflow skills are separated from profile-specific candidates. Both assistants read shared instructions.
+- Keep eight role IDs and the 27 skills. Infrastructure role retains the legacy `aws-infrastructure` ID to preserve references. Common workflow skills are separated from profile-specific candidates. At v0.4 both assistants read shared instructions; this historical compatibility decision is superseded by ADR 010.
 - Future Databricks uses reviewed official skills as pinned dependencies, not automatically installed. Terraform and application bundles have non-overlapping resource owners.
 - Local profile validation is structural; runtime and cloud evidence is separate. No change to G0–G6, no automatic approval, no Terraform apply, no deployment and no customer-specific exporter in v0.4.
 

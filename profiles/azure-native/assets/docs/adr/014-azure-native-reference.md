@@ -1,0 +1,5 @@
+# ADR 014 — Azure Native reference lifecycle
+
+Accepted only as synthetic reference design; no customer architecture or cloud release approval.
+
+Use a dedicated AzureRM resource group, private ADLS HNS account with separate workspace/landing/curated containers, managed-VNet Synapse Spark 3.5 and ADF. Environment names must bind to actual DEV/UAT Terraform outputs. Keep ADF/Synapse REST definitions outside Terraform ownership; the offline renderer produces five PUT bodies and never submits them. PUT replacement requires review of existing ownership, ETags and approval. Private endpoints/DNS, Synapse RBAC, actual identity and dispatch must be confirmed. Preserve the existing Databricks/Fabric business transformation as an identical source copy, independent of platform I/O and QA oracle. Delta per-table snapshots only; no native incremental, multi-table transaction, Purview or SQL external table implementation. The local lab uses the same stage code; its results are not cloud certification.

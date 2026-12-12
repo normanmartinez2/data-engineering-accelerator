@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sequence": 3,
+  "sources": {
+    "customers": [
+      {
+        "customer_id": "C1",
+        "country": "FR",
+        "event_time": "2026-03-01T00:00:00Z"
+      }
+    ],
+    "products": [],
+    "orders": [
+      {
+        "order_id": "O3",
+        "customer_id": "C1",
+        "product_id": "P1",
+        "amount_minor": 1000,
+        "event_time": "2026-03-02T00:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,7 +1,21 @@
-# Azure Databricks infrastructure boundary
+# Azure Databricks infrastructure: non-production reference
 
-No Terraform resources or workspace definitions have been provisioned/generated for this starter.
+Two independent Terraform roots: `azure/` creates RG, Premium workspace, HNS ADLS account, private containers (`managed`, `landing`), system-assigned access connector and container-scoped Storage Blob Data Contributor assignments. `unity-catalog/` creates workspace-scoped storage credential, separate external locations, dedicated catalog with managed storage, five schemas, external landing volume and per-principal UC grants. Terraform owns these resources; the Bundle owns the job; the job owns the five managed Delta tables. Do not have Terraform and Bundles manage the same object.
 
-Platform owner: AzureRM and Databricks Terraform for assigned infrastructure. Application owner: Declarative Automation Bundles for assigned workload resources.
+## Required decisions before a plan
+- Authorized subscription, region, naming, cost controls, storage encryption policy, networking, DNS, approved backend and state ownership. This is a minimal lab, **not an enterprise landing zone**. Public network access defaults false for both storage and workspace; private endpoints/VNet injection/DNS are not provisioned. The network team must integrate a reachable private design; otherwise use a separately approved isolated lab with explicit `approved_public_network_access=true`, never customer data. No anonymous containers or storage shared keys. Standard LRS is a lab choice; adapt resilience/CMEK/diagnostics in approved customer design.
+- Deployment identity: permission to create Azure RG/workspace, role assignments and containers (Azure AD storage data-plane access); no credentials in the repo. Use external authorized Azure CLI/OIDC identity; do not grant Owner to the runtime. Role assignments may need propagation time.
+- Existing account/metastore for same region and workspace assigned to it by account admin; no metastore creation or assignment in this reference. Confirm workspace identity and storage credential privilege, UC admin/bootstrap permissions, workspace binding/isolation, external location exclusivity. Terraform UC root only after workspace/metastore ready.
+- Runtime application ID (workspace-assigned service principal), separate QA principal, approved existing UC-compatible compute (DBR 15.4 LTS or verified equivalent Spark 3.5), authorized uploader for synthetic inputs. Cluster provisioning/policy, workspace role assignment, Unity Catalog workspace bindings and audit/diagnostics are organizational prerequisites, not implemented. Separate DEV/UAT roots/state and distinct workspace/catalog/identities; no PROD target.
 
-Before implementation approve identity, network, storage/capacity, region, account/tenant, encryption, logs, access and separate DEV/UAT/PROD environments. Record ADR, ownership and test evidence. Validate real vendor definitions and resource plan with authorized tooling; never deploy by default.
+## Offline-style provider validation (provider download requires network)
+From project root, human-operated terminal:
+```powershell
+terraform -chdir=infrastructure/azure init -backend=false -input=false
+terraform -chdir=infrastructure/azure validate
+terraform -chdir=infrastructure/unity-catalog init -backend=false -input=false
+terraform -chdir=infrastructure/unity-catalog validate
+```
+These do not provision resources. For real approved plans, configure a separately provisioned protected remote backend per root/environment (Azure Storage backend recommended with Entra/OIDC, access restrictions, locks, encrypted state); add backend block under reviewed change, reinitialize normally and review provider lock files. Do not commit state, plans, credentials, real tfvars or backend configuration. Copy `.tfvars.example` to a private named `.tfvars` and supply actual values. Azure outputs supply `workspace_host`, `access_connector_id`, `managed_url`, `landing_url` to the UC root. Use plan with explicit `-var-file` and output protected plan, review exact plan/hash, separately authorize human apply. No agent or CI apply. `prevent_destroy` protects selected data resources but is not a security boundary. Do not reuse the sample with existing shared assets without import/state ownership and reviewed plan.
+
+After Azure provisioning, metastore assignment and connectivity verification, use a separate UC bootstrap principal to plan the UC root. QA gets `USE_CATALOG`, `USE_SCHEMA`, `SELECT` on output schemas; runtime gets schema create/select/modify and landing `READ_VOLUME`. A human authorized uploader seeds only synthetic CSVs. Set workspace/catalog isolation and ensure no extra grants on the metastore; test positive and negative access from actual identities. After reviewed human execution, check resource inventory, RBAC, UC grants and logs, then hand the output catalog name to the Bundle operator. No PROD, no unattended teardown.

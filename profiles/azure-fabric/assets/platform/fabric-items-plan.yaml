@@ -1,28 +1,20 @@
 schema_version: 1
-kind: engineering-plan-not-deployable
+kind: fabric-reference-create-only
 profile: azure-fabric
-status: draft
-application_owner: Fabric item definitions, Git integration and deployment pipelines
-tasks:
-- id: customer_snapshot
-  runtime_source: notebooks/platform/fabric_customers.ipynb
-  dependencies: []
-  compute_or_environment_ref: null
-  identity_ref: null
-  parameters:
-    source: null
-    bronze: null
-    silver: null
-    quarantine: null
-    gold: null
-environment_targets:
-  dev:
-    workspace_or_factory_ref: null
-    approved: false
-  uat:
-    workspace_or_factory_ref: null
-    approved: false
-  prod:
-    workspace_or_factory_ref: null
-    approved: false
+status: reference
+stages:
+- bronze
+- silver
+- gold
+dependencies:
+  bronze: []
+  silver:
+  - bronze
+  gold:
+  - silver
+targets:
+- dev
+- uat
+lakehouse_schemas: false
 deployment_enabled: false
+runtime_certified: false

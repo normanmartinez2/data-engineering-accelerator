@@ -1,6 +1,8 @@
+> **RC3 precedence:** gates are increment-scoped. G2 allows separately authorized operator spikes after G0/G1; G3 defines a human-reviewed validation plan and DEV enablement; G4 iterates story → unit tests → authorized DEV → independent QA, then integration/use-case checks. G5 includes UAT if required; G6 is release readiness. Follow `incremental-dev-guide.md` for exact execution/approval contracts. Legacy examples illustrate schemas only.
+
 # Artifact catalog — v0.2
 
-All active artifacts are YAML lists under `docs/project/` (one key named after the file). Markdown templates are supporting narratives, never a second authoritative catalog. Empty arrays are intentional until discovery. Use stable IDs; references are ID strings except source_refs. YAML examples in `examples/` are synthetic. For each file:
+All active artifacts are YAML lists under `docs/project/increments/<INC-ID>/` (one key named after the file). Markdown templates are supporting narratives, never a second authoritative catalog. Empty arrays are intentional until discovery. Use stable IDs; references are ID strings except source_refs. YAML examples in `examples/` are synthetic. For each file:
 
 ## sources.yaml
 Required keys: `id, path, version, access, owner`.
@@ -64,7 +66,7 @@ DOC locator → FR/NFR → BR → DS/MAP/PL → US → TC → EV → human gate.
 Required keys: `id, name, description, status, business_objective, business_owner, requirement_refs, rule_refs, dataset_refs, pipeline_refs, depends_on, acceptance`.
 Root key `use-cases`; IDs UC-NNN; status=draft/approved/rejected. New workpacks start empty. G1 requires approved scoped cases covering all approved FR/NFR; approved cases need approved FR/BR, nonempty criteria, real human `approved_by` and timezone-aware ISO `approved_at`. The script cannot authenticate approvals. DS/PL references may be empty until G2; at G2 link approved designs and planned tests via `use_case_refs`. At G3 link ready stories; G4 requires linked planned tests included in ready stories and original latest passing evidence. Optional `use_case_refs` on FR/NFR, BR, DS, MAP, PL, US, TC, EV must resolve. No automated approval. Legacy packs without the file retain v0.2 checks (CLI warns); initialize only after human-approved migration. `docs/agentic/examples/synthetic-uc001/` is draft only.
 
-Optional profiling and performance reports under `docs/project/profiling/` and `docs/project/performance/` record methodology, scope, observed facts vs hypotheses and unresolved gaps. No raw records or sensitive aggregates without authorization. These are engineering evidence, not automatically gate criteria.
+Optional profiling and performance reports under `docs/project/increments/<INC-ID>/profiling/` and `docs/project/increments/<INC-ID>/performance/` record methodology, scope, observed facts vs hypotheses and unresolved gaps. No raw records or sensitive aggregates without authorization. These are engineering evidence, not automatically gate criteria.
 
 ## v0.4 technology selection
 `config/project-profile.yaml` is the versioned active-profile selector (`schema_version: 1`, `profile`). `profiles/core.yaml` describes common skills/roles and workflow locations. `profiles/<id>/profile.yaml` describes technology capabilities, status and skill routing. These are engineering configuration, not workpack records or approvals. Record the approved decision and ADR locator in workpack `status.md` and G2 design; do not store credentials. The existing workpack YAML schemas and G0–G6 gate ledger remain compatible.

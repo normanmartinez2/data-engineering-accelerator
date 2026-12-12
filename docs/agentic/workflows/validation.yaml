@@ -20,8 +20,8 @@ outputs:
 - traceability-report.md
 - definition-of-done-review.md
 - evidence.yaml
-workpack: docs/project
-validate: python -m scripts.validate_agentic --project docs/project --gate G5
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G5
 stop_for_human_review: true
 deploy_allowed: false
 optional_skills:

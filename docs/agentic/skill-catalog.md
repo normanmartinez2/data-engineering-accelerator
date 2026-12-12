@@ -1,6 +1,6 @@
 # Skill catalog
 
-Canonical instructions under `.agents/skills/`; Claude Code adapters delegate to them.
+Canonical instructions under `.claude/skills/`; Claude Code adapters delegate to them.
 
 | Skill | Role | Stage | Output |
 |---|---|---|---|
@@ -36,4 +36,4 @@ Canonical instructions under `.agents/skills/`; Claude Code adapters delegate to
 | `optimize-spark-job` | data-engineer | G4/G5 optional | measured or explicitly unmeasured assessment |
 
 ## v0.5 — profile-specific skills
-25 common skills are installed in every project. Only selected-profile skills are added from the pack. In the factory none of the provider skills are active. Use `python -m scripts.profile skills --gate G4` and read the selected profile README for the full list and evidence requirements. Each skill has a canonical definition and Claude adapter. Databricks external skills are candidates only; they are not installed.
+25 common skills are installed in every project. Only selected-profile skills are added from the pack. In the factory none of the provider skills are active. Use `python -m scripts.profile skills --gate G4` and read the selected profile README for the full list and evidence requirements. Each own skill has one native Claude definition. Databricks external skills are optional imports under the selected profile, with a human-reviewed hash lock.

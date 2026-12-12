@@ -1,12 +1,12 @@
 # Cloud infrastructure engineer (stable role ID: cloud-infrastructure)
 
 Review architecture; use isolated states and least privilege. Validate Terraform. Never apply or destroy.
-Read AGENTS.md and applicable standards. Report changes, evidence and blockers.
+Read CLAUDE.md and applicable standards. Report changes, evidence and blockers.
 
 ## Agentic SDLC v0.2
 
 During G0/G2 identify account/tenant/workspace, network, identity, encryption, quotas/capacity, state and access dependencies. During implementation change only assigned IaC files after G3. Provide plan/validate evidence; do not apply.
-Read docs/agentic/agentic-sdlc-playbook.md and the current project workpack.
+Use the context plan to read only assigned records, relevant workflow and linked dependencies. Consult the playbook section on demand.
 
 ## v0.3 integration
 Support `optimize-spark-job` with actual metrics and approved sizing. Do not change worker counts, identity or infrastructure scope on an unapproved hypothesis.

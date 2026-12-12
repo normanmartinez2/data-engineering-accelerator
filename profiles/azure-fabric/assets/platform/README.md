@@ -1,3 +1,2 @@
-# Microsoft Fabric project assets
-
-`runtime-plan.yaml` and the selected orchestration plan are draft engineering specifications, not vendor deployment files. See `profiles/azure-fabric/README.md` for design, skills and execution boundaries. Add real platform definitions only under approved stories.
+# Fabric reference (v0.8)
+Use `scripts.fabric_release` to render create-only REST requests. Dedicated non-schema Lakehouse, OneLake GUID paths, three notebooks and Data Factory pipeline. `fabric_customers.ipynb` is the earlier starter example, not part of the deployed reference. No credentials, execution or cloud authorization supplied. See `docs/agentic/fabric-reference-guide.md`.

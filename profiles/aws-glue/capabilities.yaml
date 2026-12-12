@@ -1,0 +1,79 @@
+schema_version: 1
+profile: aws-glue
+capabilities:
+  object_storage:
+    state: reference
+    implementation: Amazon S3 / Parquet
+  batch_ingestion:
+    state: reference
+    implementation: Glue CSV snapshot ingestion
+  streaming_ingestion:
+    state: not_supported
+    implementation: Not implemented
+  cdc:
+    state: not_supported
+    implementation: Not implemented
+  distributed_processing:
+    state: reference
+    implementation: AWS Glue 5.0 / Spark 3.5.4
+  python:
+    state: reference
+    implementation: Reusable PySpark functions
+  sql:
+    state: reference
+    implementation: Spark SQL sample
+  table_format:
+    state: reference
+    implementation: Amazon S3 / Parquet
+  transactional_tables:
+    state: planned
+    implementation: Not implemented in reference
+  catalog:
+    state: reference
+    implementation: AWS Glue Data Catalog
+  lineage:
+    state: planned
+    implementation: Not implemented or verified
+  orchestration:
+    state: reference
+    implementation: AWS Glue Workflows
+  quarantine:
+    state: reference
+    implementation: Synthetic rejected rows
+  reconciliation:
+    state: reference
+    implementation: Synthetic snapshot checks
+  identity:
+    state: reference
+    implementation: Platform identity and least privilege design
+  observability:
+    state: planned
+    implementation: Platform monitoring design
+  infrastructure_as_code:
+    state: reference
+    implementation: Terraform / Glue Python ZIP
+  application_deployment:
+    state: reference
+    implementation: Terraform / Glue Python ZIP
+  incremental_batch:
+    state: reference
+    implementation: Ordered bounded local microbatch; cloud checkpoint integration
+      pending
+  scd_type_1:
+    state: reference
+    implementation: Bounded local SCD1 projection
+  scd_type_2:
+    state: reference
+    implementation: Bounded local SCD2 half-open interval history
+  keyed_upsert:
+    state: reference
+    implementation: Bounded local keyed upsert
+  multi_pipeline:
+    state: reference
+    implementation: Metadata DAG and atomic local SQLite execution
+  delta_merge:
+    state: not_supported
+    implementation: No Delta MERGE adapter in this profile
+  historical_join:
+    state: reference
+    implementation: Bounded local fact-to-SCD2 as-of join; cloud adaptation not certified

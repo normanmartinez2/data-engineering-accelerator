@@ -1,0 +1,79 @@
+schema_version: 1
+profile: azure-native
+capabilities:
+  object_storage:
+    state: reference
+    implementation: ADLS Gen2 Terraform / dedicated ABFSS paths
+  batch_ingestion:
+    state: reference
+    implementation: CSV snapshot notebooks from pre-staged landing files
+  streaming_ingestion:
+    state: not_supported
+    implementation: Not implemented
+  cdc:
+    state: not_supported
+    implementation: Not implemented
+  distributed_processing:
+    state: reference
+    implementation: Synapse Spark 3.5 reference; runtime unverified
+  python:
+    state: reference
+    implementation: PySpark notebook code
+  sql:
+    state: reference
+    implementation: Spark SQL sample and Delta reads
+  table_format:
+    state: reference
+    implementation: Delta physical tables
+  transactional_tables:
+    state: reference
+    implementation: Delta per-table snapshot writes; no multi-table transaction
+  catalog:
+    state: planned
+    implementation: Synapse catalog / Purview not implemented; physical Delta only
+  lineage:
+    state: planned
+    implementation: Not implemented or verified
+  orchestration:
+    state: reference
+    implementation: ADF SynapseNotebook activities and managed identity linked service
+  quarantine:
+    state: reference
+    implementation: Order quarantine transformation
+  reconciliation:
+    state: reference
+    implementation: Independent actual Delta record checks
+  identity:
+    state: reference
+    implementation: ADF and Synapse system identities; scoped storage roles; Synapse
+      RBAC approval pending
+  observability:
+    state: planned
+    implementation: Platform monitoring design
+  infrastructure_as_code:
+    state: reference
+    implementation: AzureRM reference; private endpoints and role bindings
+  application_deployment:
+    state: reference
+    implementation: Offline REST PUT definitions, reviewed DEV/UAT only
+  incremental_batch:
+    state: reference
+    implementation: Bounded local SQLite microbatch only
+  scd_type_1:
+    state: reference
+    implementation: Bounded local SQLite SCD1 only
+  scd_type_2:
+    state: reference
+    implementation: Bounded local SQLite SCD2 only
+  keyed_upsert:
+    state: reference
+    implementation: Bounded local SQLite upsert only
+  multi_pipeline:
+    state: reference
+    implementation: Local metadata DAG; separate ADF snapshot pipeline
+  delta_merge:
+    state: not_supported
+    implementation: No Delta MERGE adapter in this profile
+  historical_join:
+    state: reference
+    implementation: Bounded local SQLite as-of join only

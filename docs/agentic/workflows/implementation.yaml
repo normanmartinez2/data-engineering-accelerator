@@ -20,8 +20,8 @@ skills:
 outputs:
 - evidence.yaml
 - definition-of-done-review.md
-workpack: docs/project
-validate: python -m scripts.validate_agentic --project docs/project --gate G4
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G4
 stop_for_human_review: true
 deploy_allowed: false
 skill_selection: Select PySpark and/or SQL based on approved mapping. Resolve technology
@@ -29,3 +29,4 @@ skill_selection: Select PySpark and/or SQL based on approved mapping. Resolve te
 optional_skills:
 - optimize-spark-job
 profile_skills: resolve-active-profile
+dev_execution: Separate human operator; reviewed DEV binding and scoped authorization; no agent credentials or deployment.

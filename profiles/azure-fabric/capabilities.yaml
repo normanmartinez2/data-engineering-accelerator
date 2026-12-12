@@ -1,0 +1,78 @@
+schema_version: 1
+profile: azure-fabric
+capabilities:
+  object_storage:
+    state: reference
+    implementation: OneLake GUID-bound ABFSS paths
+  batch_ingestion:
+    state: reference
+    implementation: Customer / Order CSV snapshot notebooks
+  streaming_ingestion:
+    state: not_supported
+    implementation: Not implemented
+  cdc:
+    state: not_supported
+    implementation: Not implemented
+  distributed_processing:
+    state: reference
+    implementation: Fabric Spark reference code; runtime unverified
+  python:
+    state: reference
+    implementation: PySpark notebook code
+  sql:
+    state: reference
+    implementation: Spark SQL sample and Delta reads
+  table_format:
+    state: reference
+    implementation: Delta physical tables
+  transactional_tables:
+    state: reference
+    implementation: Delta per-table snapshot writes; no multi-table transaction
+  catalog:
+    state: reference
+    implementation: Non-schema Lakehouse Tables paths and Lakehouse item definition
+  lineage:
+    state: planned
+    implementation: Not implemented or verified
+  orchestration:
+    state: reference
+    implementation: Three dependent Data Factory TridentNotebook activities
+  quarantine:
+    state: reference
+    implementation: Order quarantine transformation
+  reconciliation:
+    state: reference
+    implementation: Independent actual Delta record checks
+  identity:
+    state: planned
+    implementation: Platform identity and least privilege design
+  observability:
+    state: planned
+    implementation: Platform monitoring design
+  infrastructure_as_code:
+    state: planned
+    implementation: Fabric Git integration and deployment pipelines
+  application_deployment:
+    state: reference
+    implementation: Offline REST create request rendering for approved DEV/UAT
+  incremental_batch:
+    state: reference
+    implementation: Bounded local SQLite microbatch only
+  scd_type_1:
+    state: reference
+    implementation: Bounded local SQLite SCD1 only
+  scd_type_2:
+    state: reference
+    implementation: Bounded local SQLite SCD2 only
+  keyed_upsert:
+    state: reference
+    implementation: Bounded local SQLite upsert only
+  multi_pipeline:
+    state: reference
+    implementation: Metadata DAG in local engine; separate snapshot Fabric pipeline
+  delta_merge:
+    state: not_supported
+    implementation: No Delta MERGE adapter in this profile
+  historical_join:
+    state: reference
+    implementation: Bounded local SQLite as-of join only

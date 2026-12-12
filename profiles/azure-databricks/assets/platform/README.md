@@ -1,3 +1,3 @@
-# Azure Databricks project assets
+# Azure Databricks reference assets
 
-`runtime-plan.yaml` and the selected orchestration plan are draft engineering specifications, not vendor deployment files. See `profiles/azure-databricks/README.md` for design, skills and execution boundaries. Add real platform definitions only under approved stories.
+Active executable reference: `databricks.yml`, `resources/customer_order.job.yml`, `src/platform_runtime/databricks_job.py`, `src/platform_runtime/order_transformations.py`, `infrastructure/azure/`, `infrastructure/unity-catalog/` and `scripts/run_databricks_local.py`. `runtime-plan.yaml` and `bundle-plan.yaml` are retained v0.5 starter design drafts for audit/compatibility, not deployment inputs; use the actual definitions. No cloud resources have been created. Read the selected profile README for the approved execution sequence.

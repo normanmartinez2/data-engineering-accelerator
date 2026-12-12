@@ -17,7 +17,8 @@ outputs:
 - stories.yaml
 - dependencies.md
 - implementation-plan.md
-workpack: docs/project
-validate: python -m scripts.validate_agentic --project docs/project --gate G3
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G3
 stop_for_human_review: true
 deploy_allowed: false
+dev_execution: Separate human operator; reviewed DEV binding and scoped authorization; no agent credentials or deployment.

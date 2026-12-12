@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "boto3": "1.43.18",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+    "nbformat": "5.10.4",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pytest": "9.0.2",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+  },
+  "factory": {
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 236,
+    "skipped": 6
+  },
+  "matrix": {
+    "artifact_integrity_rechecked": true,
+    "assistant_execution_verified": false,
+    "attestation_signed": false,
+    "cloud_certified": false,
+    "enterprise_release_authorized": false,
+    "local_parity_passed": true,
+    "physical_delta_reexecution_performed": false,
+    "profiles": {
+      "aws-glue": {
+        "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+        "incremental": {
+          "orders": 3,
+          "replay_verified": true,
+          "revenue_minor": 4250,
+          "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+          "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+          "watermark": 3
+        },
+        "status": "passed"
+      },
+      "azure-databricks": {
+        "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+        "incremental": {
+          "orders": 3,
+          "replay_verified": true,
+          "revenue_minor": 4250,
+          "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+          "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+          "watermark": 3
+        },
+        "status": "passed"
+      },
+      "azure-fabric": {
+        "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+        "incremental": {
+          "orders": 3,
+          "replay_verified": true,
+          "revenue_minor": 4250,
+          "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+          "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+          "watermark": 3
+        },
+        "status": "passed"
+      },
+      "azure-native": {
+        "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+        "incremental": {
+          "orders": 3,
+          "replay_verified": true,
+          "revenue_minor": 4250,
+          "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+          "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+          "watermark": 3
+        },
+        "status": "passed"
+      }
+    },
+    "selected_source_binding_rechecked": true,
+    "tier": "local",
+    "version": "1.0.0-rc2"
+  },
+  "observations": {
+    "cloud_certification": false,
+    "native_claude": false,
+    "rc1_original_archive_audit_linux_exit": 0,
+    "rc2_extracted_archive_audit_exit": 0,
+    "rc2_original_audit_exit": 0,
+    "remote_ci": false,
+    "runtime_matrix_exit": 2,
+    "source_tamper_error": "Release check blocked: Selected source binding mismatch: azure-native: src/platform_runtime/order_transformations.py",
+    "source_tamper_exit": 2,
+    "tampered_log_error": "Release check blocked: Process log hash mismatch: aws-glue/pytest.log; expected 44c075e7df42efaeddd3e8af1311d63cc28c0a8e2c32a21d53ec290da512d68a, observed a3d0e79db3811e00491243b9501142aa79666d316d76f653e3fda68e50ad0339",
+    "tampered_log_exit": 2,
+    "windows_reproduction": false
+  },
+  "profile_pytest": {
+    "aws-glue": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 184,
+      "skipped": 8
+    },
+    "azure-databricks": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 185,
+      "skipped": 8
+    },
+    "azure-fabric": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 193,
+      "skipped": 7
+    },
+    "azure-native": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 196,
+      "skipped": 7
+    }
+  },
+  "version": "1.0.0-rc2"
+}

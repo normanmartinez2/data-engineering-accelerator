@@ -1,0 +1,45 @@
+name: Source archive reproducibility matrix
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.14']
+    runs-on: ${{ matrix.os }}
+    env:
+      SOURCE_DATE_EPOCH: '315532800'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      # Packaging diagnostics only; application runtime remains Python 3.11.
+      - run: python -m pip install 'PyYAML>=6,<7' 'pytest>=8,<9'
+      - run: python -m pytest -q tests/unit/test_reproducible_build.py tests/unit/test_profiles.py -k 'reproducible_build or selected_metadata_and_build or full_build_lf_crlf'
+      - name: Record actual binary and content hashes for all profiles
+        run: python -m scripts.packaging_matrix --output packaging-results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: packaging-${{ matrix.os }}-${{ matrix.python }}
+          path: packaging-results.json
+  compare:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: packaging-*
+          path: packaging-results
+      - run: python -m scripts.packaging_matrix --compare packaging-results

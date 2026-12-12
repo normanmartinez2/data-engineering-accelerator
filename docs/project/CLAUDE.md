@@ -1,0 +1,2 @@
+# RC3 project workpacks
+Foundation contains shared decisions and human-reviewed environment bindings. `increments/<INC-ID>/` is the authoritative workpack for each delivery increment; legacy root YAML is compatibility material, not RC3 gate authority. Read root CLAUDE.md and artifact catalog. Do not overwrite another increment. All human approval ledgers, validation plan, DEV grants, QA reviews and run receipts are operator-controlled. Never fabricate approvals or evidence. Use the actual increment ID in all commands.

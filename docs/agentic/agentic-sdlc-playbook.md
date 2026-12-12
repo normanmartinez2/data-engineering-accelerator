@@ -1,12 +1,14 @@
+> **RC3 precedence:** gates are increment-scoped. G2 allows separately authorized operator spikes after G0/G1; G3 defines a human-reviewed validation plan and DEV enablement; G4 iterates story → unit tests → authorized DEV → independent QA, then integration/use-case checks. G5 includes UAT if required; G6 is release readiness. Follow `incremental-dev-guide.md` for exact execution/approval contracts. Legacy examples illustrate schemas only.
+
 # Agentic SDLC playbook — shared core
 
 ## Goal
-Convert original project evidence into approved, traceable engineering artifacts before writing production code. The accelerator demo is not project scope. Work incrementally by vertical slice; this initial ledger tracks one active increment. For another increment create a separate workpack or archive/reset downstream gates with human agreement. Codex or Claude Code can act as coordinator, never as approver. Both use the same canonical skills, profile registry and workpack.
+Convert original project evidence into approved, traceable engineering artifacts before writing production code. The accelerator demo is not project scope. Work incrementally by vertical slice; this initial ledger tracks one active increment. For another increment create a separate workpack or archive/reset downstream gates with human agreement. Claude Code can act as coordinator, never as approver. Use native skills, profile registry and workpack.
 
 ## Start
 1. Copy only authorized original documents into `docs/discovery/inputs/`. Review data handling before sending content to any assistant. No source documents are needed for running the synthetic demo.
-2. Open VS Code at repository root; start a new Codex or Claude Code session. Read AGENTS.md, this playbook, `artifact-catalog.md`, `quality-gates.md` and `docs/project/status.md`. Use `docs/agentic/prompts/start-discovery.md`.
-3. Run only G0 (canonical `discovery-assessment`; Codex `$discovery-assessment` or Claude Code `/discovery-assessment`). The Business Analyst can delegate read-only analyses to Architect, Data Engineer, Security and QA; coordinator consolidates into workpack. Only assigned file owners may write. Record unknowns, no invented rules. End with a proposed decision, not a gate approval.
+2. Open VS Code at repository root; start a new Claude Code session. Read CLAUDE.md, this playbook, `artifact-catalog.md`, `quality-gates.md` and `docs/project/increments/<INC-ID>/status.md`. Use `docs/agentic/prompts/start-discovery.md`.
+3. Run only G0 (canonical `discovery-assessment`; Claude Code `/discovery-assessment`). The Business Analyst can delegate read-only analyses to Architect, Data Engineer, Security and QA; coordinator consolidates into workpack. Only assigned file owners may write. Record unknowns, no invented rules. End with a proposed decision, not a gate approval.
 4. A human reviews results and explicitly records approved/rejected G0 in `gates.yaml`, with scope, reviewer, date and evidence. Only then proceed to G1. Follow `workflows/` in order. Record changes to scope and affected approvals.
 
 ## Stages
@@ -24,14 +26,14 @@ Convert original project evidence into approved, traceable engineering artifacts
 For every stage read actual input artifacts; run named skill, update status, use independent reviewers, run the validator (below) and present file changes, assumptions, blockers and next gate. Do not execute the next phase simply because a validator passes. The YAML files under workflows describe the orchestration; no runtime automatically reads or executes them. The coordinator must invoke skills and delegate where available; if delegation is unavailable report it and work sequentially. Run at most one writer on a given file, use worktrees if available, merge conflicts through human review. Human approval and repository branch protections are external controls.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.validate_agentic --project docs/project --gate G0
+.\.venv\Scripts\python.exe -m scripts.validate_agentic --project docs/project/increments/<INC-ID> --gate G0
 ```
 Without `--gate` the validator checks structure and references only; gate mode checks minimum artifacts/coverage and earlier recorded approvals, but never changes approvals or proves their authenticity. Full semantic review remains necessary. An empty workpack is valid structurally but cannot pass G0. Run the existing sample tests separately. Before G3 do not modify application source, IaC or workflows, except explicit accelerator maintenance authorized separately. No cloud write, terraform apply/destroy, Git push, or deployment without separate explicit authorization. Never treat a G6 entry as automatic cloud execution permission.
 
 ## Continuity
-At every checkpoint update `docs/project/status.md` with completed tasks, pending decisions, exact artifact paths, blockers and next action. Review changes and approvals when resuming a session. Persist approved sanitized artifacts through an agreed Git process; keep restricted inputs and output local. See `human-approval-policy.md`, `traceability-model.md` and `artifact-catalog.md`.
+At every checkpoint update `docs/project/increments/<INC-ID>/status.md` with completed tasks, pending decisions, exact artifact paths, blockers and next action. Review changes and approvals when resuming a session. Persist approved sanitized artifacts through an agreed Git process; keep restricted inputs and output local. See `human-approval-policy.md`, `traceability-model.md` and `artifact-catalog.md`.
 
-For a clean clone, initialize missing empty workpack files first with `python -m scripts.init_agentic --project docs/project`; this preserves existing files. For G6, prepare `docs/project/release-readiness.md` using release and rollback evidence.
+For a clean clone, initialize missing empty workpack files first with `python -m scripts.init_agentic --project docs/project/increments/<INC-ID>`; this preserves existing files. For G6, prepare `docs/project/increments/<INC-ID>/release-readiness.md` using release and rollback evidence.
 
 ## v0.3 extension: Code First, Spec Driven, Notebook Assisted
 G0 is unchanged. At G1 group FR/BR into draft UC records using create-use-case before human business review. G1 approvals require UC coverage for new workpacks. At G2 profile authorized data when available, optionally create exploration notebooks, refine DS/MAP/PL and link UC to planned independent tests; stop for design approval. At G3 link approved UC to ready US and TC. At G4 implement pure PySpark and/or reviewed static Spark SQL from the mapping, validate it independently, then integrate with the approved runtime. G5 review reconciliation, quality and security; optimize Spark only if justified by evidence, then rerun regression. G6 remains release readiness, not authorization to self-deploy. See `transformation-engineering-guide.md` and the updated delivery guide. Declarative workflow files remain procedures, not an orchestration engine. Notebook and optimization skills are conditional, not mandatory for all datasets.

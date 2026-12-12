@@ -119,7 +119,7 @@ def describe(root,profile_id):
     if profile_id not in available_ids(root):
         raise ProfileError(f'Profile {profile_id} is not present in this workspace; create a new project from the factory')
     data=_read(root,f'profiles/{profile_id}/profile.yaml',PROFILE_FIELDS)
-    if data['id']!=profile_id or data['status']!=('reference' if profile_id=='aws-glue' else 'starter'):
+    if data['id']!=profile_id or data['status']!='reference':
         raise ProfileError(f'No registered implementation for identity/status of {profile_id}')
     if resolve_selection(data['cloud'],data['platform'])!=profile_id:
         raise ProfileError('Descriptor cloud/platform mismatch')
@@ -151,9 +151,9 @@ def require_active(root=ROOT,expected=None):
 
 
 def _skill(root,name):
-    for prefix in ('.agents/skills','.claude/skills'):
+    for prefix in ('.claude/skills',):
         if not _path(root,f'{prefix}/{name}/SKILL.md').is_file():
-            raise ProfileError(f'Missing skill or adapter: {prefix}/{name}')
+            raise ProfileError(f'Missing native skill: {prefix}/{name}')
 
 
 def _workflows(root,shared):
@@ -191,14 +191,16 @@ def validate_core(root=ROOT):
         if not _path(root,rel).exists(): raise ProfileError(f'Missing required asset: {rel}')
     for skill in shared['skills']: _skill(root,skill)
     for role in shared['roles']:
-        for rel in (f'docs/agentic/roles/{role}.md',f'.codex/agents/{role}.toml',f'.claude/agents/{role}.md'):
-            if not _path(root,rel).is_file(): raise ProfileError(f'Missing role or adapter: {rel}')
+        for rel in (f'docs/agentic/roles/{role}.md',f'.claude/agents/{role}.md'):
+            if not _path(root,rel).is_file(): raise ProfileError(f'Missing role or subagent: {rel}')
     _workflows(Path(root),shared)
     return shared
 
 
 def validate_workspace(root=ROOT,expected=None):
     root=Path(root).resolve(); selection=config(root); shared=validate_core(root)
+    from scripts.capabilities import describe as describe_capabilities
+    for pid in available_ids(root): describe_capabilities(root,pid)
     if selection['workspace']=='factory':
         if expected is not None: raise ProfileError('No active profile in factory')
         if set(available_ids(root))!=set(PROFILE_IDS): raise ProfileError('Factory missing profiles')
@@ -215,12 +217,16 @@ def validate_workspace(root=ROOT,expected=None):
         if not _path(root,rel).exists(): raise ProfileError(f'Missing required asset: {rel}')
     specific=[s for entries in data['profile_skills'].values() for s in entries]
     for skill in specific: _skill(root,skill)
-    installed={p.parent.name for p in (root/'.agents/skills').glob('*/SKILL.md')}
-    adapters={p.parent.name for p in (root/'.claude/skills').glob('*/SKILL.md')}
-    if not set(shared['skills']+specific)<=installed&adapters: raise ProfileError('Missing expected skill')
+    installed={p.parent.name for p in (root/'.claude/skills').glob('*/SKILL.md')}
+    official=set()
+    if data['id']=='azure-databricks':
+        from scripts.external_skill_integrity import verify_installed
+        try: official=verify_installed(root)
+        except (ValueError,OSError,TypeError,KeyError) as exc: raise ProfileError(f'External skill integrity error: {exc}') from exc
+    if set(shared['skills']+specific)|official != installed: raise ProfileError('Missing or unexpected native skill')
     if data['external_skills']: external_candidates(root,data['id'])
     if data['id']!='aws-glue':
-        for rel in ('src/glue','src/lambdas','scripts/platforms/aws_glue.py','.github/workflows/deploy.yml','.agents/skills/create-glue-job','.agents/skills/create-lambda'):
+        for rel in ('src/glue','src/lambdas','scripts/platforms/aws_glue.py','.github/workflows/deploy.yml','.claude/skills/create-glue-job','.claude/skills/create-lambda'):
             if (root/rel).exists(): raise ProfileError(f'Unexpected AWS asset in non-AWS project: {rel}')
     return data
 
@@ -230,6 +236,8 @@ def stage_plan(root,gate):
     if gate not in GATES: raise ProfileError('Invalid gate')
     data=require_active(root); shared=core(root); w=_workflows(root,shared).get(gate,{})
     ext=external_candidates(root,data['id']) if data['external_skills'] else None
+    from scripts.external_skill_integrity import verify_installed
+    official=verify_installed(root) if ext else set()
     common=list(w.get('skills',[])); optional=list(w.get('optional_skills',[]))
     if data['platform']=='fabric' and 'create-terraform-module' in common:
         common.remove('create-terraform-module'); optional.append('create-terraform-module')
@@ -237,10 +245,11 @@ def stage_plan(root,gate):
             'required_prior_gates':list(GATES[:GATES.index(gate)]),'roles':w.get('agents',['devops-engineer','security-reviewer','qa-engineer']),
             'core_skill_candidates':common,'optional_core_skills':optional,
             'profile_skill_candidates':data['profile_skills'].get(gate,[]),
-            'external_skill_candidates_not_installed':[x['name'] for x in ext['skills']] if ext else [],
+            'external_skill_candidates_not_installed':[x['name'] for x in ext['skills'] if x['name'] not in official] if ext else [],
+            'external_skills_verified': sorted(official),
             'release_template':shared['release_template'] if gate=='G6' else None,
             'provider_implementation_blocked':False,'cloud_release_blocked':True,'human_approval_required':True,'deployment_authorized':False,
-            'note':'Advisory routing only. Starter cloud deployment is not implemented; no runtime certification or approval.'}
+            'note':'Advisory routing only. No automatic cloud release, runtime certification or approval.'}
 
 
 def run_action(root,action):
@@ -248,7 +257,11 @@ def run_action(root,action):
     if action not in data['local_actions']: raise ProfileError(f'Unsupported local action: {action}')
     if data['id']=='aws-glue':
         from scripts.platforms import aws_glue as adapter
-    elif data['id'] in ('azure-native','azure-fabric','azure-databricks'):
-        from scripts.platforms import azure_starter as adapter
+    elif data['id']=='azure-databricks':
+        from scripts.platforms import databricks_reference as adapter
+    elif data['id']=='azure-fabric':
+        from scripts.platforms import fabric_reference as adapter
+    elif data['id']=='azure-native':
+        from scripts.platforms import azure_native_reference as adapter
     else: raise ProfileError('No reviewed adapter registered')
     return {'validate-metadata':adapter.validate_metadata,'build':adapter.build,'run-local':adapter.run_local}[action](root)

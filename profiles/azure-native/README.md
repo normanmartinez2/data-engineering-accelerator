@@ -1,24 +1,17 @@
-# Azure Native (ADF + Synapse Spark) — engineering starter
+# Azure Native (ADF + Synapse Spark) — reference implementation v0.9.0
 
-This profile is selectable and can initialize a self-contained repository, route skills, validate its draft metadata, package portable source and execute the shared local synthetic UC-001. It is **not a provisioned or cloud-tested platform**. No live endpoint, compute, credentials, tenant or subscription is supplied.
+Reference code and Terraform for dedicated synthetic DEV/UAT, **not cloud-certified**. ADLS Gen2, Spark 3.5/Delta 3.2, three notebooks, ADF SynapseNotebook orchestration, managed identity, private endpoints, independent Delta readback and offline REST request generation. No cloud provisioned or API calls executed. The shared incremental/SCD engine is local SQLite; cloud-native MERGE, CDC, streaming, Purview, SQL catalog and production deployment are not implemented.
 
-| Boundary | Technology |
-|---|---|
-| Storage | ADLS Gen2 / Parquet |
-| Compute / platform | Azure Native (ADF + Synapse Spark) |
-| Resource ownership | AzureRM Terraform after design approval |
-| Workloads | ADF/Synapse artifacts and reviewed CI/CD |
+Read [the Azure Native Reference Guide](../../docs/agentic/azure-native-reference-guide.md) in the generated project (in factory: `assets/docs/agentic/azure-native-reference-guide.md`). It includes prerequisites, actual Terraform binding, CI/validation, release and G0–G6. Never use invented Azure IDs or approve/execute a cloud change from Claude.
 
-## Architecture and prerequisites
+```powershell
+python -m scripts.profile validate
+python -m scripts.profile run validate-metadata
+python -m scripts.profile run build
+$env:REQUIRE_SPARK='1'
+$env:REQUIRE_DELTA='1'
+python -m pytest -ra
+python -m scripts.run_synapse_local --destination C:\dev\native-delta-lab
+```
 
-Candidate services: ADLS Gen2, Azure Data Factory, Azure Synapse Spark, Microsoft Entra ID, Key Vault, Azure Monitor, Microsoft Purview (optional). Approve only the required services. Confirm region, tenant, environment isolation, runtime versions (the sample needs Spark 3.5+), credentials/identity without secrets, networking and access, capacity/compute, logs, storage layout, schema, retention, cost and recovery with the owners.
-
-## Development workflow
-
-1. G0 collect authorized requirements. G1 use common requirements and use-case skills. G2 review the profile, storage and runtime in an ADR. `platform/runtime-plan.yaml` is a draft engineering plan, not a vendor deployment schema.
-2. G3 approve stories. G4 implement pure code using common skills, then use profile skills returned by `python -m scripts.profile skills --gate G4` to implement runtime and platform.
-3. Run `python -m scripts.profile run validate-metadata`, `python -m scripts.profile run build`, `python -m scripts.profile run run-local` (local Spark only) and mandatory tests. The last command does not test Azure Native (ADF + Synapse Spark) or Delta storage.
-4. Runtime template: `src/platform_runtime/synapse_job.py`. It uses the same UC-001 logic. The explicit `execute_approved` guard is not a security perimeter or genuine approval. Do not execute it against cloud until a human authorizes the exact target and the environment has compatible libraries. The demo uses a serialized full snapshot; separate writes are not atomic as a group. Input and output paths must be distinct and nonoverlapping. The Azure examples use public Azure DFS host naming; sovereign cloud variants need a reviewed adapter.
-5. Define approved environment bindings and application deployment from `platform/adf-pipeline-plan.yaml`. No live deployment definitions, resource IDs, cloud credentials, Terraform resources or deployment workflows are generated for this starter. Do not deploy or mark G6 accepted without implementing and validating these in a reviewed story.
-
-Official reference: https://learn.microsoft.com/azure/data-factory/transform-data-synapse-spark-job-definition
+The local lab requires Python 3.11, Java 17, PySpark and Delta JARs. `reference` denotes concrete assets, not an observed cloud run. See `VALIDATION.md`. Official references are linked in the guide.

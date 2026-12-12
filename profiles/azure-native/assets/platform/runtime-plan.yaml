@@ -1,7 +1,7 @@
 schema_version: 1
 profile: azure-native
-status: draft
-format: parquet
+status: reference
+format: delta
 stages:
   bronze: []
   silver:
@@ -13,10 +13,9 @@ stages:
 environments:
 - dev
 - uat
-- prod
 resource_ownership:
-  platform: AzureRM Terraform after design approval
-  application: ADF/Synapse artifacts and reviewed CI/CD
+  platform: AzureRM Terraform; external landing zone and private endpoint approvals
+  application: Reviewed Synapse and ADF REST PUT definitions; no automatic create/update/run
 runtime_parameters:
   source: null
   bronze: null

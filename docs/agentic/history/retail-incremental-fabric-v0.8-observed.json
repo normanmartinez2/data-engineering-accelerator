@@ -1,0 +1,110 @@
+{
+  "watermark": 3,
+  "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+  "counts": {
+    "dim_customer": 3,
+    "dim_product": 1,
+    "fact_orders": 3,
+    "gold_country": 3
+  },
+  "batches": [
+    {
+      "sequence": 1,
+      "input_sha256": "ea63bb9fcb5aa36bdd1cdf8fc46bac75379ea0c6f5588236eb1c888e7f31bc0c",
+      "state_sha256": "37b9a528c944bf626a16c4017101689687c7f20e930649661998e30e37b84f73"
+    },
+    {
+      "sequence": 2,
+      "input_sha256": "156b1e2e3d3e52339ecd202299087ea772db03daa9bd72d1d7c81df7c424f064",
+      "state_sha256": "0de920f9af12c4351394f8b566bf794d07660797f033711fc9a02c925bc36292"
+    },
+    {
+      "sequence": 3,
+      "input_sha256": "cc442b1dcfccb4ed5e46d300e550acf4e275269c4a38ea59c6289dd781160fe8",
+      "state_sha256": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6"
+    }
+  ],
+  "cloud_certified": false,
+  "rows": {
+    "dim_customer": [
+      {
+        "country": "ES",
+        "customer_id": "C1",
+        "event_time": "2026-01-01T00:00:00Z",
+        "is_current": false,
+        "last_event": "2026-01-01T00:00:00Z",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_to": "2026-02-01T00:00:00Z"
+      },
+      {
+        "country": "FR",
+        "customer_id": "C1",
+        "event_time": "2026-02-01T00:00:00Z",
+        "is_current": true,
+        "last_event": "2026-03-01T00:00:00Z",
+        "valid_from": "2026-02-01T00:00:00Z",
+        "valid_to": null
+      },
+      {
+        "country": "UY",
+        "customer_id": "C2",
+        "event_time": "2026-01-01T00:00:00Z",
+        "is_current": true,
+        "last_event": "2026-01-01T00:00:00Z",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_to": null
+      }
+    ],
+    "dim_product": [
+      {
+        "category": "Education",
+        "event_time": "2026-02-01T00:00:00Z",
+        "last_event": "2026-02-01T00:00:00Z",
+        "product_id": "P1"
+      }
+    ],
+    "fact_orders": [
+      {
+        "amount_minor": 1250,
+        "customer_id": "C1",
+        "event_time": "2026-01-02T00:00:00Z",
+        "last_event": "2026-01-02T00:00:00Z",
+        "order_id": "O1",
+        "product_id": "P1"
+      },
+      {
+        "amount_minor": 2000,
+        "customer_id": "C2",
+        "event_time": "2026-01-02T00:00:00Z",
+        "last_event": "2026-01-02T00:00:00Z",
+        "order_id": "O2",
+        "product_id": "P1"
+      },
+      {
+        "amount_minor": 1000,
+        "customer_id": "C1",
+        "event_time": "2026-03-02T00:00:00Z",
+        "last_event": "2026-03-02T00:00:00Z",
+        "order_id": "O3",
+        "product_id": "P1"
+      }
+    ],
+    "gold_country": [
+      {
+        "country": "ES",
+        "order_count": 1,
+        "revenue_minor": 1250
+      },
+      {
+        "country": "FR",
+        "order_count": 1,
+        "revenue_minor": 1000
+      },
+      {
+        "country": "UY",
+        "order_count": 1,
+        "revenue_minor": 2000
+      }
+    ]
+  }
+}

@@ -2,4 +2,20 @@
 name: architecture-review
 description: Review supplied HLD/LLD against requirements and identify architecture gaps.
 ---
-Read and execute the canonical procedure at `.agents/skills/architecture-review/SKILL.md` from repository root. Read its referenced files; preserve human approvals.
+# Architecture Review
+
+**Role / stage:** **Owner role:** `data-architect`. **Stage:** G2.
+
+**Inputs:** G1 approved; architecture inputs; requirements; datasets and mappings.
+
+## Execute
+1. Assess active-profile service boundaries, Medallion layers, security, identity/key management, catalog, orchestration, storage format, partitioning, failure recovery, replay, capacity and cost assumptions. Map decisions to requirements, identify contradictions, dependencies and alternatives. Coordinate security/QA review.
+2. Check: Record evidence and limitations; no undocumented architecture change; design approval must be explicit.
+
+**Outputs / checks:** Write or update the following in the active workpack (default `docs/project/increments/<INC-ID>/`): architecture-review.md; gaps.yaml updates; proposed ADRs. Use `docs/agentic/templates/` and `docs/agentic/artifact-catalog.md` as contracts. Preserve IDs and existing human decisions.
+
+Follow root/scoped CLAUDE.md and context plan. G2 is design; production implementation requires G0–G3 and an authorized story. Preserve approvals, use only selected profile, report actual failures/skips, no cloud writes or self-approval. Stop on missing inputs.
+
+On demand: [previous detailed procedure](references/full-procedure.md) (v0.5 reference; current guardrails take precedence).
+
+Compile the pipeline graph and assess required capabilities; `--target delta` includes Delta MERGE. Required gaps become approved design/backlog decisions, not assumed coverage.

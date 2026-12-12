@@ -21,14 +21,13 @@ data/local/
 logs/
 .claude/settings.local.json
 CLAUDE.local.md
-AGENTS.override.md
 
 # v0.2: local client evidence and derived workpack (explicitly approve sanitized versioning)
 /docs/discovery/inputs/*
 !/docs/discovery/inputs/README.md
 /docs/project/*
 !/docs/project/README.md
-!/docs/project/AGENTS.md
+!/docs/project/CLAUDE.md
 /.accelerator-upgrade-backups/
 
 # v0.3 local notebook execution and generated evidence

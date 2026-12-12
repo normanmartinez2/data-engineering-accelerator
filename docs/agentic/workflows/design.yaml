@@ -23,10 +23,11 @@ outputs:
 - test-cases.yaml
 - architecture-review.md
 - use-cases.yaml
-workpack: docs/project
-validate: python -m scripts.validate_agentic --project docs/project --gate G2
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G2
 stop_for_human_review: true
 deploy_allowed: false
 optional_skills:
 - data-profiling
 - create-exploration-notebook
+dev_execution: Separate human operator; reviewed DEV binding and scoped authorization; no agent credentials or deployment.

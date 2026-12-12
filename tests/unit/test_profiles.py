@@ -25,7 +25,7 @@ def test_neutral_factory():
     assert registry.config(ROOT)=={'schema_version':2,'workspace':'factory','project':None,'cloud':None,'platform':None,'profile':None}
     assert registry.validate_workspace(ROOT)['status']=='factory'
     assert set(registry.available_ids(ROOT))==set(registry.PROFILE_IDS)
-    for rel in ['src/glue','src/lambdas','infrastructure','scripts/platforms/aws_glue.py','.github/workflows/deploy.yml','.agents/skills/create-glue-job','dist']:
+    for rel in ['src/glue','src/lambdas','infrastructure','scripts/platforms/aws_glue.py','.github/workflows/deploy.yml','.claude/skills/create-glue-job','dist']:
         assert not (ROOT/rel).exists(),rel
     with pytest.raises(registry.ProfileError,match='No active cloud'): registry.run_action(ROOT,'build')
     with pytest.raises(registry.ProfileError,match='No active cloud'): registry.stage_plan(ROOT,'G0')
@@ -63,9 +63,8 @@ def test_generated_only_selected_assets(generated):
     assert yaml.safe_load((root/'docs/project/gates.yaml').read_text())=={'gates':[]}
     assert yaml.safe_load((root/'docs/project/requirements.yaml').read_text())=={'requirements':[]}
     assert yaml.safe_load((root/'docs/project/use-cases.yaml').read_text())=={'use-cases':[]}
-    assert d['status']==('reference' if cloud=='aws' else 'starter')
+    assert d['status']=='reference'
     expected=set(registry.core(root)['skills'])|{s for ss in d['profile_skills'].values() for s in ss}
-    assert {p.parent.name for p in (root/'.agents/skills').glob('*/SKILL.md')}==expected
     assert {p.parent.name for p in (root/'.claude/skills').glob('*/SKILL.md')}==expected
     assert len(expected)==(27 if cloud=='aws' else 28)
     assert (root/'src/glue/customers_job.py').exists()==(cloud=='aws')
@@ -77,6 +76,12 @@ def test_generated_only_selected_assets(generated):
     assert (root/'src/platform_runtime/synapse_job.py').exists()==(platform=='native')
     assert (root/'.github/workflows/deploy.yml').exists()==(cloud=='aws')
     assert (root/'profiles/azure-databricks/external-skills.yaml').exists()==(platform=='databricks')
+    for path in ('scripts/fabric_release.py','scripts/validate_fabric_reference.py','notebooks/platform/fabric_bronze.ipynb','notebooks/platform/fabric_silver.ipynb','notebooks/platform/fabric_gold.ipynb','src/platform_runtime/fabric_job.py'):
+        assert (root/path).exists()==(platform=='fabric')
+    for path in ('scripts/azure_native_release.py','scripts/validate_synapse_reference.py','notebooks/platform/synapse_bronze.ipynb','notebooks/platform/synapse_silver.ipynb','notebooks/platform/synapse_gold.ipynb'):
+        assert (root/path).exists()==(platform=='native')
+    for path in ('databricks.yml','resources/customer_order.job.yml','infrastructure/unity-catalog/main.tf','scripts/databricks_skills.py'):
+        assert (root/path).exists()==(platform=='databricks')
 
 
 def test_gate_routing(generated):
@@ -99,11 +104,18 @@ def test_cli_selected_metadata_and_build(generated):
     cli('validate');cli('run','validate-metadata');cli('run','build'); first=(root/'dist/manifest.json').read_bytes();cli('run','build')
     assert first==(root/'dist/manifest.json').read_bytes()
     if cloud=='aws':
-        ref=json.loads((ROOT/'profiles/aws-glue/reference-artifacts/manifest.json').read_text())
-        assert json.loads(first)==ref
-        for name,digest in ref.items(): assert sha256((root/'dist'/name).read_bytes()).hexdigest()==digest
+        from scripts.reproducible_build import archive_content, canonical_bytes
+        reference=ROOT/'profiles/aws-glue/reference-artifacts'
+        ref=json.loads((reference/'manifest.json').read_text())
+        for name,digest in ref.items():
+            assert sha256((reference/name).read_bytes()).hexdigest()==digest
+            assert sha256((root/'dist'/name).read_bytes()).hexdigest()==json.loads(first)[name]
+            if name.endswith('.zip'):
+                assert archive_content(root/'dist'/name)==archive_content(reference/name)
+            else:
+                assert (root/'dist'/name).read_bytes()==canonical_bytes((reference/name).read_bytes(),name)
     else:
-        manifest=json.loads(first); assert manifest['artifact_type']=='local-python-source-zip-not-deployable-bundle'
+        manifest=json.loads(first); assert manifest['artifact_type']==({'databricks':'databricks-reference-wheel-and-source-zip','fabric':'fabric-reference-notebooks-and-source-zip','native':'azure-native-reference-notebooks-and-source-zip'}.get(platform,'local-python-source-zip-not-deployable-bundle'))
         with ZipFile(root/'dist/application.zip') as z:
             assert 'datalake/customers.py' in z.namelist() and 'platform_runtime/snapshot.py' in z.namelist()
             assert 'sql/gold/customer_counts.sql' in z.namelist()
@@ -148,7 +160,7 @@ def test_no_private_export(tmp_path):
 def test_external_candidates_are_not_installed(tmp_path):
     root=tmp_path/'out';initializer.initialize(ROOT,'project-demo','azure','databricks',root)
     d=registry.external_candidates(root); assert d['state']=='not-installed' and d['approved_revision'] is None
-    assert not any((root/f'.agents/skills/{s["name"]}').exists() for s in d['skills'])
+    assert not any((root/f'.claude/skills/{s["name"]}').exists() for s in d['skills'])
     edit_yaml(root,'profiles/azure-databricks/external-skills.yaml',lambda d:d.update(state='installed'))
     with pytest.raises(registry.ProfileError,match='not approved or installable'): registry.validate_workspace(root)
 
@@ -185,13 +197,49 @@ def test_missing_required_asset_and_adapter(tmp_path):
     with pytest.raises(registry.ProfileError,match='Missing required asset'): registry.validate_workspace(root)
     p.write_bytes(original)
     (root/'.claude/skills/create-fabric-notebook/SKILL.md').unlink()
-    with pytest.raises(registry.ProfileError,match='Missing skill or adapter'): registry.validate_workspace(root)
+    with pytest.raises(registry.ProfileError,match='Missing native skill'): registry.validate_workspace(root)
 
 
 def test_non_aws_no_boto3_and_no_deploy(generated):
     cloud,platform,root=generated
-    assert 'boto3' not in (root/'pyproject.toml').read_text()
-    assert (root/'requirements-profile-test.txt').exists()==(cloud=='aws')
+    assert ('boto3' in (root/'pyproject.toml').read_text()) == (cloud=='aws')
+    assert ('delta = ' in (root/'pyproject.toml').read_text()) == (cloud=='azure')
+    assert (root/'requirements-profile-test.txt').is_file()
+    if cloud=='azure':
+        assert 'delta-spark==3.2.1' in (root/'requirements-profile-test.txt').read_text()
     if cloud=='azure':
         assert not any('configure-aws-credentials' in p.read_text() for p in (root/'.github/workflows').glob('*.yml'))
         assert not (root/'docs/adr/002-storage-format.md').exists()
+
+
+def test_full_build_lf_crlf(generated, tmp_path, monkeypatch):
+    cloud,platform,source=generated; root=tmp_path/'project'
+    shutil.copytree(source,root,ignore=shutil.ignore_patterns('__pycache__','dist'))
+    monkeypatch.delenv('SOURCE_DATE_EPOCH',raising=False)
+    def build():
+        p=subprocess.run([sys.executable,'-m','scripts.profile','run','build'],cwd=root,text=True,capture_output=True)
+        assert p.returncode==0,p.stderr+p.stdout
+        return {f.name:f.read_bytes() for f in (root/'dist').iterdir() if f.is_file()}
+    first=build()
+    for path in (root/'src').rglob('*'):
+        if path.suffix in ('.py','.sql'):
+            path.write_bytes(path.read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))
+    assert build()==first
+
+
+def test_fabric_source_parity_and_release_definition(tmp_path):
+    rel='src/platform_runtime/order_transformations.py'
+    assert not (ROOT/'profiles/azure-fabric/assets'/rel).exists()
+    dest=tmp_path/'fabric-reference';initializer.initialize(ROOT,'fabric-reference','azure','fabric',dest)
+    assert (dest/rel).read_bytes()==(ROOT/rel).read_bytes()
+    proc=subprocess.run([sys.executable,'-m','pytest','-q','tests/unit/test_fabric_reference.py','-k','not local_physical_delta'],cwd=dest,capture_output=True,text=True)
+    assert proc.returncode==0,proc.stdout+proc.stderr
+
+
+def test_native_source_parity_and_release_definition(tmp_path):
+    rel='src/platform_runtime/order_transformations.py'
+    assert not (ROOT/'profiles/azure-native/assets'/rel).exists()
+    dest=tmp_path/'native-reference';initializer.initialize(ROOT,'native-reference','azure','native',dest)
+    assert (dest/rel).read_bytes()==(ROOT/rel).read_bytes()
+    proc=subprocess.run([sys.executable,'-m','pytest','-q','tests/unit/test_azure_native_reference.py','-k','not local_physical_delta'],cwd=dest,capture_output=True,text=True)
+    assert proc.returncode==0,proc.stdout+proc.stderr

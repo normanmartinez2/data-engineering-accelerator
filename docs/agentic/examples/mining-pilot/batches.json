@@ -1,0 +1,60 @@
+[
+  {
+    "schema_version": 1,
+    "sequence": 1,
+    "sources": {
+      "equipment": [
+        {
+          "equipment_id": "E1",
+          "site": "north",
+          "event_time": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "sensors": [
+        {
+          "reading_id": "R1",
+          "equipment_id": "E1",
+          "vibration_milli": 250,
+          "event_time": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "maintenance": [
+        {
+          "event_id": "M1",
+          "equipment_id": "E1",
+          "cost_minor": 12000,
+          "event_time": "2026-01-02T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": 1,
+    "sequence": 2,
+    "sources": {
+      "equipment": [
+        {
+          "equipment_id": "E1",
+          "site": "south",
+          "event_time": "2026-02-01T00:00:00Z"
+        }
+      ],
+      "sensors": [
+        {
+          "reading_id": "R2",
+          "equipment_id": "E1",
+          "vibration_milli": 350,
+          "event_time": "2026-02-02T00:00:00Z"
+        }
+      ],
+      "maintenance": [
+        {
+          "event_id": "M2",
+          "equipment_id": "E1",
+          "cost_minor": 8000,
+          "event_time": "2026-02-02T00:00:00Z"
+        }
+      ]
+    }
+  }
+]

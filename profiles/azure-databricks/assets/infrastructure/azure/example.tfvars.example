@@ -1,0 +1,8 @@
+subscription_id = "REPLACE_WITH_APPROVED_SUBSCRIPTION_ID"
+location = "westeurope"
+resource_group_name = "rg-dea-reference-dev"
+workspace_name = "dbw-dea-reference-dev"
+managed_resource_group_name = "rg-dea-reference-managed-dev"
+access_connector_name = "ac-dea-reference-dev"
+storage_account_name = "replacewithuniquename"
+approved_public_network_access = false

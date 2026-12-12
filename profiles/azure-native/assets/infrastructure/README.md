@@ -1,7 +1,3 @@
-# Azure Native (ADF + Synapse Spark) infrastructure boundary
+# Azure Native infrastructure reference
 
-No Terraform resources or workspace definitions have been provisioned/generated for this starter.
-
-Platform owner: AzureRM Terraform after design approval. Application owner: ADF/Synapse artifacts and reviewed CI/CD.
-
-Before implementation approve identity, network, storage/capacity, region, account/tenant, encryption, logs, access and separate DEV/UAT/PROD environments. Record ADR, ownership and test evidence. Validate real vendor definitions and resource plan with authorized tooling; never deploy by default.
+`azure/main.tf`, `variables.tf` and `example.tfvars.example` define the DEV/UAT AzureRM reference. Requires approved external private subnet/DNS zones and remote state, endpoint approval and separate Synapse RBAC for ADF. No secret values or live deployment. Terraform owns platform resources only; REST definitions own notebooks, linked service and pipeline. Follow `docs/agentic/azure-native-reference-guide.md` for staging, actual identity/network checks, validation and release. No production, no automatic apply. Provider validation and cloud execution remain pending.

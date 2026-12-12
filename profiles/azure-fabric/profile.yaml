@@ -2,12 +2,13 @@ schema_version: 1
 id: azure-fabric
 cloud: azure
 platform: fabric
-status: starter
-runtime: Microsoft Fabric Spark (compatible runtime to approve)
+status: reference
+runtime: Fabric Spark reference (local Spark 3.5 / Delta 3.2; Runtime 2.0 migration
+  validation required)
 storage: OneLake / Delta Lake
-catalog: Fabric Lakehouse / OneLake catalog
-orchestration: Fabric Data Factory pipelines / Spark job definitions
-deployment: Fabric Git integration and deployment pipelines
+catalog: Fabric Lakehouse / OneLake catalog (non-schema reference)
+orchestration: Fabric Data Factory notebook activities
+deployment: Fabric REST create-item definitions; human-controlled DEV/UAT
 profile_skills:
   G4:
   - create-fabric-lakehouse
@@ -21,10 +22,21 @@ required_paths:
 - scripts/platforms/azure_starter.py
 - notebooks/platform/fabric_customers.ipynb
 - platform/fabric-items-plan.yaml
+- src/platform_runtime/fabric_job.py
+- src/platform_runtime/order_transformations.py
+- scripts/platforms/fabric_reference.py
+- scripts/fabric_release.py
+- scripts/validate_fabric_reference.py
+- scripts/run_fabric_local.py
+- requirements-profile-test.txt
+- notebooks/platform/fabric_bronze.ipynb
+- notebooks/platform/fabric_silver.ipynb
+- notebooks/platform/fabric_gold.ipynb
+- scripts/platforms/dev_adapter.py
 local_actions:
 - validate-metadata
 - build
 - run-local
 external_skills: null
-notes: Engineering starter with local adapter and runtime source templates. No cloud
-  resources provisioned; cloud release is blocked until implementation and validation.
+notes: Concrete batch Delta reference; no deployed workspace or cloud certification.
+  Incremental engine remains local.

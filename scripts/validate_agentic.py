@@ -225,6 +225,12 @@ def check(project, gate=None):
         if n >= 6:
             need_file("release-readiness.md")
     errors.extend(check_use_cases(project, db, gate))
+    if gate:
+        from scripts import profile_registry as registry
+        if project.resolve()==(registry.ROOT/'docs/project').resolve() and registry.config()['workspace']=='project':
+            from scripts.delivery_mode import gate_requirements
+            try: errors.extend(gate_requirements(registry.ROOT,gate))
+            except (ValueError,OSError) as exc: errors.append('Delivery mode invalid: '+str(exc))
     return errors
 
 
@@ -234,7 +240,14 @@ def main():
     p.add_argument("--gate", choices=[f"G{i}" for i in range(7)])
     args = p.parse_args()
     try:
-        errors = check(args.project, args.gate)
+        from scripts import profile_registry as registry
+        if args.gate and args.project.resolve().parent == (registry.ROOT/'docs/project/increments').resolve():
+            from scripts.increment import check_gate
+            errors = check_gate(registry.ROOT,args.project.name,args.gate)
+        elif args.gate and args.project.resolve()==(registry.ROOT/'docs/project').resolve() and (registry.ROOT/'docs/project/foundation/environments.yaml').is_file():
+            errors=['RC3: select an explicit increment with scripts.increment check --id INC-... --gate G...']
+        else:
+            errors = check(args.project, args.gate)
     except (TypeError, KeyError, ValueError, AttributeError) as ex:
         errors = [f"Malformed artifact: {ex}"]
     if errors:

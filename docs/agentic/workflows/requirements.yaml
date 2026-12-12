@@ -13,7 +13,7 @@ outputs:
 - rules.yaml
 - requirements-summary.md
 - use-cases.yaml
-workpack: docs/project
-validate: python -m scripts.validate_agentic --project docs/project --gate G1
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G1
 stop_for_human_review: true
 deploy_allowed: false

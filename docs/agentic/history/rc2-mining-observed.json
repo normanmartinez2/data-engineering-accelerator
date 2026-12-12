@@ -1,0 +1,108 @@
+{
+  "observed": {
+    "watermark": 2,
+    "state_hash": "5d1fc1a55f89e7a7d9921b5b2d5fa2b250a82a1f45d9086ee3fbc38ac499bc68",
+    "counts": {
+      "equipment_history": 2,
+      "maintenance_fact": 2,
+      "sensor_readings": 2,
+      "cost_by_site": 2,
+      "vibration_by_site": 2
+    },
+    "batches": [
+      {
+        "sequence": 1,
+        "input_sha256": "b7df01fccad685af005886e46cf73abc3b06cac4cd775231d16209c19d5a5f8d",
+        "state_sha256": "9a76d91ed08814f79f03fd9dcfc20640dff4577426a8437546d17ea5889decca"
+      },
+      {
+        "sequence": 2,
+        "input_sha256": "6daf25688a452361e16a817c5badf2256d3556e5e29090a5e3884c8f85579168",
+        "state_sha256": "5d1fc1a55f89e7a7d9921b5b2d5fa2b250a82a1f45d9086ee3fbc38ac499bc68"
+      }
+    ],
+    "cloud_certified": false,
+    "rows": {
+      "equipment_history": [
+        {
+          "equipment_id": "E1",
+          "event_time": "2026-01-01T00:00:00Z",
+          "is_current": false,
+          "last_event": "2026-01-01T00:00:00Z",
+          "site": "north",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_to": "2026-02-01T00:00:00Z"
+        },
+        {
+          "equipment_id": "E1",
+          "event_time": "2026-02-01T00:00:00Z",
+          "is_current": true,
+          "last_event": "2026-02-01T00:00:00Z",
+          "site": "south",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_to": null
+        }
+      ],
+      "maintenance_fact": [
+        {
+          "cost_minor": 12000,
+          "equipment_id": "E1",
+          "event_id": "M1",
+          "event_time": "2026-01-02T00:00:00Z",
+          "last_event": "2026-01-02T00:00:00Z"
+        },
+        {
+          "cost_minor": 8000,
+          "equipment_id": "E1",
+          "event_id": "M2",
+          "event_time": "2026-02-02T00:00:00Z",
+          "last_event": "2026-02-02T00:00:00Z"
+        }
+      ],
+      "sensor_readings": [
+        {
+          "equipment_id": "E1",
+          "event_time": "2026-01-02T00:00:00Z",
+          "last_event": "2026-01-02T00:00:00Z",
+          "reading_id": "R1",
+          "vibration_milli": 250
+        },
+        {
+          "equipment_id": "E1",
+          "event_time": "2026-02-02T00:00:00Z",
+          "last_event": "2026-02-02T00:00:00Z",
+          "reading_id": "R2",
+          "vibration_milli": 350
+        }
+      ],
+      "cost_by_site": [
+        {
+          "order_count": 1,
+          "revenue_minor": 12000,
+          "site": "north"
+        },
+        {
+          "order_count": 1,
+          "revenue_minor": 8000,
+          "site": "south"
+        }
+      ],
+      "vibration_by_site": [
+        {
+          "order_count": 1,
+          "revenue_minor": 250,
+          "site": "north"
+        },
+        {
+          "order_count": 1,
+          "revenue_minor": 350,
+          "site": "south"
+        }
+      ]
+    }
+  },
+  "replay_verified": true,
+  "invalid_batch_error": "Missing or ambiguous as-of dimension match",
+  "local_engine_only": true,
+  "native_claude_verified": false
+}

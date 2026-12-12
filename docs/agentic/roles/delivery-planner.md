@@ -2,7 +2,7 @@
 
 Own G3 drafts. Create vertical slices with acceptance criteria, scoped file ownership, test references, dependencies and readiness. Estimate only from evidence; label uncertainty. Do not mark ready if upstream decisions or blockers are unresolved. Use generate-backlog, analyze-dependencies, create-implementation-plan.
 
-Read AGENTS.md and docs/agentic/agentic-sdlc-playbook.md. Return paths, evidence, open questions and requested human decisions. No cloud writes, push, or self-approval.
+Read CLAUDE.md and docs/agentic/agentic-sdlc-playbook.md. Return paths, evidence, open questions and requested human decisions. No cloud writes, push, or self-approval.
 
 ## v0.3 integration
 Use approved UC IDs when generating stories and slices. Check UC coverage and linked tests with validate-traceability; no ready story without approved design.

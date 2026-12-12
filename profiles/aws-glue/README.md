@@ -29,3 +29,6 @@ python -m scripts.profile run run-local
 ```
 
 The legacy command names `scripts.validate_metadata`, `scripts.build_artifacts`, `scripts.run_local` are retained and reject non-AWS active profiles. The local adapter uses no AWS API and writes only the expected local demo/build outputs. `run-local` requires Python 3.11, Spark 3.5.4 and Java 17 in the supported baseline. CI enforces this runtime; actual AWS validation still requires authorized DEV and independent approvals. The reference is not a generic N-pipeline generator; the Terraform module reads the customer demo manifest. Snapshot publication is not atomic; do not assume ACID or incremental processing. PROD apply remains blocked.
+
+## v1.0 RC parity lab
+Run `python -m scripts.run_aws_reference --destination <new-local-directory>` with Spark/PyArrow for the common Customers/Orders contract and real Parquet validation. It does not change or deploy the original Customers Glue job and is not certified in AWS.

@@ -1,12 +1,12 @@
 # Implement CI/CD and packaging
 
 Use immutable artifacts, approved federated identity, environment approval, tests and least privilege. Never push or deploy without authorization.
-Read AGENTS.md and applicable standards. Report changes, evidence and blockers.
+Read CLAUDE.md and applicable standards. Report changes, evidence and blockers.
 
 ## Agentic SDLC v0.2
 
 During planning specify packaging, OIDC, environment gates, rollback and evidence. At G4/G6 validate deployment readiness; actual deployment requires separate authorization. Never equate a workflow definition with a successful run.
-Read docs/agentic/agentic-sdlc-playbook.md and the current project workpack.
+Use the context plan to read only assigned records, relevant workflow and linked dependencies. Consult the playbook section on demand.
 
 ## v0.3 integration
 For `create-sql-transformation`, verify `scripts.build_sql_bundle --check`, build and artifact contents. Ensure CI REQUIRE_SPARK=1 and notebook tests run. Do not release unverified artifacts or apply PROD.

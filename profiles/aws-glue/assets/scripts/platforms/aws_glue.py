@@ -4,30 +4,24 @@ The public command wrappers enforce the active profile; this module exposes expl
 root-based adapter functions for regression tests. No AWS credentials or writes.
 """
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from scripts.reproducible_build import package, canonical_bytes, archive_content
 from hashlib import sha256
-import shutil
 import json
 import yaml
 from scripts.build_sql_bundle import build as build_sql_bundle
-
-def package(output, files):
-    with ZipFile(output, "w") as archive:
-        for path, name in sorted(files, key=lambda item: item[1]):
-            info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
-            info.compress_type = ZIP_DEFLATED
-            archive.writestr(info, path.read_bytes())
-
 
 def build(root: Path):
     build_sql_bundle(root)
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
-    shutil.copyfile(root / "src/glue/customers_job.py", dist / "customers_job.py")
+    (dist / "customers_job.py").write_bytes(canonical_bytes((root / "src/glue/customers_job.py").read_bytes(), "customers_job.py"))
     package(dist / "datalake.zip", [(p, p.relative_to(root / "src").as_posix()) for p in (root / "src/datalake").rglob("*.py")])
     package(dist / "file_validator.zip", [(root / "src/lambdas/file_validator/handler.py", "handler.py")])
     manifest = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(dist / name for name in ("customers_job.py", "datalake.zip", "file_validator.zip"))}
-    (dist / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (dist / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    content = {name: archive_content(dist / name) for name in ("datalake.zip", "file_validator.zip")}
+    content["customers_job.py"] = manifest["customers_job.py"]
+    (dist / "content-manifest.json").write_text(json.dumps(content, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(manifest, indent=2))
 
 

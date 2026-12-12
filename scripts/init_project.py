@@ -19,9 +19,11 @@ def _exportable(rel):
     forbidden={'.git','.venv','.terraform','__pycache__','.pytest_cache','.ruff_cache','dist','logs','local','.aws','build'}
     if not p.parts or p.is_absolute() or any(x in forbidden or x in ('.','..') or x.endswith('.egg-info') for x in p.parts):
         raise registry.ProfileError(f'Forbidden export path: {rel}')
-    if p.name.startswith('.env') and p.name!='.env.example' or p.name in ('backend.hcl','CLAUDE.local.md','AGENTS.override.md','settings.local.json') or p.suffix in ('.pem','.tfstate','.tfplan','.pyc') or (p.suffix=='.tfvars'):
+    if p.name.startswith('.env') and p.name!='.env.example' or p.name in ('backend.hcl','CLAUDE.local.md','settings.local.json') or p.suffix in ('.pem','.tfstate','.tfplan','.pyc') or (p.suffix=='.tfvars'):
         raise registry.ProfileError(f'Forbidden private export path: {rel}')
-    if rel.startswith('docs/project/') and rel not in ('docs/project/README.md','docs/project/AGENTS.md'):
+    if rel.startswith('docs/agentic/history/'):
+        raise registry.ProfileError('Historical documentation is audit-only and not exportable')
+    if rel.startswith('docs/project/') and rel not in ('docs/project/README.md','docs/project/CLAUDE.md'):
         raise registry.ProfileError('Private workpack must not be exported')
     if rel.startswith('docs/discovery/inputs/') and rel!='docs/discovery/inputs/README.md':
         raise registry.ProfileError('Private discovery must not be exported')
@@ -57,7 +59,7 @@ def export_plan(root, name, cloud, platform):
     if cloud=='azure':
         for rel in registry._strings(data['shared_azure'],'shared Azure paths'): add(f'profiles/shared/azure-spark/assets/{rel}',rel)
     for rel in registry._strings(data['packs'][pid],'profile pack paths'): add(f'profiles/{pid}/assets/{rel}',rel)
-    for filename in ('profile.yaml','README.md'):
+    for filename in ('profile.yaml','README.md','capabilities.yaml'):
         rel=f'profiles/{pid}/{filename}'; add(rel,rel)
     d=registry.describe(root,pid)
     if d['external_skills']: add(d['external_skills'],d['external_skills'])
@@ -65,38 +67,48 @@ def export_plan(root, name, cloud, platform):
     return {'schema_version':2,'workspace':'project','project':name,'cloud':cloud,'platform':platform,'profile':pid},files
 
 
-def initialize(root,name,cloud,platform,destination,*,dry_run=False):
+def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mode="standard"):
+    from scripts.delivery_mode import describe
+    describe(delivery_mode)
     root=Path(root).resolve(); dest=Path(destination).expanduser().resolve()
     if dest==root or dest.is_relative_to(root) or root.is_relative_to(dest):
         raise registry.ProfileError('Destination must be a new independent directory outside the factory')
     if dest.exists() or dest.is_symlink(): raise registry.ProfileError(f'Destination already exists; no files changed: {dest}')
     if not dest.parent.is_dir(): raise registry.ProfileError('Destination parent must exist')
     selection,files=export_plan(root,name,cloud,platform)
-    report={'selection':selection,'destination':str(dest),'exported_template_files':len(files),'external_skills_installed':False,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
+    report={'selection':selection,'delivery_mode':delivery_mode,'destination':str(dest),'exported_template_files':len(files),'external_skills_installed':False,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
     if dry_run: return report
     # Stage only our own new files; validate before publishing a complete directory.
     with tempfile.TemporaryDirectory(prefix='.accelerator-init-',dir=dest.parent) as temp:
         stage=Path(temp)/'project'; stage.mkdir()
         for rel,source in files.items():
             target=stage/rel; target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,target)
-        if cloud=='aws':
-            permissions=stage/'.claude/settings.json'
-            settings=json.loads(permissions.read_text(encoding='utf-8'))
-            settings['permissions']['deny'].append('Bash(aws s3 rm *)')
-            permissions.write_text(json.dumps(settings,indent=2)+'\n',encoding='utf-8')
+        # Factory extras support the full verification matrix; selected projects keep only their platform dependencies.
+        package=stage/'pyproject.toml'
+        text=package.read_text(encoding='utf-8')
+        if cloud != 'aws':
+            text='\n'.join(line for line in text.splitlines() if not line.startswith('aws-test = '))+'\n'
+            text=text.replace(', "boto3>=1.35,<2"','')
+        else:
+            text='\n'.join(line for line in text.splitlines() if not line.startswith('delta = '))+'\n'
+        package.write_text(text,encoding='utf-8',newline='\n')
         config=stage/'config/project-profile.yaml'; config.parent.mkdir(parents=True,exist_ok=True)
-        config.write_text(yaml.safe_dump(selection,sort_keys=False),encoding='utf-8')
+        config.write_text(yaml.safe_dump(selection,sort_keys=False),encoding='utf-8',newline='\n')
+        (stage/'config/delivery-mode.yaml').write_text(yaml.safe_dump({'schema_version':1,'mode':delivery_mode}),encoding='utf-8',newline='\n')
         project=stage/'docs/project'; project.mkdir(parents=True,exist_ok=True)
         for template in sorted((stage/'docs/agentic/templates').glob('*.yaml')):
             shutil.copyfile(template,project/template.name)
-        (project/'status.md').write_text(f'# Current project status\n\nProject: {name}\nCandidate cloud: {cloud}\nCandidate platform: {platform}\nSelected profile: {selection["profile"]}\n\nNot started. No gates approved. Selection is a proposal, not a G2 approval. Next: G0 discovery.\n',encoding='utf-8')
-        (stage/'PROJECT.md').write_text(f'# {name}\n\nCloud: `{cloud}` · Platform: `{platform}` · Profile: `{selection["profile"]}`.\n\nThe technology selection is not an approved architecture or deployment. Begin with the End-to-End guide, the selected profile README and authorized G0 discovery. All business requirements, rules and gates start empty. Synthetic examples are not client scope.\n',encoding='utf-8')
+        (project/'capabilities.yaml').write_text('schema_version: 1\ncapabilities: {}\n',encoding='utf-8',newline='\n')
+        (project/'status.md').write_text(f'# Current project status\n\nProject: {name}\nCandidate cloud: {cloud}\nCandidate platform: {platform}\nSelected profile: {selection["profile"]}\nDelivery mode: {delivery_mode}\n\nNot started. No gates approved. Selection is a proposal, not a G2 approval. Next: G0 discovery.\n',encoding='utf-8',newline='\n')
+        from scripts.increment import init_foundation
+        init_foundation(stage)
+        (stage/'PROJECT.md').write_text(f'# {name}\n\nCloud: `{cloud}` · Platform: `{platform}` · Profile: `{selection["profile"]}`. Delivery mode: `{delivery_mode}`.\n\nThe technology selection is not an approved architecture or deployment. Begin with CLAUDE.md, context planner and the selected profile README and authorized G0 discovery. All business requirements, rules and gates start empty. Synthetic examples are not client scope.\n',encoding='utf-8',newline='\n')
         pid=selection['profile']
         d=registry.active(stage)
         status='Reference code/IaC; runtime validation remains required.' if d['status']=='reference' else 'Engineering starter: source templates and draft plans, no provisioned platform or active deployment workflow.'
         (stage/'README.md').write_text(
-            f'# {name}\n\nData Engineering Accelerator v0.5 · `{pid}` · Codex and Claude Code\n\n'
-            f'Selected cloud: `{cloud}`; platform: `{platform}`. {status} Selection is a candidate until human G2 approval.\n\n'
+            f'# {name}\n\nData Engineering Accelerator v1.0.0-rc3 · `{pid}` · Claude Code\n\n'
+            f'Selected cloud: `{cloud}`; platform: `{platform}`; delivery mode: `{delivery_mode}`. {status} Selection is a candidate until human G2 approval.\n\n'
             '## Start in this repository\n\n'
             'Open VS Code at this root. Prepare Python 3.11 and Java 17 for local Spark.\n\n'
             '```powershell\n.\\scripts\\setup.ps1\n.\\.venv\\Scripts\\Activate.ps1\n'
@@ -105,12 +117,12 @@ def initialize(root,name,cloud,platform,destination,*,dry_run=False):
             'Local profile checks: `python -m scripts.profile run validate-metadata`, `python -m scripts.profile run build`, `python -m scripts.profile run run-local`. Use `REQUIRE_SPARK=1` for mandatory Spark validation. Local tests do not certify cloud runtime.\n\n'
             '## Delivery and governance\n\n'
             'Read [End-to-End Guide](docs/agentic/end-to-end-delivery-guide.md), [Technology Profile Guide](docs/agentic/technology-profile-guide.md), '
-            f'[selected profile](profiles/{pid}/README.md), AGENTS.md and CLAUDE.md. Copy only authorized originals to `docs/discovery/inputs/`. Begin G0, no automatic approval or deployment. '
-            'Use the shared canonical skills and only selected-profile skills, same workpack and gates in both assistants. No parallel version directories. Create Git baseline only after inspecting staged files. '
-            'Synthetic examples are not client scope. Never commit secrets, private data, state or unapproved artifacts. Review licenses and platform prerequisites. See VALIDATION.md.\n',encoding='utf-8')
-        (stage/'profiles/README.md').write_text(f'# Selected technology profile: {pid}\n\nThis workspace contains only the selected profile, plus the shared Core. Read `{pid}/README.md`. Do not change cloud/platform by editing the selector; a migration requires approved design and testing.\n',encoding='utf-8')
-        (stage/'docs/planning/current-status.md').write_text(f'# Current project status\n\n{name}: candidate `{pid}`. {status} No project gate approved. Use `docs/project/status.md` as the current increment ledger. Next: G0 discovery.\n',encoding='utf-8')
-        (stage/'docs/planning/backlog.md').write_text('# Project backlog\n\nNo customer stories yet. Generate `docs/project/stories.yaml` and the narrative backlog from approved requirements and design at G3. Synthetic demo and accelerator maintenance tasks are not customer scope.\n',encoding='utf-8')
+            f'[selected profile](profiles/{pid}/README.md), CLAUDE.md. Copy only authorized originals to `docs/discovery/inputs/`. Begin G0, no automatic approval or deployment. '
+            'Use the shared canonical skills and only selected-profile skills. Create one independent workpack per increment with `python -m scripts.increment create --id INC-001-customers --title Customers`; use `docs/agentic/incremental-dev-guide.md`. Legacy root workpack is compatibility-only. DEV execution is operator-mediated during G2–G4; never wait for G6. Create Git baseline only after inspecting staged files. '
+            'Synthetic examples are not client scope. Never commit secrets, private data, state or unapproved artifacts. Review licenses and platform prerequisites. See VALIDATION.md.\n\nFor delivery modes, capability planning and the bounded local incremental/SCD example, read `docs/agentic/capability-driven-engineering.md`. Use `python -m scripts.delivery_mode` to inspect the review cadence. For independent local/runtime verification in a fresh synthetic project read `docs/agentic/enterprise-release-guide.md`.\n',encoding='utf-8',newline='\n')
+        (stage/'profiles/README.md').write_text(f'# Selected technology profile: {pid}\n\nThis workspace contains only the selected profile, plus the shared Core. Read `{pid}/README.md`. Do not change cloud/platform by editing the selector; a migration requires approved design and testing.\n',encoding='utf-8',newline='\n')
+        (stage/'docs/planning/current-status.md').write_text(f'# Current project status\n\n{name}: candidate `{pid}`. {status} No project gate approved. Use `python -m scripts.increment list` and the selected increment status. Next: create first increment and G0 discovery.\n',encoding='utf-8',newline='\n')
+        (stage/'docs/planning/backlog.md').write_text('# Project backlog\n\nNo customer stories yet. Generate `docs/project/increments/<INC-ID>/stories.yaml` and the narrative backlog from approved requirements and design at G3. Synthetic demo and accelerator maintenance tasks are not customer scope.\n',encoding='utf-8',newline='\n')
         registry.validate_workspace(stage,expected=selection['profile'])
         # Reserve the destination atomically; do not overwrite even an empty directory.
         try: dest.mkdir(exist_ok=False)
@@ -134,7 +146,7 @@ def _choose(prompt,options):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--name'); p.add_argument('--cloud',choices=['aws','azure']); p.add_argument('--platform',choices=['glue','native','fabric','databricks']); p.add_argument('--destination',type=Path); p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--delivery-mode',choices=['lightweight','standard','enterprise']); p.add_argument('--name'); p.add_argument('--cloud',choices=['aws','azure']); p.add_argument('--platform',choices=['glue','native','fabric','databricks']); p.add_argument('--destination',type=Path); p.add_argument('--dry-run',action='store_true')
     a=p.parse_args(argv)
     try:
         if not sys.stdin.isatty() and not all((a.name,a.cloud,a.platform,a.destination)):
@@ -143,13 +155,14 @@ def main(argv=None):
         if not a.cloud: a.cloud=_choose('Cloud: ',[('aws','Amazon Web Services'),('azure','Microsoft Azure / Fabric SaaS')])
         if not a.platform:
             a.platform=_choose('Data platform: ',[('glue','AWS Glue')] if a.cloud=='aws' else [('native','Azure Native (ADF + Synapse Spark)'),('fabric','Microsoft Fabric'),('databricks','Azure Databricks')])
+        if not a.delivery_mode: a.delivery_mode=_choose('Delivery mode: ',[('lightweight','Lightweight'),('standard','Standard'),('enterprise','Enterprise')]) if interactive else 'standard'
         if not a.name: a.name=input('Project name (lowercase slug): ').strip()
         if not a.destination: a.destination=Path(input('New project directory (must not exist): ').strip())
         if interactive and not a.dry_run:
-            print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=True),indent=2,ensure_ascii=False))
+            print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=True,delivery_mode=a.delivery_mode),indent=2,ensure_ascii=False))
             if input('Create this new project? [y/N]: ').strip().lower() not in ('y','yes','s','si','sí'):
                 print('Cancelled; no files changed.'); return 0
-        print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=a.dry_run),indent=2,ensure_ascii=False));return 0
+        print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=a.dry_run,delivery_mode=a.delivery_mode),indent=2,ensure_ascii=False));return 0
     except (registry.ProfileError,OSError,EOFError,KeyboardInterrupt) as exc:
         p.exit(2,f'Initialization blocked: {exc}\n')
 

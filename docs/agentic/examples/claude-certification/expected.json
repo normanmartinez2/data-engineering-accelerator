@@ -1,0 +1,8 @@
+{
+  "input_count": 9,
+  "silver_count": 3,
+  "quarantine_count": 6,
+  "silver_order_ids": ["O001", "O002", "O003"],
+  "rejects": {"duplicate": 1, "unknown_customer": 2, "invalid_amount": 1, "invalid_currency": 1, "invalid_timestamp": 1},
+  "gold": [{"country":"ES","order_count":2,"revenue_eur":"20.00"},{"country":"UY","order_count":1,"revenue_eur":"20.00"}]
+}

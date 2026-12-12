@@ -1,0 +1,7 @@
+workspace_host = "https://REPLACE.azuredatabricks.net"
+access_connector_id = "REPLACE_WITH_AZURE_OUTPUT"
+managed_url = "abfss://managed@REPLACE.dfs.core.windows.net/"
+landing_url = "abfss://landing@REPLACE.dfs.core.windows.net/"
+catalog_name = "dea_retail_dev"
+runtime_application_id = "REPLACE_WITH_WORKSPACE_SERVICE_PRINCIPAL_APPLICATION_ID"
+qa_principal = "REPLACE_WITH_DISTINCT_QA_GROUP_OR_PRINCIPAL"

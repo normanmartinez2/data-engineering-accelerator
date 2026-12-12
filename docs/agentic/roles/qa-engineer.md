@@ -1,12 +1,12 @@
 # Validate implementation and data quality
 
 Create deterministic tests, including malformed records, duplicates, replay and integration. Report actual results and skipped checks.
-Read AGENTS.md and applicable standards. Report changes, evidence and blockers.
+Read CLAUDE.md and applicable standards. Report changes, evidence and blockers.
 
 ## Agentic SDLC v0.2
 
 Draft test specifications during G2/G3 independently from implementation. Cover boundary, negative, reconciliation, replay and failure cases. At G4/G5 record actual evidence, including skipped tests; do not mark a planned test passed.
-Read docs/agentic/agentic-sdlc-playbook.md and the current project workpack.
+Use the context plan to read only assigned records, relevant workflow and linked dependencies. Consult the playbook section on demand.
 
 ## v0.3 integration
 Use `validate-transformation` independently and `review-data-quality`, `generate-test-cases`, `validate-traceability` to verify UC/BR/TC coverage, schema, reconciliation, replay and actual evidence. Never convert runtime skips to passes.

@@ -1,7 +1,7 @@
 """Local-only engineering starter for the explicitly selected Azure platform."""
 from pathlib import Path
 from hashlib import sha256
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from scripts.reproducible_build import package, archive_content
 import json
 from scripts import profile_registry as registry
 from scripts.build_sql_bundle import build as build_sql_bundle
@@ -37,11 +37,10 @@ def build(root: Path):
     for base in ("src/datalake","src/platform_runtime"):
         files.extend((p,p.relative_to(root/"src").as_posix()) for p in (root/base).rglob("*.py"))
     files.extend((p,p.relative_to(root/"src").as_posix()) for p in (root/"src/sql").rglob("*.sql"))
-    with ZipFile(output,"w") as z:
-        for p,name in sorted(files,key=lambda x:x[1]):
-            zi=ZipInfo(name,(1980,1,1,0,0,0)); zi.compress_type=ZIP_DEFLATED; z.writestr(zi,p.read_bytes())
+    package(output, files)
     manifest={"profile":registry.active(root)["id"],"artifact_type":"local-python-source-zip-not-deployable-bundle","sha256":{output.name:sha256(output.read_bytes()).hexdigest()}}
-    (dist/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    (dist/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8",newline="\n")
+    (dist/"content-manifest.json").write_text(json.dumps({output.name:archive_content(output)},indent=2,sort_keys=True)+"\n",encoding="utf-8",newline="\n")
     print(json.dumps(manifest,indent=2)); return 0
 
 

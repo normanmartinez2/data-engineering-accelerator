@@ -1,0 +1,6 @@
+# Template (not collected as a test). Replace every placeholder before use.
+def test_approved_mapping(spark):
+    # Use explicit input schema and synthetic fixture derived from BR/TC.
+    # Assert output schema, key grain and expected rows; test null/invalid,
+    # ties, replay and quarantine separately. Do not derive expected from code.
+    raise NotImplementedError("Populate independently approved expected values")

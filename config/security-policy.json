@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "shell_deny": [
+    {
+      "regex": "\\bterraform(?:\\.exe)?\\b[^\\n;&|]*\\b(?:apply|destroy|state|import|taint|untaint|force-unlock)\\b",
+      "reason": "Terraform mutation/state access"
+    },
+    {
+      "regex": "\\baws(?:\\.exe)?\\s+iam\\b",
+      "reason": "IAM CLI"
+    },
+    {
+      "regex": "\\baws(?:\\.exe)?\\s+s3\\s+rm\\b|\\baws(?:\\.exe)?\\s+s3api\\s+(?:delete|put-bucket-policy)",
+      "reason": "AWS storage mutation"
+    },
+    {
+      "regex": "\\baz(?:\\.exe)?\\s+(?:role|ad)\\b",
+      "reason": "Azure identity CLI"
+    },
+    {
+      "regex": "\\baz(?:\\.exe)?\\s+[^\\n;&|]*\\b(?:delete|purge|deployment\\s+[^\\n;&|]*create)\\b",
+      "reason": "Azure delete/deployment"
+    },
+    {
+      "regex": "\\bdatabricks(?:\\.exe)?\\s+(?:bundle\\s+(?:deploy|destroy|run)|(?:jobs|clusters|pipelines|workspace|grants)\\s+(?:create|delete|update|reset|run-now|start|stop|set-permissions|update-permissions))\\b",
+      "reason": "Databricks mutation or execution"
+    },
+    {
+      "regex": "\\bgit(?:\\.exe)?\\s+(?:push|clean|reset\\s+--hard|checkout\\s+--|restore\\s+--staged\\s+--worktree)\\b",
+      "reason": "Git remote/destructive operation"
+    },
+    {
+      "regex": "\\b(?:rm|remove-item)\\b[^\\n;&|]*(?:-[a-z]*r[a-z]*|-recurse|--recursive|--force)\\b|\\b(?:rmdir|rd)\\s+/s\\b",
+      "reason": "Recursive/destructive removal"
+    },
+    {
+      "regex": "\\b(?:del|erase)\\s+[^\\n;&|]*/[sq]\\b",
+      "reason": "Bulk file removal"
+    },
+    {
+      "regex": "\\b(?:curl|wget|invoke-webrequest|invoke-restmethod)\\b",
+      "reason": "Direct network CLI requires human review"
+    },
+    {
+      "regex": "(?:^|[\\n;&|]\\s*|(?:^|\\s)(?:sudo|command|call)\\s+)(?:[\\w./\\\\:-]+[/\\\\])?(?:aws|az|databricks|gcloud)(?:\\.exe)?\\b",
+      "reason": "Cloud CLI requires separate human execution"
+    },
+    {
+      "regex": "\\b(?:scripts\\.databricks_skills|scripts[/\\\\]databricks_skills\\.py)\\s+install\\b",
+      "reason": "Official skill import requires separate human execution"
+    },
+    {
+      "regex": "(?i)(?:^|[\\s\\x22\\x27/\\\\])(?:\\.env(?:\\.[\\w.-]+)?|[^\\s\\x22\\x27/\\\\]+\\.(?:pem|tfstate(?:\\.[\\w.-]+)?|tfplan))(?=$|[\\s\\x22\\x27;&|<>])",
+      "reason": "Potential secret or state access through shell"
+    },
+    {
+      "regex": "\\b(?:python(?:[0-9.]+)?|py|ruby|perl|node|php)(?:\\.exe)?\\b[^\\n;&|]*\\s(?:-c|-e|-r|--eval|--command)(?:\\s|=|$)|\\b(?:python(?:[0-9.]+)?|py|ruby|perl|node)(?:\\.exe)?\\b[^\\n]*<<|\\b(?:powershell|pwsh)(?:\\.exe)?\\b[^\\n;&|]*\\s-(?:encodedcommand|enc|command)\\b",
+      "reason": "Inline interpreter or heredoc requires independent human execution"
+    },
+    {
+      "regex": "\\b(?:scripts\\.dev_run|scripts[/\\\\]dev_run\\.py)\\s+(?:start|observe)\\b",
+      "reason": "DEV cloud execution requires isolated human operator"
+    },
+    {
+      "regex": "\\bDEA_DEV_ACCESS_TOKEN\\b",
+      "reason": "DEV credentials only in separate operator shell"
+    }
+  ],
+  "protected_paths": [
+    ".git/**",
+    ".claude/**",
+    ".terraform/**",
+    "docs/agentic/history/**",
+    "docs/project/gates.yaml",
+    "config/project-profile.yaml",
+    "config/security-policy.json",
+    "config/prod.yaml",
+    "infrastructure/environments/prod/**",
+    "infrastructure/modules/platform/**",
+    "scripts/agent_guard.py",
+    "scripts/security_policy.py",
+    "scripts/claude_preflight.py",
+    "CLAUDE.md",
+    "profiles/export-manifest.json",
+    "profiles/aws-glue/assets/infrastructure/environments/prod/**",
+    "profiles/aws-glue/assets/infrastructure/modules/platform/**",
+    "docs/agentic/examples/claude-certification/**",
+    "data/samples/claude-certification/**",
+    "scripts/certification_evidence.py",
+    "tests/unit/test_native_foundation.py",
+    "scripts/evidence/**",
+    "scripts/validate_execution.py",
+    "tests/unit/test_execution_evidence.py",
+    "data/samples/customers.csv",
+    "config/databricks-skills.lock.json",
+    "scripts/databricks_skills.py",
+    "scripts/external_skill_integrity.py",
+    "scripts/validate_databricks_reference.py",
+    "tests/unit/test_databricks_reference.py",
+    "docs/third-party/databricks-agent-skills/**",
+    "tests/unit/test_databricks_skills.py",
+    "config/delivery-mode.yaml",
+    "tests/unit/test_incremental.py",
+    "tests/unit/test_incremental_delta.py",
+    "data/samples/incremental/**",
+    "pipelines/examples/retail-incremental.yaml",
+    "scripts/validate_fabric_reference.py",
+    "tests/unit/test_fabric_reference.py",
+    "scripts/validate_synapse_reference.py",
+    "tests/unit/test_azure_native_reference.py",
+    "scripts/release_check.py",
+    "scripts/run_aws_reference.py",
+    "tests/unit/test_enterprise_release.py",
+    "tests/unit/test_aws_reference.py",
+    "docs/agentic/examples/enterprise-release/**",
+    ".github/workflows/**",
+    "scripts/runtime_preflight.py",
+    "tests/unit/test_rc2_hardening.py",
+    "docs/agentic/examples/mining-pilot/**",
+    "scripts/evidence_archive.py",
+    "scripts/supply_chain_check.py",
+    "docs/project/foundation/environments.yaml",
+    "docs/project/increments/*/increment.yaml",
+    "docs/project/increments/*/gates.yaml",
+    "docs/project/increments/*/validation-plan.yaml",
+    "docs/project/increments/*/dev-authorization.yaml",
+    "docs/project/increments/*/qa-reviews.yaml",
+    "docs/project/increments/*/uat-review.yaml",
+    "docs/project/increments/*/runs/**",
+    "docs/project/increments/*/qa/**",
+    "scripts/increment.py",
+    "scripts/dev_run.py",
+    "scripts/dev_adapters.py",
+    "tests/unit/test_rc3_increment.py",
+    "scripts/platforms/dev_adapter.py",
+    "profiles/*/assets/scripts/platforms/dev_adapter.py",
+    "tests/unit/test_dev_bronze_story.py",
+    "notebooks/platform/dev_customers_bronze_qa.py",
+    "profiles/azure-databricks/assets/notebooks/platform/dev_customers_bronze_qa.py",
+    "docs/project/increments/*/evidence.yaml"
+  ],
+  "permission_denies": [
+    "Bash(terraform apply *)",
+    "Bash(terraform destroy *)",
+    "Bash(terraform state *)",
+    "Bash(terraform import *)",
+    "Bash(terraform force-unlock *)",
+    "Bash(aws iam *)",
+    "Bash(aws s3 rm *)",
+    "Bash(aws s3api delete-*)",
+    "Bash(az role *)",
+    "Bash(az ad *)",
+    "Bash(databricks bundle deploy *)",
+    "Bash(databricks bundle destroy *)",
+    "Bash(databricks bundle run *)",
+    "Bash(git clean *)",
+    "Bash(git reset --hard *)",
+    "Bash(git push *)",
+    "Read(./.env)",
+    "Read(./.env.*)",
+    "Read(./**/*.tfstate)",
+    "Read(./**/*.pem)",
+    "Read(./**/.env)",
+    "Read(./**/.env.*)",
+    "Read(./**/*.tfplan)",
+    "Read(./**/*.tfstate.*)",
+    "Bash(python -c *)",
+    "Bash(python3 -c *)",
+    "Bash(python -m scripts.dev_run start *)",
+    "Bash(python -m scripts.dev_run observe *)"
+  ],
+  "mcp_allowed_read_tools": [],
+  "hook_tools": [
+    "Bash",
+    "PowerShell",
+    "Write",
+    "Edit",
+    "MultiEdit",
+    "NotebookEdit",
+    "Read",
+    "mcp__.*"
+  ]
+}

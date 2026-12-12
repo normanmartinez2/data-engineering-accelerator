@@ -1,6 +1,6 @@
 schema_version: 1
 profile: azure-fabric
-status: draft
+status: reference
 format: delta
 stages:
   bronze: []
@@ -13,10 +13,10 @@ stages:
 environments:
 - dev
 - uat
-- prod
 resource_ownership:
   platform: Fabric tenant/capacity/workspace administrators and approved automation
-  application: Fabric item definitions, Git integration and deployment pipelines
+  application: Reviewed Fabric REST item definitions; no automatic create/update or
+    execution
 runtime_parameters:
   source: null
   bronze: null

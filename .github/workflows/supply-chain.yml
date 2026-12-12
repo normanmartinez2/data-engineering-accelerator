@@ -1,0 +1,34 @@
+name: Supply chain checks (no deployment)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: python -m scripts.supply_chain_check
+      - name: Resolve runtime verification dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/deps"
+          "$RUNNER_TEMP/deps/bin/python" -m pip install -e '.[test,verification,spark,parquet,notebook,delta]'
+          "$RUNNER_TEMP/deps/bin/python" -m pip freeze --exclude-editable > "$RUNNER_TEMP/dependency-versions.txt"
+      - name: Vulnerability audit and CycloneDX SBOM
+        run: |
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/python" -m pip install 'pip-audit==2.9.0'
+          "$RUNNER_TEMP/audit/bin/pip-audit" -r "$RUNNER_TEMP/dependency-versions.txt" --no-deps --format cyclonedx-json --output "$RUNNER_TEMP/dependency-sbom.json" --strict
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: dependency-audit
+          path: |
+            ${{ runner.temp }}/dependency-versions.txt
+            ${{ runner.temp }}/dependency-sbom.json

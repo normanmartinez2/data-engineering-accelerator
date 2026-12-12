@@ -35,7 +35,6 @@ roles:
 - qa-engineer
 - security-reviewer
 shared_paths:
-- AGENTS.md
 - CLAUDE.md
 - docs/agentic/roles
 - docs/agentic/templates
@@ -62,5 +61,10 @@ shared_paths:
 - scripts/run_uc001.py
 - scripts/build_notebooks.py
 - scripts/execute_notebook.py
+- config/security-policy.json
+- scripts/security_policy.py
+- scripts/claude_preflight.py
+- scripts/capabilities.py
+- .claude/settings.json
 stage_workflows: docs/agentic/workflows
 release_template: docs/agentic/templates/release-readiness.md

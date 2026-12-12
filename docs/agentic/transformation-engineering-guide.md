@@ -23,7 +23,7 @@ En G0 registra originales autorizados y gaps. Tras aprobación humana de G0, en 
 
 ```powershell
 python -m scripts.init_agentic --project docs/project
-python -m scripts.validate_agentic --project docs/project --gate G1
+python -m scripts.increment check --id <INC-ID> --gate G1
 python -m scripts.validate_agentic --project docs/agentic/examples/synthetic-uc001
 ```
 
@@ -122,21 +122,24 @@ python -m scripts.profile run build
 python -m scripts.build_sql_bundle --check
 ```
 
-AWS genera los tres artefactos originales; Azure starters generan un ZIP de fuentes con hashes, no un bundle deployable. CI ejecuta pruebas comunes, perfil, UC-001, notebook y build; en AWS añade Terraform sin backend. En Azure Native completa AzureRM/ADF/Synapse; Fabric define Lakehouse/Environment, items y deployment pipelines; Databricks define Terraform/UC y Bundles. No hay despliegue de starters ni certificación remota. Define artefactos de aplicación, infraestructura y promoción según perfil, revisa plan exacto y autorización humana; no cambies reglas de negocio al cambiar runtime.
+AWS genera los tres artefactos originales; Azure Native y Fabric generan ZIP de fuentes y notebooks, Databricks wheel y Bundle. Los ZIP de fuentes no son artefactos de despliegue autónomos. CI ejecuta pruebas comunes, perfil, UC-001, notebook y build; en AWS añade Terraform sin backend. En Azure Native valida AzureRM/ADF/Synapse y prepara solicitudes REST; Fabric valida Lakehouse, notebooks y pipeline; Databricks valida Terraform/UC y Bundles. No hay despliegue de starters ni certificación remota. Define artefactos de aplicación, infraestructura y promoción según perfil, revisa plan exacto y autorización humana; no cambies reglas de negocio al cambiar runtime.
 
-## 11. Invocaciones para ambos asistentes
+## 11. Invocaciones para Claude Code
 
-| Actividad | Codex | Claude Code | Resultado |
-|---|---|---|---|
-| G1 use case | `$create-use-case` | `/create-use-case` | UC draft, links, criterios |
-| G2 profiling | `$data-profiling` | `/data-profiling` | métricas y gaps |
-| G2 notebook | `$create-exploration-notebook` | `/create-exploration-notebook` | notebook opcional |
-| G4 PySpark | `$create-pyspark-transformation` | `/create-pyspark-transformation` | funciones y pruebas |
-| G4 SQL | `$create-sql-transformation` | `/create-sql-transformation` | SQL, bundle y tests |
-| G4/G5 QA | `$validate-transformation` | `/validate-transformation` | evidencia real |
-| G4/G5 rendimiento | `$optimize-spark-job` | `/optimize-spark-job` | recomendaciones/medición |
+| Actividad | Claude Code | Resultado |
+|---|---|---|
+| G1 use case | `/create-use-case` | UC draft, links, criterios |
+| G2 profiling | `/data-profiling` | métricas y gaps |
+| G2 notebook | `/create-exploration-notebook` | notebook opcional |
+| G4 PySpark | `/create-pyspark-transformation` | funciones y pruebas |
+| G4 SQL | `/create-sql-transformation` | SQL, bundle y tests |
+| G4/G5 QA | `/validate-transformation` | evidencia real |
+| G4/G5 rendimiento | `/optimize-spark-job` | recomendaciones/medición |
 
-Abre la raíz, inicia sesión nueva y comprueba la detección de skills. Si no se reconoce una, pide lectura explícita del SKILL.md canónico. La configuración de ambas herramientas no ha sido probada en sus runtimes. Usa `AGENTS.md`/`CLAUDE.md` como contexto y conserva cada gate humano. La documentación y código de esta versión están juntos en un solo repositorio.
+Abre la raíz, inicia sesión nueva y comprueba la detección de skills. Si no se reconoce una, pide lectura explícita del SKILL.md canónico. La configuración de ambas herramientas no ha sido probada en sus runtimes. Usa `CLAUDE.md`/`CLAUDE.md` como contexto y conserva cada gate humano. La documentación y código de esta versión están juntos en un solo repositorio.
 
 ## Selección tecnológica v0.5
-Inicializa un proyecto con cloud y plataforma explícitos antes de ejecutar acciones de perfil. El profiling y las transformaciones comunes no dependen de la plataforma. En G4 consulta las candidatas con `python -m scripts.profile skills --gate G4`; usa únicamente el adaptador seleccionado. AWS dispone del ejemplo Glue; Azure Native, Fabric y Databricks disponen de plantillas de integración y plan draft. `profile run build` no produce un bundle deployable para los starters. Completa la implementación, artefactos de runtime y validación real en historias aprobadas.
+Inicializa un proyecto con cloud y plataforma explícitos antes de ejecutar acciones de perfil. El profiling y las transformaciones comunes no dependen de la plataforma. En G4 consulta las candidatas con `python -m scripts.profile skills --gate G4`; usa únicamente el adaptador seleccionado. AWS dispone del ejemplo Glue; Azure Native incluye Terraform, Delta notebooks y pipeline ADF de referencia; Fabric incluye notebooks Delta y pipeline de referencia. Databricks incluye código de referencia Delta, IaC y Bundle. `profile run build` genera paquetes locales, no autoriza el despliegue. Completa la implementación, artefactos de runtime y validación real en historias aprobadas.
+
+
+Fabric v0.8: OneLake Delta, notebooks Spark y Data Factory, solicitudes REST offline DEV/UAT. Consultar el README del perfil y la guía Fabric en el proyecto seleccionado. Sin certificación cloud.

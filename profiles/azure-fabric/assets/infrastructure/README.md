@@ -1,7 +1,2 @@
-# Microsoft Fabric infrastructure boundary
-
-No Terraform resources or workspace definitions have been provisioned/generated for this starter.
-
-Platform owner: Fabric tenant/capacity/workspace administrators and approved automation. Application owner: Fabric item definitions, Git integration and deployment pipelines.
-
-Before implementation approve identity, network, storage/capacity, region, account/tenant, encryption, logs, access and separate DEV/UAT/PROD environments. Record ADR, ownership and test evidence. Validate real vendor definitions and resource plan with authorized tooling; never deploy by default.
+# Fabric infrastructure boundary
+Tenant settings, capacity, DEV/UAT workspaces, identities, access, networking and runtime must be approved and provisioned externally. This profile renders Lakehouse/Notebook/DataPipeline create payloads; it does not provision Azure resources, capacity or workspace, and never deploys to PROD. Use dedicated empty reference Lakehouses. No Terraform equivalence is assumed.

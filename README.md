@@ -1,17 +1,19 @@
-# Data Engineering Accelerator
+# Enterprise Agentic Data Engineering Accelerator v1.0.0-rc3
 
-**Cloud-neutral factory · Codex + Claude Code · Spec-Driven Agentic SDLC**
+**Release candidate — no cloud or native Claude Code certification yet.** See [enterprise release verification](docs/agentic/enterprise-release-guide.md).
+
+**Cloud-neutral factory · Claude Code · Spec-Driven Agentic SDLC**
 
 One reusable product, one self-contained repository per customer project. No default cloud. Select cloud and platform when initializing. No parallel version directories, incremental packages or automatic deployments. The same Core, workpack, 25 common skills, eight roles and G0–G6 gates apply to all profiles.
 
 | Cloud | Platform | Profile | Availability |
 |---|---|---|---|
 | AWS | Glue | aws-glue | Original reference IaC/runtime, not cloud-certified |
-| Azure | Native (ADF + Synapse Spark) | azure-native | Engineering starter |
-| Azure/Microsoft | Fabric | azure-fabric | Engineering starter |
-| Azure | Databricks | azure-databricks | Engineering starter |
+| Azure | Native (ADF + Synapse Spark) | azure-native | Reference ADLS / ADF / Synapse / Terraform; runtime unverified |
+| Azure/Microsoft | Fabric | azure-fabric | Reference implementation (runtime unverified) |
+| Azure | Databricks | azure-databricks | Reference IaC, Delta workload and Bundle; runtime validation pending |
 
-Azure starters include profile skills, source templates, draft plans, local validation/build and common synthetic tests. They do **not** provision infrastructure or supply validated deployment definitions. External Databricks skills are candidate-only. No platform is production-certified.
+All four profiles now supply reference implementations. Azure Native provides AzureRM infrastructure, Synapse Spark Delta notebooks, an ADF pipeline and offline REST request rendering. It does not deploy resources; provider and cloud execution validation remain pending. Databricks includes a commit-pinned, human-reviewed skill importer; official skills are not bundled or installed by initialization. No platform is production-certified.
 
 ## 1. Initialize a new project from the factory (PowerShell)
 ```powershell
@@ -37,16 +39,48 @@ code .
 python -m scripts.profile show
 python -m scripts.profile validate
 python -m scripts.profile skills --gate G0
-python -m scripts.validate_agentic --project docs/project
+python -m scripts.increment create --id INC-001-customers --title "Customer Analytics"
+python -m scripts.context_plan --increment INC-001-customers --gate G0
 python -m pytest -ra
 ```
-Python 3.11, Java 17 and local PySpark 3.5.4 for synthetic example; validate target runtime independently. Setup downloads packages only. Both assistants must be separately installed and authenticated. For build/profile demo: `python -m scripts.profile run validate-metadata`, `python -m scripts.profile run build`, `python -m scripts.profile run run-local`. These commands are local only. `REQUIRE_SPARK=1` for mandatory tests. AWS deployment prerequisites are specific to its profile; no active deploy workflow for Azure starters. Do not deploy without explicit human authorization.
+Python 3.11, Java 17 and local PySpark 3.5.4 for synthetic example; validate target runtime independently. Setup downloads packages only. Claude Code must be installed and authenticated. For build/profile demo: `python -m scripts.profile run validate-metadata`, `python -m scripts.profile run build`, `python -m scripts.profile run run-local`. These commands are local only. `REQUIRE_SPARK=1` for mandatory tests. AWS deployment prerequisites are specific to its profile; no active deploy workflow for Microsoft profiles. Do not deploy without explicit human authorization.
 
 ## 3. Deliver a project
-Start with [End-to-End Delivery Guide](docs/agentic/end-to-end-delivery-guide-v0.5.md) (English, both assistants, all four profiles), [Technology Profile Guide](docs/agentic/technology-profile-guide.md), [Transformation Engineering Guide](docs/agentic/transformation-engineering-guide.md), `AGENTS.md`/`CLAUDE.md` and selected `profiles/<id>/README.md`. Copy authorized originals to `docs/discovery/inputs/`, begin G0 from `docs/agentic/prompts/start-discovery.md`, and stop for human review. Do not confuse the synthetic UC-001 with customer scope. Workpack and raw inputs are private by default; review Git files and create baseline only after approval. No gate self-approval. Core contracts, tests, code and decisions are shared by both assistants.
+Start with [End-to-End Delivery Guide](docs/agentic/end-to-end-delivery-guide.md) (Spanish, Claude Code, all four profiles), [Technology Profile Guide](docs/agentic/technology-profile-guide.md), [Transformation Engineering Guide](docs/agentic/transformation-engineering-guide.md), `CLAUDE.md` and selected `profiles/<id>/README.md`. Copy authorized originals to `docs/discovery/inputs/`, begin G0 from `docs/agentic/prompts/start-discovery.md`, and stop for human review. Do not confuse the synthetic UC-001 with customer scope. Workpack and raw inputs are private by default; review Git files and create baseline only after approval. No gate self-approval. Core contracts, tests, code and decisions are available to Claude Code.
 
 ## 4. Repository architecture
-Factory: `.agents/skills/` (common), `.claude/`, `.codex/`, `docs/`, `src/datalake/`, `src/sql/`, `notebooks/`, `scripts/`, `profiles/<id>/assets/`. Profile selection uses a strict local registry. Project: same shared paths plus only selected platform infrastructure/runtime/skills, metadata and workflow templates; `config/project-profile.yaml` is the selected candidate, `PROJECT.md` records context. All actual resource ownership, networking, data format, governance and runtime choices are confirmed in G2.
+Factory: `.claude/skills/` (common), `.claude/`, `docs/`, `src/datalake/`, `src/sql/`, `notebooks/`, `scripts/`, `profiles/<id>/assets/`. Profile selection uses a strict local registry. Project: same shared paths plus only selected platform infrastructure/runtime/skills, metadata and workflow templates; `config/project-profile.yaml` is the selected candidate, `PROJECT.md` records context. All actual resource ownership, networking, data format, governance and runtime choices are confirmed in G2.
 
 ## 5. Governance and limits
-Git and SemVer manage version history; preserve original docs and evidence. No deletion, overwrites, cloud writes, compute creation, external skill installation or pushes without approval. Local tests do not demonstrate cloud readiness. Review licenses before commercial use. See `CHANGELOG.md`, `VALIDATION.md` and profile-specific limitations. No autonomous orchestration, broad multi-pipeline generator, cloud provisioning of Azure starters or production certification in this version.
+Git and SemVer manage version history; preserve original docs and evidence. No deletion, overwrites, cloud writes, compute creation, external skill installation or pushes without approval. Local tests do not demonstrate cloud readiness. Review licenses before commercial use. See `CHANGELOG.md`, `VALIDATION.md` and profile-specific limitations. No autonomous agent orchestration, automatic cloud DAG generation, automated cloud provisioning or production certification in this version.
+
+## v0.5.3 execution and evidence
+
+Use `python -m scripts.context_plan --increment INC-001-customers --gate G0` in a generated project; select only task-specific skills and role. See `docs/standards/context-loading.md` and `docs/standards/agent-guardrails.md`. One active guide; history is audit-only. Builds now use canonical UTF-8 LF and stored ZIP entries, with a binary manifest and content manifest. Older compressed ZIP hashes are deliberately not the new binary baseline. No cloud certification is implied by local build.
+
+## Native session preflight and capability design
+
+From the selected project after activating Python 3.11, run `python -m scripts.security_policy`, `python -m scripts.claude_preflight`, then `claude` (or `python -m scripts.claude_preflight --launch` for native executable). MCP is denied by default. For G2 see `docs/standards/capabilities.md`. Native engineering certification including a new customer/orders join exercise and context measurement protocol: `docs/agentic/assistant-runtime-validation.md`. No native assistant certification is claimed.
+
+### Physical execution evidence (v0.5.3)
+
+The synthetic Customer Order Analytics lab now has an independent QA-only Parquet verifier. Complete the candidate with Claude under G0–G4, review and commit it, then use the human-run `python -m scripts.validate_execution run --destination <new-external-path>` and `verify --run-dir <path>` in the generated AWS project. It checks actual schemas/records, quarantine, reconciliation, decimal revenue, replay and execution-receipt integrity. Summary-only checking is diagnostic (`check-summary`). See [runbook](docs/agentic/assistant-runtime-validation.md) section D. Candidate implementation, strict Spark, actual Parquet validation, Terraform and native Claude certification must be executed in the supported environment; no automatic approval or cloud deployment.
+
+## v0.6 — Azure Databricks reference
+
+Initialize `--cloud azure --platform databricks`. Read [selected profile runbook](profiles/azure-databricks/README.md) for wheel build, local Delta replay, separate AzureRM/Unity Catalog Terraform roots, Lakeflow Jobs Bundle, independent QA and reviewed official skills. DEV/UAT only; no cloud provisioning, runtime certification or native Claude execution claimed. Existing AWS certification lab remains separate.
+
+## v0.7 — Capability-driven incremental engineering
+
+Choose `--delivery-mode lightweight|standard|enterprise` at initialization (explicit CLI defaults to standard; wizard asks). Review `python -m scripts.delivery_mode` and run the unchanged gate checks; enterprise requires additional narratives. Lightweight groups review sessions, never skips approvals.
+
+The bounded local metadata engine executes four dependent pipelines with SQLite transactions and ordered microbatches. Plan `python -m scripts.pipeline_plan --manifest pipelines/examples/retail-incremental.yaml --profile azure-databricks --target delta --require-reference`. In a generated project run `python -m scripts.run_incremental --manifest pipelines/examples/retail-incremental.yaml --batch data/samples/incremental/batch-1.json --state data/local/retail.sqlite`, then batches 2 and 3. Read actual state with `python -m scripts.inspect_incremental --state data/local/retail.sqlite --include-rows` (synthetic only). See [guide](docs/agentic/capability-driven-engineering.md). Delta MERGE lab is Databricks-only and requires real Delta runtime; no new cloud Job or production incremental delivery is claimed.
+
+## Fabric v0.8 reference
+Select `azure/fabric` for a dedicated OneLake Lakehouse snapshot reference with three notebooks, Data Factory pipeline request rendering, Delta local lab and independent QA. Runtime/cloud not certified; no automatic deployment. See selected profile README.
+
+## RC3 local verification
+Install `python -m pip install -e '.[verification]'` in an isolated environment, then `python -m scripts.release_check matrix --tier local --destination <new-directory>` and `python -m scripts.release_check audit --destination <that-directory>`. For a byte-preserving proof package use `python -m scripts.evidence_archive --source <that-directory> --output <new-zip>`. Factory tooling metadata allows Python 3.11–3.13; Python 3.11/Java 17 is still required for physical processing. See the [release guide](docs/agentic/enterprise-release-guide.md) for precise limitations and the non-Retail probe. No cloud deployment or enterprise approval.
+
+## Start incremental development
+[Practical guide](docs/agentic/end-to-end-delivery-guide.md) · [DEV operator contract](docs/agentic/incremental-dev-guide.md). DEV tests happen inside G4, with independent increment approvals, scoped authorizations and QA. Existing workloads are published by a human operator; the broker does not deploy.

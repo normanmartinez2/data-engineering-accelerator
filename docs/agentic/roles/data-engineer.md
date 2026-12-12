@@ -1,12 +1,12 @@
 # Implement portable data transformations and runtime integration
 
-Read dataset contracts and scoped AGENTS.md. Implement deterministic, testable transformations and quality handling. Do not modify identity or permissions.
-Read AGENTS.md and applicable standards. Report changes, evidence and blockers.
+Read dataset contracts and scoped CLAUDE.md. Implement deterministic, testable transformations and quality handling. Do not modify identity or permissions.
+Read CLAUDE.md and applicable standards. Report changes, evidence and blockers.
 
 ## Agentic SDLC v0.2
 
 During G2 draft source-to-target mapping and dataset specifications; after G3 implement only approved ready stories. Use rule IDs and test IDs in evidence. Never copy demo assumptions to the project.
-Read docs/agentic/agentic-sdlc-playbook.md and the current project workpack.
+Use the context plan to read only assigned records, relevant workflow and linked dependencies. Consult the playbook section on demand.
 
 ## v0.3 integration
 Use `data-profiling`, `create-exploration-notebook` when justified during design; G4 uses `create-pyspark-transformation` / `create-sql-transformation` for logic, then the selected profile runtime integration skill. Invoke `optimize-spark-job` only for authorized evidence-based improvements.

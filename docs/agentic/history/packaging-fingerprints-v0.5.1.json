@@ -1,0 +1,24 @@
+{
+  "aws-glue": {
+    "content-manifest.json": "34764e36f98e3557af12077c22c14c568894977be89ad3ec4f802f8233320b18",
+    "customers_job.py": "11a8daa753b3adb9eb62ee2cf9517bf7a8b3a627ce99841c1a207e9baddd6a1c",
+    "datalake.zip": "5588726a629f99d6ecd30aeb52f569abb240d4994d7b8d3f5bd722f8623f3771",
+    "file_validator.zip": "77381bede51185097a435f8993907108f49d4155b8cf1701ddb4e603337f88e4",
+    "manifest.json": "03763e27f73b990adb7a46cb784fc127d18d953a8107b692ae6e031debaa0568"
+  },
+  "azure-databricks": {
+    "application.zip": "bddc8c578088dbdb4d246f725df483421eec67a1e64bd1b608b8c00cb6cbb881",
+    "content-manifest.json": "694cedf475ca39591a454f9ef6989f5d943985003c5d9409699527f05fa4b3ae",
+    "manifest.json": "19ac3f2bd6bf65a981c863932bbc0832269659f1ed8cace8ab5dda7ff7615652"
+  },
+  "azure-fabric": {
+    "application.zip": "5a4eb6e4f686b67c519bad22c6d071e37f7f9edf805207580a0ce0e427c4fac3",
+    "content-manifest.json": "0e79c8e30b5972a05a723abca7b887b4239122ee70abab06675c0b41cc30ca1f",
+    "manifest.json": "9bf2c9d1c1237b21f9036adfe7651ec31af2334da99548e0bc56c0e1775d1bdf"
+  },
+  "azure-native": {
+    "application.zip": "ed17805b70036ee19931d5b3d40a66f92b4d2e27abf7c0d4c9521e84c925c7fd",
+    "content-manifest.json": "fdcf6a6ae1b5949ccffe3bd90cf7f1290968467b262330e85a07e70f7262c94f",
+    "manifest.json": "cd0812dc058015ce25fcc3eb8ab4c215717b5a4b445b714c8f9e44d68a8d0299"
+  }
+}

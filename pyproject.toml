@@ -3,11 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "data-engineering-accelerator"
-version = "0.5.0"
-requires-python = ">=3.11,<3.12"
+version = "1.0.0rc3"
+requires-python = ">=3.11,<3.14"
 dependencies = ["PyYAML>=6,<7"]
 [project.optional-dependencies]
 test = ["pytest>=8,<9", "ruff>=0.9,<1"]
+aws-test = ["boto3>=1.35,<2"]
+verification = ["pytest>=8,<9", "boto3>=1.35,<2", "nbformat>=5,<6"]
+delta = ["delta-spark==3.2.1"]
 spark = ["pyspark==3.5.4"]
 notebook = ["ipykernel>=6,<8", "nbformat>=5,<6", "nbclient>=0.10,<1"]
 parquet = ["pyarrow>=16,<22"]

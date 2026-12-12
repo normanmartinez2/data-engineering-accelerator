@@ -1,0 +1,17 @@
+{
+  "task_id": "customer-order-analytics",
+  "model": null,
+  "settings_id": null,
+  "input_sha256": null,
+  "metric_source": null,
+  "evidence_ref": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cache_read_input_tokens": null,
+  "cache_creation_input_tokens": null,
+  "elapsed_seconds": null,
+  "human_interventions": null,
+  "rework_count": null,
+  "acceptance_tests_passed": null,
+  "acceptance_tests_total": null
+}

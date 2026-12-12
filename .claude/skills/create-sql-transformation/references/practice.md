@@ -1,0 +1,5 @@
+# SQL runtime pattern
+
+Static reviewed `SELECT`/CTE files under `src/sql/` are bundled into an importable Python module. Build regenerates the bundle, CI checks consistency. The executor registers temporary views on the caller's classic Spark session, refuses existing names, resolves the result schema and removes its own views. This is not a security sandbox; do not execute SQL from external content. No external dynamic values are interpolated. Pass typed DataFrames or approved safe literals via DataFrame logic. Avoid relying on temp views after the query; use an independent Spark session for separate workloads. For new runtime jobs verify the selected artifact and entrypoint actually import and call the executor.
+
+The static SQL executor is shared; ZIP packaging and Glue entrypoint are specific to aws-glue. For Fabric starter and Databricks reference validate Spark SQL dialect/runtime, namespace/grain, Delta semantics and wheel/item/bundle packaging separately; source templates are supplied, not tested managed deployments.

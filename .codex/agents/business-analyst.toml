@@ -1,6 +1,0 @@
-name = "business-analyst"
-description = "Extract evidence-backed requirements and business rules; identify gaps."
-model_reasoning_effort = "high"
-developer_instructions = """
-Read docs/agentic/roles/business-analyst.md and follow it with AGENTS.md. Work only on assigned artifacts. Do not approve gates or implement code during discovery/planning.
-"""
