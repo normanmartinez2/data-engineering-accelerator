@@ -1,3 +1,5 @@
+> RC4: use the neutral inception flow first if platform or cases are unknown. Profile activation creates the reviewed roadmap workpacks as drafts; select one with `scripts.increment list`. This RC3 DEV contract remains applicable.
+
 # RC3 — DEV execution and incremental workpack contract
 
 ## Boundaries

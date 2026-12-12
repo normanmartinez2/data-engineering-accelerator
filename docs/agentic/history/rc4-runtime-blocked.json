@@ -1,0 +1,27 @@
+{
+  "assistant_execution_verified": false,
+  "cloud_certified": false,
+  "enterprise_release_authorized": false,
+  "error": "Release report does not represent a completed tier",
+  "local_parity_passed": false,
+  "profiles": {
+    "aws-glue": {
+      "error": "Dependency preflight (aws-glue/runtime): missing pyspark, pyarrow. Install .[verification] for local; .[test,verification,spark,parquet,notebook] plus .[delta] for Azure/factory in Python 3.11 for runtime.",
+      "status": "failed"
+    },
+    "azure-databricks": {
+      "error": "Dependency preflight (azure-databricks/runtime): missing pyspark, pyarrow, delta-spark. Install .[verification] for local; .[test,verification,spark,parquet,notebook] plus .[delta] for Azure/factory in Python 3.11 for runtime.",
+      "status": "failed"
+    },
+    "azure-fabric": {
+      "error": "Dependency preflight (azure-fabric/runtime): missing pyspark, pyarrow, delta-spark. Install .[verification] for local; .[test,verification,spark,parquet,notebook] plus .[delta] for Azure/factory in Python 3.11 for runtime.",
+      "status": "failed"
+    },
+    "azure-native": {
+      "error": "Dependency preflight (azure-native/runtime): missing pyspark, pyarrow, delta-spark. Install .[verification] for local; .[test,verification,spark,parquet,notebook] plus .[delta] for Azure/factory in Python 3.11 for runtime.",
+      "status": "failed"
+    }
+  },
+  "tier": "runtime",
+  "version": "1.0.0-rc4"
+}

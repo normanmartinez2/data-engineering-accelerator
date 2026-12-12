@@ -1,3 +1,11 @@
+## 1.0.0-rc4 — Project Inception & Discovery-Driven Engineering
+
+- Neutral discovery workspace with no platform, no implementation assets and zero increment workpacks; direct RC3 initialization retained.
+- Structured global discovery, use-case prioritization, technology assessment and dependency-checked increment roadmap; assessment-only supported.
+- Human-reviewed byte-bound snapshot and offline, non-destructive profile activation into a new destination; only selected profile and reviewed discovery transferred. Draft increments carry global use-case links, no gate approvals or deployment.
+- Context planning without increment, updated Claude instructions, guardrails and practical guide.
+- Migration/evolution are discovery classifications, not automated migration. No real cloud or native Claude certification.
+
 ## 1.0.0-rc3 — Incremental Cloud-Native Development & Continuous Validation
 
 - Independent increment workpacks, story-level validation, shared foundation and environment catalog.

@@ -33,3 +33,7 @@ CLAUDE.local.md
 # v0.3 local notebook execution and generated evidence
 .ipynb_checkpoints/
 /notebooks/local/
+
+# RC4 private client notes and assessments
+/docs/discovery/meetings/
+/docs/discovery/assessments/

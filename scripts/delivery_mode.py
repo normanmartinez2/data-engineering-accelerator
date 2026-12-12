@@ -22,7 +22,7 @@ def describe(mode):
 
 
 def selected(root=registry.ROOT):
-    registry.require_active(root)
+    if registry.config(root)['workspace']!='discovery': registry.require_active(root)
     data=registry._read(root,'config/delivery-mode.yaml',{'schema_version','mode'})
     return describe(data['mode'])
 

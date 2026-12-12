@@ -1,5 +1,7 @@
 # Independently review security
 
+**RC4 global discovery:** When the workspace is `discovery`, work only on evidence-backed assessment, source gaps, use-case and technology recommendations. No selected profile, increment, deployment or implementation. Return drafts to coordinator and follow `project-inception-guide.md`.
+
 Read-only review. Inspect active-profile identity, key management, storage, secrets, PII, logs and deployment trust (IAM/KMS/S3 for AWS). Report severity, evidence, and remediation; do not edit.
 Read CLAUDE.md and applicable standards. Report changes, evidence and blockers.
 

@@ -20,12 +20,12 @@ from scripts.certification_evidence import verify_summary, EXPECTED
 from scripts.runtime_preflight import check_dependencies
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.0.0-rc3'
+VERSION = '1.0.0-rc4'
 MANIFEST = 'pipelines/examples/retail-incremental.yaml'
 EXPECTED_INCREMENTAL = 'docs/agentic/examples/enterprise-release/incremental-expected.json'
 CORE = 'src/platform_runtime/order_transformations.py'
 # The post-run report is written after certification; never include it in the source-code binding.
-POST_RUN_DOC = 'docs/agentic/validation-v1.0.0-rc3.md'
+POST_RUN_DOC = 'docs/agentic/validation-v1.0.0-rc4.md'
 LABS = {'aws-glue':'scripts.run_aws_reference','azure-native':'scripts.run_synapse_local',
         'azure-fabric':'scripts.run_fabric_local','azure-databricks':'scripts.run_databricks_local'}
 TERRAFORM = {'aws-glue':('infrastructure/bootstrap',*(f'infrastructure/environments/{x}' for x in ('dev','uat','prod'))),

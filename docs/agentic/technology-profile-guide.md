@@ -1,3 +1,5 @@
+> RC4: if the platform or use cases are unknown, start with `scripts.init_project --discovery`, assess and review a global snapshot, then activate a supported profile into a new implementation repository. See `project-inception-guide.md`. The direct selected-profile workflow below remains for known platform/scope.
+
 # Selección e inicialización de perfiles — v1.0.0-rc1
 
 ## Modelo operativo

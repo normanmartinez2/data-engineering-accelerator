@@ -92,6 +92,10 @@ def config(root=ROOT):
     if data['workspace']=='factory':
         if any(data[k] is not None for k in ('project','cloud','platform','profile')):
             raise ProfileError('Factory must have no active project or default cloud')
+    elif data['workspace']=='discovery':
+        project_name(data['project'])
+        if any(data[k] is not None for k in ('cloud','platform','profile')):
+            raise ProfileError('Discovery must remain technology neutral')
     elif data['workspace']=='project':
         project_name(data['project'])
         if data['profile']!=resolve_selection(data['cloud'],data['platform']):
@@ -185,9 +189,10 @@ def external_candidates(root,profile_id='azure-databricks'):
     return data
 
 
-def validate_core(root=ROOT):
+def validate_core(root=ROOT, *, discovery=False):
     shared=core(root)
     for rel in shared['shared_paths']+[shared['stage_workflows'],shared['release_template']]:
+        if discovery and (rel.startswith(('src/','notebooks')) or rel.startswith('scripts/') and rel not in ('scripts/security_policy.py','scripts/claude_preflight.py')): continue
         if not _path(root,rel).exists(): raise ProfileError(f'Missing required asset: {rel}')
     for skill in shared['skills']: _skill(root,skill)
     for role in shared['roles']:
@@ -198,9 +203,16 @@ def validate_core(root=ROOT):
 
 
 def validate_workspace(root=ROOT,expected=None):
-    root=Path(root).resolve(); selection=config(root); shared=validate_core(root)
+    root=Path(root).resolve(); selection=config(root); shared=validate_core(root,discovery=selection['workspace']=='discovery')
     from scripts.capabilities import describe as describe_capabilities
     for pid in available_ids(root): describe_capabilities(root,pid)
+    if selection['workspace']=='discovery':
+        if expected is not None or available_ids(root): raise ProfileError('Discovery cannot contain an active platform')
+        if any((root/p).exists() for p in ('src','notebooks','infrastructure','pipelines','platform','resources','databricks.yml','scripts/dev_run.py')): raise ProfileError('Unexpected implementation asset in discovery')
+        if {p.parent.name for p in (root/'.claude/skills').glob('*/SKILL.md')}!=set(shared['skills']): raise ProfileError('Discovery skill set mismatch')
+        for p in ('docs/project/foundation/inception.yaml','docs/project/foundation/inception-review.yaml','docs/project/foundation/platform-candidates.yaml','scripts/inception.py'):
+            if not _path(root,p).is_file(): raise ProfileError(f'Missing discovery asset: {p}')
+        return {'id':None,'status':'discovery','cloud':None}
     if selection['workspace']=='factory':
         if expected is not None: raise ProfileError('No active profile in factory')
         if set(available_ids(root))!=set(PROFILE_IDS): raise ProfileError('Factory missing profiles')

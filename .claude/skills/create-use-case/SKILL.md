@@ -4,6 +4,8 @@ description: Convert scoped requirements into traceable Data Engineering use cas
 ---
 # create-use-case
 
+**RC4 global discovery:** In `workspace: discovery`, propose prioritized UC records in `docs/project/foundation/inception.yaml` using source references and objectives. No approved FR/BR or G0 required for a global candidate. Do not create a workpack. After activation refine the same UC IDs in the selected increment; use the steps below.
+
 **Role / stage:**
 - Responsible: `business-analyst`.
 - Supporting/review: data-architect, data-engineer, delivery-planner, qa-engineer.

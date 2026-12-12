@@ -1,12 +1,12 @@
-# Guía práctica de desarrollo — v1.0-RC3
+# Guía práctica de desarrollo — v1.0-RC4
 
 ## De cero a un proyecto Data Engineering con Claude Code y pruebas continuas en DEV
 
-Esta guía reemplaza el recorrido operativo de RC2. Está pensada para seguirla mientras trabajas, no para memorizar el framework. El manual anterior se conserva en `docs/agentic/history/` dentro de la factory; las referencias técnicas y guías de plataforma siguen disponibles. **No necesitas terminar la solución para usar DEV.** Trabajaremos por historias y por casos de uso. La RC3 incluye controles y adaptadores de ejecución; la certificación de los servicios cloud todavía requiere un ambiente real autorizado.
+Esta guía incorpora Project Inception y Global Discovery antes de la implementación. Está pensada para seguirla mientras trabajas, no para memorizar el framework. El manual anterior se conserva en `docs/agentic/history/` dentro de la factory; las referencias técnicas y guías de plataforma siguen disponibles. **No necesitas terminar la solución para usar DEV.** Trabajaremos por historias y por casos de uso. La RC4 conserva los controles RC3 y adaptadores de ejecución; la certificación de los servicios cloud todavía requiere un ambiente real autorizado.
 
 ## 1. Qué hace cada parte
 
-- Factory: plantilla que genera un repositorio nuevo con el perfil seleccionado.
+- Factory: plantilla que genera un espacio neutral de Discovery o un repositorio de implementación con perfil seleccionado.
 - Proyecto: repositorio de trabajo independiente. Git conserva código y especificaciones.
 - Claude Code: ayuda a analizar, diseñar, programar, probar y corregir. No decide aprobaciones humanas ni recibe credenciales cloud.
 - Incremento: parte funcional que podemos terminar y entregar de punta a punta. Por ejemplo Customer Analytics.
@@ -16,7 +16,10 @@ Esta guía reemplaza el recorrido operativo de RC2. Está pensada para seguirla 
 
 ```mermaid
 flowchart TD
-  F[Foundation: arquitectura y seguridad compartidas] --> A[G0-G3: un incremento]
+  S[Proyecto nuevo: sin plataforma ni incrementos] --> D0[Discovery global y casos de uso]
+  D0 --> T[Revisión humana y activación de perfil]
+  T --> F[Foundation: arquitectura y seguridad compartidas]
+  F --> A[G0-G3: un incremento]
   A --> R[DEV listo y autorizado]
   R --> B[G4: implementar historia]
   B --> C[Tests locales o DEV]
@@ -34,7 +37,7 @@ flowchart TD
 
 En Windows necesitarás Git, VS Code, Python 3.11 y Claude Code. Python 3.11–3.13 es el rango declarado de la factory; para los laboratorios físicos mantenemos Python 3.11, Java 17 y las versiones Spark/Delta de cada perfil. No hace falta Java ni Spark para inicializar o ejecutar el motor SQLite. Instala Claude Code siguiendo su documentación oficial. Comprueba `git --version`, `python --version`, `claude --version`. No uses una sesión con credenciales productivas. En macOS/Linux adapta la activación del venv a `source .venv/bin/activate` y las rutas.
 
-Descomprime RC3 en una carpeta nueva, sin sobrescribir RC2. Abre PowerShell:
+Descomprime RC4 en una carpeta nueva, sin sobrescribir RC3. Abre PowerShell:
 
 ```powershell
 cd C:\dev\data-engineering-accelerator
@@ -46,56 +49,208 @@ python -m scripts.profile validate
 
 Si la validación falla, corrige el problema antes de generar proyectos. Para comprobar toda la factory puedes instalar `python -m pip install -e ".[verification]"` y ejecutar `python -m pytest -ra`. Un skip no equivale a un test pasado. No necesitas la matriz completa para cada historia.
 
-## 3. Crear el primer proyecto
+## 3. Arrancar un cliente nuevo cuando todavía no sabemos qué construir
 
-Usaremos Azure Databricks de ejemplo, Standard. AWS Glue, Fabric y Azure Native utilizan la misma metodología, con su propio runtime.
+Imagina que hoy tienes tu primera reunión con un cliente: quiere mejorar sus análisis, pero no sabes cuáles son las fuentes, la plataforma, los casos de uso ni la arquitectura. **No crees todavía `INC-001-customers`.** Ese nombre es un ejemplo de aprendizaje, no una regla del framework. Tampoco selecciones Databricks por defecto. RC4 permite comenzar en modo Discovery neutral.
+
+### 3.1 Crear el espacio de Discovery
+
+Desde la **factory** (no desde un proyecto generado):
 
 ```powershell
-python -m scripts.init_project --name customer-lab --cloud azure --platform databricks --delivery-mode standard --destination C:\dev\customer-lab
-cd C:\dev\customer-lab
+python -m scripts.init_project --discovery --name client-analytics --project-type greenfield --delivery-mode standard --destination C:\dev\client-discovery
+cd C:\dev\client-discovery
 code .
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install "PyYAML>=6,<7"
+python -m scripts.profile validate
+python -m scripts.inception status
+python -m scripts.context_plan --global-discovery
+python -m scripts.claude_preflight
 ```
 
-Para otras plataformas cambia `--cloud`/`--platform`: `aws/glue`, `azure/fabric`, `azure/native`. No cambies el selector en un proyecto ya creado. Lightweight reduce ceremonia, Standard es habitual y Enterprise añade controles. Los siete gates se mantienen. En el proyecto crea un entorno virtual propio (no reutilices el de la factory):
+Sustituye `client-analytics` por el nombre interno del proyecto, no por una descripción de una solución que todavía no existe. Puedes utilizar `python -m scripts.init_project` sin argumentos para el asistente interactivo y seleccionar **Technology not decided yet**. `--project-type` distingue `greenfield` (desde cero), `evolution` (evolución existente), `migration` y `assessment-only` (solo assessment). Estas categorías orientan el análisis; no automatizan migraciones. `standard` es un punto de partida; Lightweight combina revisiones y Enterprise añade requisitos. No necesitas Java, Spark ni Terraform en este espacio.
+
+Qué esperar: `workspace: discovery`, `profile: null`, `increments: 0`. Hay 25 skills comunes, 8 agentes e instrucciones, pero no hay notebooks, infraestructura ni proveedor activo. `scripts.profile run build` no está disponible todavía. `scripts.increment create` se rechaza por diseño.
+
+### 3.2 Depositar los documentos iniciales
+
+En el proyecto Discovery, guarda material autorizado (no copies credenciales, secretos, datos sensibles o documentos cuyo uso con IA no esté aprobado):
+
+```text
+client-discovery/
+  docs/discovery/inputs/         # documentos originales
+  docs/discovery/meetings/       # notas y transcripciones
+  docs/discovery/assessments/    # resultados de análisis
+  docs/project/foundation/
+    inception.yaml              # catálogo global de decisiones propuestas
+    inception-review.yaml       # solo escribe el responsable humano
+    platform-candidates.yaml    # referencia de perfiles, no decisión
+    discovery.md                # hechos, alcance, dudas
+    architecture.md             # estado actual y alternativas
+    security.md                 # clasificación y restricciones
+    environments.yaml           # no configurado
+  docs/project/project-status.md
+  docs/project/roadmap.md
+  docs/project/increments/      # vacío
+```
+
+**Para practicar el resto de esta guía**, vamos a usar un caso ficticio conocido: crea tú mismo `docs/discovery/inputs/brief.md` con este texto sintético (no son requerimientos reales de ningún cliente):
+
+> El equipo comercial quiere conocer cuántos clientes válidos tiene en cada país. Dispone de un CSV de seis registros de clientes con duplicados y errores. Debe conservar los seis registros originales en Bronze, validar y deduplicar en Silver (tres válidos, tres rechazados) y obtener el conteo por país en Gold (ES=2, UY=1). El procesamiento debe ser reproducible. El entorno de práctica dispone de Databricks autorizado para un futuro laboratorio; evaluar si es adecuado. No se utilizarán datos de clientes reales ni producción. El dueño ficticio del caso es el responsable comercial del laboratorio.
+
+En un proyecto real el documento será el brief, las actas de reuniones y los requisitos de tu cliente. Puede que solo tengas una frase de contexto; eso basta para comenzar preguntas, no para aprobar un alcance definitivo.
+
+### 3.3 Abrir Claude Code por primera vez
+
+En el espacio Discovery, ejecuta `claude` después del preflight. Este es el prompt inicial correcto, **sin un ID de incremento**:
+
+> Actúa como Lead Data Architect y coordinador. Estamos iniciando un proyecto desde cero y aún no hemos decidido los casos de uso, incrementos ni tecnología. Lee CLAUDE.md, el plan de contexto global y únicamente documentos autorizados de discovery. Utiliza discovery-assessment, Business Analyst, Data Architect, Security Reviewer y las skills pertinentes. Identifica objetivos, stakeholders, fuentes, estado actual, restricciones, riesgos, preguntas y posibles casos de uso. Separa hechos con localizadores, supuestos y propuestas. Completa foundation/inception.yaml, discovery.md, architecture.md, security.md, roadmap.md y project-status.md (todos bajo docs/project donde corresponda). Propón preguntas para el cliente y no inventes respuestas. No implementes, no crees incrementos, no apruebes decisiones. Detente para mi revisión.
+
+Claude propone. Tú revisas. Si hay dudas, realiza más reuniones y agrega sus notas autorizadas. Repite el análisis hasta disponer de una primera entrega con sentido. No hace falta resolver todo el roadmap de doce meses para empezar.
+
+### 3.4 Identificar casos de uso y seleccionar tecnología
+
+Consulta `python -m scripts.inception options` para ver qué activos y capacidades de referencia tiene cada perfil (no significa que sean adecuados para el cliente ni certificados). Completa las tres narrativas de foundation, aunque la respuesta honesta sea que todavía no se conoce algo.
+
+Un caso de uso es una necesidad de negocio (por ejemplo, conocer clientes válidos por país). Un incremento es una entrega funcional acotada (Customer Analytics). Una historia es una unidad de desarrollo comprobable (cargar Customers en Bronze). No los confundas. Pide a Claude:
+
+> Con los hechos confirmados, propón casos de uso con ID UC, objetivo, responsable, fuentes, prioridad y justificación. Evalúa las alternativas tecnológicas considerando la plataforma existente, capacidad, coste, seguridad, skills, requisitos y operación. Separa una recomendación de una decisión aprobada. Propón un primer incremento vertical con resultado medible, historias futuras y dependencias, sin crear el workpack todavía. Actualiza el catálogo y el roadmap. Detente para revisión.
+
+En el ejemplo de aprendizaje una propuesta podría ser esta. **Es el formato real del YAML de RC4, no una aprobación real.** El usuario revisa las declaraciones de fuente y la evaluación, las opciones no constituyen una validación de licencias, capacidad o conectividad. En un proyecto nuevo Claude debe completar las referencias desde tus propias fuentes.
+
+```yaml
+schema_version: 1
+project_type: greenfield
+client: "Synthetic retail lab"
+description: "Customer Analytics learning exercise"
+objectives:
+  - "Count valid customers by country"
+stakeholders:
+  - "Synthetic commercial owner"
+sources:
+  - id: SRC-001
+    path: docs/discovery/inputs/brief.md
+    locator: "Paragraph 1"
+    authorized: true
+gaps: []
+use_cases:
+  - id: UC-001
+    title: "Customer distribution"
+    objective: "Count valid customers by country"
+    owner: "Synthetic commercial owner"
+    priority: 1
+    priority_reason: "First small vertical slice"
+    source_refs: [SRC-001]
+technology:
+  options:
+    - profile: azure-databricks
+      fit: "Spark and Delta fit the synthetic scenario"
+      constraints: "Authorized DEV access must be verified"
+      tradeoffs: "Compute and Unity Catalog need setup"
+    - profile: azure-fabric
+      fit: "Alternative Spark and Delta implementation"
+      constraints: "No Fabric workspace confirmed"
+      tradeoffs: "Requires separate capacity and validation"
+  selected: azure-databricks
+  rationale: "Use the declared Databricks practice platform; verify readiness before DEV"
+increments:
+  - id: INC-001-customers
+    title: "Customer Analytics"
+    outcome: "Validated Bronze, Silver and Gold customer counts"
+    use_case_refs: [UC-001]
+    depends_on: []
+```
+
+**Aquí aparece por primera vez `INC-001-customers`:** surge de la necesidad UC-001 y de la propuesta de roadmap. Si tu cliente quiere analizar producción minera, quizá la propuesta sea `INC-001-production`; no uses el nombre Customers. Para otro incremento que dependa del anterior, agrega al catálogo un registro con `depends_on: [INC-001-customers]` y sus verdaderos `use_case_refs`. El sistema valida dependencias y ciclos. Para un gap registra `id: GAP-001`, `description`, `owner`, `blocking: true/false`, `status: open/resolved`; si está resuelto, indica `resolution`. Los bloqueantes abiertos impiden el handoff. Puedes seguir investigando con el catálogo incompleto; no es necesario pasar el check mientras estás explorando.
+
+### 3.5 Revisar el Discovery con el responsable
+
+Desde el espacio Discovery:
 
 ```powershell
+python -m scripts.inception status
+python -m scripts.inception review-draft
+```
+
+El segundo comando comprueba las referencias, archivos, decisiones, prioridades, dependencias y gaps. Si falla, corrige el análisis; no relajes el validador. Si pasa, devuelve `snapshot_sha256`. El hash identifica los bytes de los documentos revisados, el proyecto y modo de entrega. No certifica que las decisiones sean correctas. Revisa con el cliente o responsable el alcance, el primer incremento, la plataforma, seguridad y el roadmap. Solo el humano, después de aceptar esa propuesta, completa `docs/project/foundation/inception-review.yaml`:
+
+```yaml
+decision: approved
+reviewer: null
+reviewed_at: null
+snapshot_sha256: null
+```
+
+Reemplaza `null` por la identidad real del responsable, la fecha ISO 8601 con zona horaria (puedes obtenerla con `Get-Date -Format o`), y el hash exacto devuelto por `review-draft`. No copies valores inventados. Guarda la revisión; luego ejecuta:
+
+```powershell
+python -m scripts.inception check
+```
+
+Si modificas los documentos incluidos, la revisión queda obsoleta. Vuelve a obtener el hash y solicita revisión. Esto no es G0: es la revisión global, no aprueba ninguno de los siete gates de los incrementos. Un assessment-only puede terminar aquí con sus recomendaciones, incluso si la tecnología no está soportada; no se activa para desarrollo.
+
+## 4. Activar la tecnología y preparar el primer incremento
+
+La plataforma ya fue propuesta y revisada. RC4 crea un nuevo repositorio de implementación del mismo proyecto lógico; preserva la carpeta Discovery original. **No tienes que copiar manualmente los documentos ni volver a iniciar el análisis.** Ejecuta desde la factory original en una terminal humana (no desde Claude):
+
+```powershell
+cd C:\dev\data-engineering-accelerator
+.\.venv\Scripts\Activate.ps1
+python -m scripts.activate_profile --source C:\dev\client-discovery --destination C:\dev\client-analytics --dry-run
+python -m scripts.activate_profile --source C:\dev\client-discovery --destination C:\dev\client-analytics
+```
+
+El primer comando no escribe nada; revisa perfil, hash y lista de incrementos. El segundo crea la carpeta nueva, agrega únicamente las skills, scripts, notebooks e infraestructura del perfil elegido, copia los documentos revisados byte por byte y prepara los workpacks de los incrementos propuestos, todavía **en borrador**. No copia `.git`, entorno virtual, credenciales, scripts arbitrarios ni aprueba gates. Conserva Discovery como referencia privada de la revisión original; trabaja a partir de ahora en implementación. No hay merge automático posterior entre los dos espacios. La activación no hace un despliegue. Si ya existe el destino, no lo sobreescribe.
+
+```powershell
+cd C:\dev\client-analytics
+code .
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install "PyYAML>=6,<7" "pytest>=8,<9"
 python -m scripts.profile validate
 python -m scripts.profile run validate-metadata
 python -m scripts.profile run build
+python -m scripts.increment list
 python -m scripts.claude_preflight
 ```
 
-Para ejecutar Spark local, usa el setup del perfil (`.\scripts\setup.ps1`) y comprueba Java 17. El preflight prueba el hook sintéticamente; no certifica el runtime nativo de Claude. Si faltan dependencias físicas, registra el bloqueo; no inventes un PASS.
+Para el laboratorio físico local instala dependencias con `scripts/setup.ps1` y prepara Java 17 cuando corresponda. En Windows, usa una sesión de terminal que tenga la venv correcta. Los checks offline no prueban conectividad real. Si falta DEV, sigue refinando diseño y registra el bloqueo.
 
-## 4. Crear un incremento (no todo el proyecto)
+### 4.1 ¿Y si ya conozco la plataforma y el alcance?
+
+Se mantiene la ruta directa de RC3. Por ejemplo, si el cliente ya utiliza Databricks y ha definido Customer Analytics:
+
+```powershell
+python -m scripts.init_project --name customer-lab --cloud azure --platform databricks --delivery-mode standard --destination C:\dev\customer-lab
+```
+
+Después entra en la carpeta generada y prepara su entorno Python como se indicó arriba. En ese caso agrega documentos autorizados, revisa alcance y crea explícitamente el incremento **solo después de que se haya identificado**:
 
 ```powershell
 python -m scripts.increment create --id INC-001-customers --title "Customer Analytics"
-python -m scripts.increment list
-python -m scripts.increment status --id INC-001-customers
 ```
 
-Verás `docs/project/foundation/` para las decisiones compartidas, `project-status.md`, `roadmap.md` y `increments/INC-001-customers/` para este trabajo. Dentro hay archivos YAML vacíos de requisitos, reglas, datasets, historias, tests, evidencias y gates. También `validation-plan.yaml`, `dev-authorization.yaml`, `qa-reviews.yaml`, `uat-review.yaml`. Los YAML antiguos de la raíz de `docs/project/` se conservan por compatibilidad, pero **no son el lugar donde apruebas los gates RC3**.
+En la ruta neutral **no repitas create** para los incrementos ya creados al activar. Utiliza `scripts.increment list` para saber cuáles existen. Otros perfiles directos: `aws/glue`, `azure/fabric`, `azure/native`. No edites a mano el selector.
 
-En `docs/discovery/inputs/` crea un documento de alcance sintético autorizado con esta idea: leer el fixture `data/samples/customers.csv` de seis registros, conservar los seis en Bronze con auditoría, normalizar y validar en Silver, entregar conteo por país en Gold. Silver debe conservar tres válidos y separar tres rechazados; Gold ES=2, UY=1. Escribe que no hay datos reales de cliente ni producción. Decide con Claude los criterios de replay, esquema, claves y errores. El notebook Bronze RC3 es una prueba de referencia de esta primera historia, no todo el proyecto.
+## 5. Comenzar G0 del incremento real
 
-## 5. Iniciar Claude y trabajar con G0
-
-Desde el proyecto, `claude` después del preflight. Puedes pegar:
-
-> Actúa como Lead Data Architect y coordinador. Trabaja únicamente en INC-001-customers, G0. Lee CLAUDE.md, los documentos autorizados de discovery y el contexto del incremento. Usa la skill discovery-assessment y los agentes pertinentes. Prepara fuentes, gaps, assessment y status. Separa hechos de dudas. No inventes datos, no implementes y no apruebes gates. Detente para mi revisión.
-
-Consulta tú mismo:
+Desde implementación, comprueba los IDs existentes. En nuestro ejemplo, el listado contiene `INC-001-customers` y su `increment.yaml` enlaza `UC-001`. En otro proyecto aparecerá el ID acordado con el cliente. Reemplaza el ID en todos los comandos y prompts siguientes; no es una constante del framework.
 
 ```powershell
+python -m scripts.increment list
+python -m scripts.increment status --id INC-001-customers
 python -m scripts.context_plan --increment INC-001-customers --gate G0
-python -m scripts.increment check --id INC-001-customers --gate G0
+claude
 ```
 
-El G0 vacío inicialmente falla por diseño. Claude debe registrar fuentes reales con sus localizadores y dudas. Revisa sus propuestas, aclara gaps bloqueantes y repite. Cuando el check esté listo, registra tu decisión. No copies aprobaciones ficticias del ejemplo.
+Prompt:
+
+> Actúa como Lead Data Architect y coordinador. Trabaja únicamente en el incremento real seleccionado (en este laboratorio, INC-001-customers), G0. Reutiliza el Discovery global revisado, la foundation, las referencias a UC-001 y los documentos originales autorizados. Usa discovery-assessment y los agentes pertinentes. Prepara sources.yaml, gaps.yaml, discovery-assessment.md y status.md del incremento, con alcance concreto, hechos, dudas y referencias. Para los registros locales de fuentes usa IDs DOC-001, etc., según el esquema del workpack; vincula el mismo archivo/localizador global SRC-001. No repitas el Discovery completo. No inventes datos, no implementes y no apruebes gates. Detente para mi revisión.
+
+Ejecuta `python -m scripts.increment check --id INC-001-customers --gate G0`. Un G0 vacío inicialmente falla por diseño. Ahora estamos refinando el alcance de una entrega concreta, no descubriendo todo el proyecto otra vez. El check verifica mínimos estructurales. Revisa y aprueba el gate según el capítulo siguiente.
 
 ## 6. Cómo aprobar (lo repetirás siete veces)
 
@@ -117,7 +272,7 @@ Sustituye los tres null por tu identidad autorizada, timestamp ISO 8601 con zona
 
 > Trabaja en INC-001-customers, G1. Deriva requisitos, reglas de negocio y casos de uso a partir del Discovery aprobado. Incluye criterios medibles para Bronze, Silver, Gold y replay. Genera los YAML del incremento, usando artifact-catalog.md. Presenta dudas y detente para mi aprobación.
 
-Revisa `requirements.yaml`, `rules.yaml`, `use-cases.yaml`. Por ejemplo, FR-001 preservar los datos en Bronze, FR-002 normalizar clientes, FR-003 calcular conteos, NFR de replay. IDs y criterios definitivos deben corresponder a tus fuentes. Los casos de uso aprobados requieren `approved_by` y `approved_at` reales; tú decides sus estados. No permitas que Claude se autoapruebe. Ejecuta `python -m scripts.increment check --id INC-001-customers --gate G1`; revisa y aprueba G1.
+Revisa `requirements.yaml`, `rules.yaml`, `use-cases.yaml`. Por ejemplo, FR-001 preservar los datos en Bronze, FR-002 normalizar clientes, FR-003 calcular conteos, NFR de replay. IDs y criterios definitivos deben corresponder a tus fuentes. Si llegaste por activación, conserva en use-cases.yaml exactamente los IDs globales vinculados en increment.yaml; refina las condiciones y vincula historias/tests. Los casos de uso aprobados requieren `approved_by` y `approved_at` reales; tú decides sus estados. No permitas que Claude se autoapruebe. Ejecuta `python -m scripts.increment check --id INC-001-customers --gate G1`; revisa y aprueba G1.
 
 ## 8. G2 — Diseñar y comprobar factibilidad
 
@@ -225,11 +380,12 @@ Ejecuta `python -m scripts.increment check --id INC-001-customers --gate G6`. La
 
 ```powershell
 python -m scripts.increment create --id INC-002-products --title "Product Analytics" --depends-on INC-001-customers
+# En un proyecto activado, añade --use-case con el ID global revisado (p.ej. UC-002).
 python -m scripts.increment list
 python -m scripts.context_plan --increment INC-002-products --gate G0
 ```
 
-La dependencia aquí es ilustrativa; si Products no depende de Customers, omítela. Se puede analizar otro incremento en paralelo, pero G3+ requiere upstream G5 vigente para dependencias declaradas. Reutiliza decisiones comunes y contratos aprobados mediante referencias. No copies automáticamente las aprobaciones. Cada incremento tiene sus propios G0–G6. El framework no coordina conflictos entre editores ni despliegues concurrentes: asigna dueños de rutas y recursos y controla los jobs.
+El comando anterior es para la ruta directa; en la neutral usa un UC ya identificado y revisado, y no crees de nuevo incrementos existentes. El catálogo global activado conserva el hash original: RC4 no automatiza cambios de catálogo ni una segunda activación. La dependencia aquí es ilustrativa; si Products no depende de Customers, omítela. Se puede analizar otro incremento en paralelo, pero G3+ requiere upstream G5 vigente para dependencias declaradas. Reutiliza decisiones comunes y contratos aprobados mediante referencias. No copies automáticamente las aprobaciones. Cada incremento tiene sus propios G0–G6. El framework no coordina conflictos entre editores ni despliegues concurrentes: asigna dueños de rutas y recursos y controla los jobs.
 
 ## 17. Laboratorio adicional sin cloud ni Spark
 
@@ -272,7 +428,8 @@ No dependas de la conversación anterior. Los documentos y código son la memori
 
 ## 20. Checklist que debes recordar
 
-- [ ] Factory y proyecto separados, perfil elegido.
+- [ ] Factory y Discovery separados; objetivos, fuentes, casos de uso y tecnología revisados.
+- [ ] Activación de perfil en un nuevo repositorio (o ruta directa si ya conocemos tecnología y alcance).
 - [ ] Incremento creado y documentos de negocio identificados.
 - [ ] G0–G3 revisados, DEV preparado desde G2/G3.
 - [ ] Autorización DEV acotada y operador separado.
@@ -282,4 +439,4 @@ No dependas de la conversación anterior. Los documentos y código son la memori
 - [ ] Aceptación G5, UAT si aplica.
 - [ ] G6 y promoción separada.
 
-**Para trabajar bien:** no pidas a Claude desarrollar todo el proyecto de golpe. Dale una historia con criterios claros, prueba en DEV cuanto antes y utiliza los resultados para corregir. La RC3 no ha sido certificada contra servicios cloud reales; los controles implementados y su evidencia local se detallan en el informe de validación.
+**Para trabajar bien:** no pidas a Claude desarrollar todo el proyecto de golpe. Dale una historia con criterios claros, prueba en DEV cuanto antes y utiliza los resultados para corregir. La RC4 no ha sido certificada contra servicios cloud reales; los controles implementados y su evidencia local se detallan en el informe de validación.

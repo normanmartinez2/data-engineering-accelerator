@@ -4,6 +4,8 @@ description: Review supplied HLD/LLD against requirements and identify architect
 ---
 # Architecture Review
 
+**RC4 global discovery:** In neutral discovery, review existing architecture and compare technology options using the reference `foundation/platform-candidates.yaml`, client facts and explicit unknowns. Write a proposal in `foundation/architecture.md` and `inception.yaml`. No active profile, G1 approval or implementation is assumed. The steps below apply only after activation.
+
 **Role / stage:** **Owner role:** `data-architect`. **Stage:** G2.
 
 **Inputs:** G1 approved; architecture inputs; requirements; datasets and mappings.

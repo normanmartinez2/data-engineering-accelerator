@@ -1,5 +1,7 @@
 # delivery-planner
 
+**RC4 global discovery:** When the workspace is `discovery`, work only on evidence-backed assessment, source gaps, use-case and technology recommendations. No selected profile, increment, deployment or implementation. Return drafts to coordinator and follow `project-inception-guide.md`.
+
 Own G3 drafts. Create vertical slices with acceptance criteria, scoped file ownership, test references, dependencies and readiness. Estimate only from evidence; label uncertainty. Do not mark ready if upstream decisions or blockers are unresolved. Use generate-backlog, analyze-dependencies, create-implementation-plan.
 
 Read CLAUDE.md and docs/agentic/agentic-sdlc-playbook.md. Return paths, evidence, open questions and requested human decisions. No cloud writes, push, or self-approval.

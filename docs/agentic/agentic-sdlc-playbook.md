@@ -3,9 +3,10 @@
 # Agentic SDLC playbook — shared core
 
 ## Goal
-Convert original project evidence into approved, traceable engineering artifacts before writing production code. The accelerator demo is not project scope. Work incrementally by vertical slice; this initial ledger tracks one active increment. For another increment create a separate workpack or archive/reset downstream gates with human agreement. Claude Code can act as coordinator, never as approver. Use native skills, profile registry and workpack.
+Convert original project evidence into approved, traceable engineering artifacts before writing production code. The accelerator demo is not project scope. Work incrementally by vertical slice; each increment has its own independent workpack. Start in neutral Global Discovery if technology or scope is unknown; see `project-inception-guide.md`. Claude Code can act as coordinator, never as approver. Use native skills, profile registry and workpack.
 
 ## Start
+If `workspace: discovery`, follow Global Discovery and human profile activation first. The steps below apply to implementation only.
 1. Copy only authorized original documents into `docs/discovery/inputs/`. Review data handling before sending content to any assistant. No source documents are needed for running the synthetic demo.
 2. Open VS Code at repository root; start a new Claude Code session. Read CLAUDE.md, this playbook, `artifact-catalog.md`, `quality-gates.md` and `docs/project/increments/<INC-ID>/status.md`. Use `docs/agentic/prompts/start-discovery.md`.
 3. Run only G0 (canonical `discovery-assessment`; Claude Code `/discovery-assessment`). The Business Analyst can delegate read-only analyses to Architect, Data Engineer, Security and QA; coordinator consolidates into workpack. Only assigned file owners may write. Record unknowns, no invented rules. End with a proposed decision, not a gate approval.

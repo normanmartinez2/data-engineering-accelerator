@@ -1,10 +1,10 @@
-# Enterprise Agentic Data Engineering Accelerator v1.0.0-rc3
+# Enterprise Agentic Data Engineering Accelerator v1.0.0-rc4
 
 **Release candidate — no cloud or native Claude Code certification yet.** See [enterprise release verification](docs/agentic/enterprise-release-guide.md).
 
 **Cloud-neutral factory · Claude Code · Spec-Driven Agentic SDLC**
 
-One reusable product, one self-contained repository per customer project. No default cloud. Select cloud and platform when initializing. No parallel version directories, incremental packages or automatic deployments. The same Core, workpack, 25 common skills, eight roles and G0–G6 gates apply to all profiles.
+One reusable product, one self-contained repository per customer project. No default cloud. Start without technology using `--discovery`, or select a known profile directly. No parallel version directories, incremental packages or automatic deployments. The same Core, workpack, 25 common skills, eight roles and G0–G6 gates apply to all profiles.
 
 | Cloud | Platform | Profile | Availability |
 |---|---|---|---|
@@ -14,6 +14,14 @@ One reusable product, one self-contained repository per customer project. No def
 | Azure | Databricks | azure-databricks | Reference IaC, Delta workload and Bundle; runtime validation pending |
 
 All four profiles now supply reference implementations. Azure Native provides AzureRM infrastructure, Synapse Spark Delta notebooks, an ADF pipeline and offline REST request rendering. It does not deploy resources; provider and cloud execution validation remain pending. Databricks includes a commit-pinned, human-reviewed skill importer; official skills are not bundled or installed by initialization. No platform is production-certified.
+
+## Start here if the client solution is unknown
+
+```powershell
+python -m scripts.init_project --discovery --name mining-analytics --project-type greenfield --destination C:\dev\mining-discovery
+```
+
+Open the generated discovery workspace and install PyYAML in its own virtual environment. Run `python -m scripts.context_plan --global-discovery`; use Claude to analyze authorized inputs and propose use cases, technology and a roadmap. Human reviews the snapshot, then activates the chosen profile from the factory into a new implementation repository. See [Project Inception](docs/agentic/project-inception-guide.md) and [practical guide](docs/agentic/end-to-end-delivery-guide.md). No preset use case or cloud. Assessment-only does not activate. The following direct route remains for known platform/scope.
 
 ## 1. Initialize a new project from the factory (PowerShell)
 ```powershell
@@ -39,7 +47,8 @@ code .
 python -m scripts.profile show
 python -m scripts.profile validate
 python -m scripts.profile skills --gate G0
-python -m scripts.increment create --id INC-001-customers --title "Customer Analytics"
+python -m scripts.increment list
+# Direct route only: create a draft for the actual reviewed scope.
 python -m scripts.context_plan --increment INC-001-customers --gate G0
 python -m pytest -ra
 ```

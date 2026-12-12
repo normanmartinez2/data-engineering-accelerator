@@ -1,0 +1,62 @@
+{
+  "artifact_integrity_rechecked": true,
+  "assistant_execution_verified": false,
+  "attestation_signed": false,
+  "cloud_certified": false,
+  "enterprise_release_authorized": false,
+  "local_parity_passed": true,
+  "physical_delta_reexecution_performed": false,
+  "profiles": {
+    "aws-glue": {
+      "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+      "incremental": {
+        "orders": 3,
+        "replay_verified": true,
+        "revenue_minor": 4250,
+        "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+        "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+        "watermark": 3
+      },
+      "status": "passed"
+    },
+    "azure-databricks": {
+      "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+      "incremental": {
+        "orders": 3,
+        "replay_verified": true,
+        "revenue_minor": 4250,
+        "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+        "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+        "watermark": 3
+      },
+      "status": "passed"
+    },
+    "azure-fabric": {
+      "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+      "incremental": {
+        "orders": 3,
+        "replay_verified": true,
+        "revenue_minor": 4250,
+        "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+        "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+        "watermark": 3
+      },
+      "status": "passed"
+    },
+    "azure-native": {
+      "common_transform_sha256": "34f99338b63c13234f9257a72b7ea1da5f3ac92f7924088de0204488257dc998",
+      "incremental": {
+        "orders": 3,
+        "replay_verified": true,
+        "revenue_minor": 4250,
+        "sqlite_sha256": "1b30466c0ba5c64d1e56874a689e5b89a4460913492352eb83f2bafa6a26f85b",
+        "state_hash": "ab033fe932af307e6ebebc5cc957958de2d4ee8f1c384f1548e20845e6b29bd6",
+        "watermark": 3
+      },
+      "status": "passed"
+    }
+  },
+  "selected_source_binding_rechecked": true,
+  "tier": "local",
+  "version": "1.0.0-rc4"
+}

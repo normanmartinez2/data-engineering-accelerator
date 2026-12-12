@@ -1,6 +1,6 @@
 # Progressive context loading (v0.5.2)
 
-Applies to Claude Code. The root instructions are the bootstrap, not a request to read the entire repository. The active project profile, actual gate, approved task and scoped file instructions determine the next context.
+Applies to Claude Code. RC4 neutral workspace: `python -m scripts.context_plan --global-discovery` returns common discovery/assessment skills and paths, with no increment or provider context. Read the actual inception catalog and authorized sources, not synthetic examples. After activation use the increment procedure below. The root instructions are the bootstrap, not a request to read the entire repository. The active project profile, actual gate, approved task and scoped file instructions determine the next context.
 
 | Level | Load | When |
 |---|---|---|

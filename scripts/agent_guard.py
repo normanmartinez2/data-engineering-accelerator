@@ -29,6 +29,7 @@ def protected(path,cwd,root=ROOT,policy=None):
     policy=load() if policy is None else policy
     rel=_relative(path,cwd,root)
     if secret(rel): return True
+    if rel=='docs/project/foundation/inception.yaml' and (Path(root)/'docs/project/foundation/activation.yaml').is_file(): return True
     return any(fnmatch.fnmatchcase(rel,p.lower()) or (p.endswith('/**') and rel==p[:-3].lower()) for p in policy['protected_paths'])
 
 

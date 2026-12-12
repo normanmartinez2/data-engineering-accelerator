@@ -64,6 +64,10 @@
     {
       "regex": "\\bDEA_DEV_ACCESS_TOKEN\\b",
       "reason": "DEV credentials only in separate operator shell"
+    },
+    {
+      "regex": "\\b(?:scripts\\.activate_profile|scripts[/\\\\]activate_profile\\.py)\\b",
+      "reason": "Human-only profile activation"
     }
   ],
   "protected_paths": [
@@ -137,7 +141,15 @@
     "tests/unit/test_dev_bronze_story.py",
     "notebooks/platform/dev_customers_bronze_qa.py",
     "profiles/azure-databricks/assets/notebooks/platform/dev_customers_bronze_qa.py",
-    "docs/project/increments/*/evidence.yaml"
+    "docs/project/increments/*/evidence.yaml",
+    "docs/project/foundation/inception-review.yaml",
+    "docs/project/foundation/activation.yaml",
+    "scripts/inception.py",
+    "scripts/activate_profile.py",
+    "scripts/init_project.py",
+    "tests/unit/test_rc4_inception.py",
+    "docs/discovery/inputs/**",
+    "docs/project/foundation/platform-candidates.yaml"
   ],
   "permission_denies": [
     "Bash(terraform apply *)",

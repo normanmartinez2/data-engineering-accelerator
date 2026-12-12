@@ -27,11 +27,11 @@ def main():
         if Path(exe).resolve()!=Path(sys.executable).resolve(): raise RuntimeError('PATH Python differs from the preflight interpreter; activate .venv')
         print(f'Hook smoke: {smoke(exe)} checks passed with {exe}')
         from scripts.profile_registry import config
-        is_factory=config(ROOT)['workspace']=='factory'
+        is_factory=config(ROOT)['workspace'] in ('factory','discovery')
         supported=(3,11)<=sys.version_info[:2]<=(3,13) if is_factory else sys.version_info[:2]==(3,11)
         if sys.version_info[:2]!=(3,11): print('NOTE: factory/structural tooling only; physical project runtime requires Python 3.11.')
         if a.launch:
-            if not supported: raise RuntimeError('Launch requires Python 3.11 for selected projects or Python 3.11–3.13 for factory')
+            if not supported: raise RuntimeError('Launch requires Python 3.11 for selected projects or Python 3.11–3.13 for factory/discovery')
             claude=shutil.which('claude')
             if not claude: raise RuntimeError('Claude Code CLI not installed or not on PATH')
             # Launch executable only; no permission overrides, no prompt or credentials supplied.

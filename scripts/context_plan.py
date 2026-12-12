@@ -49,6 +49,7 @@ def plan(root, gate, skills=(), role=None, story=None, increment=None):
     task = [f'{workpack}/{x}' for x in stage_inputs[gate]]
     if increment:
         required += ['docs/project/project-status.md','docs/project/foundation/architecture.md',f'{workpack}/increment.yaml']
+        if (root/'docs/project/foundation/activation.yaml').is_file(): required += ['docs/project/foundation/inception.yaml','docs/project/foundation/activation.yaml']
         if gate=='G0': task += ['docs/project/foundation/discovery.md']
         if gate in ('G2','G3','G4','G5','G6'):
             task += ['docs/project/foundation/security.md','docs/project/foundation/environments.yaml', f'{workpack}/validation-plan.yaml']
@@ -71,11 +72,16 @@ def plan(root, gate, skills=(), role=None, story=None, increment=None):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--gate',choices=registry.GATES,required=True)
+    p.add_argument('--gate',choices=registry.GATES); p.add_argument('--global-discovery',action='store_true')
     p.add_argument('--skill',action='append',default=[])
     p.add_argument('--role');p.add_argument('--story');p.add_argument('--increment')
     args=p.parse_args(argv)
     try:
+        if args.global_discovery:
+            from scripts.inception import context
+            if args.gate or args.increment or args.story or args.skill or args.role: raise registry.ProfileError('Global discovery is separate from increment gate context')
+            print(json.dumps(context(registry.ROOT),indent=2,ensure_ascii=False));return 0
+        if not args.gate: raise registry.ProfileError('Specify --gate or --global-discovery')
         if (registry.ROOT/'docs/project/foundation/environments.yaml').is_file() and not args.increment:
             raise registry.ProfileError('RC3 project: select an explicit --increment INC-...')
         result=plan(registry.ROOT,args.gate,args.skill,args.role,args.story,args.increment)

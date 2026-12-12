@@ -105,7 +105,7 @@ def graph(root):
     return records
 
 
-def create(root, ident, title, depends_on=()):
+def create(root, ident, title, depends_on=(), *, use_case_refs=()):
     root = Path(root).resolve()
     require(registry.config(root)['workspace'] == 'project', 'Create increments in a generated project, not the factory')
     require(isinstance(ident,str) and len(ident)<=100 and re.fullmatch(ID, ident), 'Invalid increment ID')
@@ -113,12 +113,17 @@ def create(root, ident, title, depends_on=()):
     init_foundation(root)
     records = graph(root)
     require(ident not in records and len(set(depends_on)) == len(depends_on) and set(depends_on) <= records.keys(), 'Existing increment or invalid dependency')
+    if (root/'docs/project/foundation/activation.yaml').is_file():
+        from scripts.inception import activated_cases, refs
+        refs(list(use_case_refs),activated_cases(root),'Increment use cases')
+    elif use_case_refs:
+        require(all(isinstance(x,str) and re.fullmatch(r'UC-[0-9]{3,}',x) for x in use_case_refs),'Invalid use case references')
     p = root/BASE/ident
     p.mkdir(exist_ok=False)
     for template in sorted((root/'docs/agentic/templates').glob('*.yaml')):
         shutil.copyfile(template, p/template.name)
     write(p/'capabilities.yaml', {'schema_version':1,'capabilities':{}})
-    write(p/'increment.yaml', {'id':ident,'title':title,'depends_on':list(depends_on)})
+    write(p/'increment.yaml', {'id':ident,'title':title,'depends_on':list(depends_on),**({'use_case_refs':list(use_case_refs)} if use_case_refs else {})})
     write(p/'validation-plan.yaml', {'target':'unreviewed','reviewer':None,'reviewed_at':None,'uat_required':None,'uat_reason':None,'stories':{}})
     write(p/'dev-authorization.yaml', {'reviewer':None,'reviewed_at':None,'expires_at':None,'max_runs':0,'workloads':{},'environment_sha256':None})
     write(p/'qa-reviews.yaml', {'reviews':[]})
@@ -248,6 +253,16 @@ def check_gate(root, ident, gate):
     errors.extend(gate_requirements(root,gate,project=wp))
     try:
         deps=graph(root)[ident]
+        if (root/'docs/project/foundation/activation.yaml').is_file():
+            from scripts.inception import activated_cases, refs
+            metadata=load(wp/'increment.yaml'); links=metadata.get('use_case_refs')
+            refs(links,activated_cases(root),'Global use case links')
+            if n>=1:
+                local=records(wp,'use-cases')
+                require(set(links)==local.keys(),'Refine exactly the linked global use cases in local use-cases.yaml using the same IDs')
+                if n>=3:
+                    for sid,story in records(wp,'stories').items():
+                        refs(story.get('use_case_refs'),links,f'{sid}: linked use cases')
         if n>=1: approved(wp,n-1)
         if n>=3:
             for dep in deps:
@@ -271,7 +286,7 @@ def check_gate(root, ident, gate):
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='command',required=True)
-    c=sub.add_parser('create'); c.add_argument('--id',required=True); c.add_argument('--title',required=True); c.add_argument('--depends-on',action='append',default=[])
+    c=sub.add_parser('create'); c.add_argument('--id',required=True); c.add_argument('--title',required=True); c.add_argument('--depends-on',action='append',default=[]); c.add_argument('--use-case',action='append',default=[])
     sub.add_parser('list')
     q=sub.add_parser('review-draft');q.add_argument('--id',required=True);q.add_argument('--story',required=True);q.add_argument('--level',choices=LEVELS,required=True);q.add_argument('--artifact',required=True);q.add_argument('--attempt')
     for cmd in ('check','story-check','status'):
@@ -280,7 +295,7 @@ def main(argv=None):
         if cmd=='story-check': q.add_argument('--story',required=True)
     a=p.parse_args(argv)
     try:
-        if a.command=='create': out={'workpack':create(ROOT,a.id,a.title,a.depends_on)}
+        if a.command=='create': out={'workpack':create(ROOT,a.id,a.title,a.depends_on,use_case_refs=a.use_case)}
         elif a.command=='list': out={'increments':graph(ROOT)}
         elif a.command=='status':
             wp=workpack(ROOT,a.id); out={'id':a.id,'gates':records(wp,'gates'),'stories':{k:v['status'] for k,v in records(wp,'stories').items()}}
