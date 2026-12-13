@@ -1,3 +1,11 @@
+## 1.0.0-rc5 — Microsoft Data & AI Foundation and Enterprise CI/CD
+
+- Independent CI/CD provider selection (GitHub, Azure DevOps, existing, pending Discovery); reviewed config carried into activation; English Wizard.
+- CI artifact binding, Azure Pipelines equivalent checks, opt-in protected synthetic Search DEV CD for both providers.
+- Optional Azure knowledge Terraform reference, Graph/DB/landing adapters, local document/ACL/search pilot and offline vector schema/query helpers.
+- Editable Draw.io DAG helper, existing skill extensions, revised Markdown and web guides.
+- No managed cloud/runtime certification or production deployment.
+
 ## 1.0.0-rc4 — Project Inception & Discovery-Driven Engineering
 
 - Neutral discovery workspace with no platform, no implementation assets and zero increment workpacks; direct RC3 initialization retained.

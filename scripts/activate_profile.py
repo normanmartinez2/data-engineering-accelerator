@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
-from scripts import profile_registry as registry, inception
+from scripts import profile_registry as registry, inception, devops
 from scripts.init_project import initialize
 from scripts.increment import create, digest, safe_file
 
@@ -21,10 +21,11 @@ def activate(factory, source, destination, *, dry_run=False):
     inception.require(plan['project_type']!='assessment-only','Assessment-only does not activate implementation')
     selection=registry.config(source); mode=inception.read(source,'config/delivery-mode.yaml')['mode']
     cloud,platform=next(k for k,v in registry.SELECTIONS.items() if v==plan['selected_profile'])
-    report={'project':selection['project'],'profile':plan['selected_profile'],'destination':str(dest),'snapshot_sha256':plan['snapshot_sha256'],'draft_increments':[i['id'] for i in plan['increments']],'dry_run':dry_run,'cloud_resources_created':False,'gates_approved':False,'source_modified':False}
+    dc=devops.read(source)
+    report={'devops':dc,'project':selection['project'],'profile':plan['selected_profile'],'destination':str(dest),'snapshot_sha256':plan['snapshot_sha256'],'draft_increments':[i['id'] for i in plan['increments']],'dry_run':dry_run,'cloud_resources_created':False,'gates_approved':False,'source_modified':False}
     if dry_run: return report
     with tempfile.TemporaryDirectory(prefix='.dea-activation-',dir=dest.parent) as temp:
-        stage=Path(temp)/'project'; initialize(factory,selection['project'],cloud,platform,stage,delivery_mode=mode)
+        stage=Path(temp)/'project'; initialize(factory,selection['project'],cloud,platform,stage,delivery_mode=mode,cicd_provider=dc['provider'],infrastructure_strategy=dc['infrastructure'],delivery_strategy=dc['delivery'])
         # Only the reviewed source snapshot is copied; no scripts/settings/.git/credentials from source.
         for rel,expected in plan['source_files'].items():
             original=safe_file(source,rel); target=stage/rel; target.parent.mkdir(parents=True,exist_ok=True)

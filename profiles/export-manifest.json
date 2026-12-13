@@ -191,6 +191,7 @@
     "docs/agentic/validation-v1.0.0-rc2.md",
     "docs/agentic/validation-v1.0.0-rc3.md",
     "docs/agentic/validation-v1.0.0-rc4.md",
+    "docs/agentic/validation-v1.0.0-rc5.md",
     "docs/agentic/workflow.md",
     "docs/agentic/workflows/README.md",
     "docs/agentic/workflows/design.yaml",
@@ -301,12 +302,27 @@
     "tests/unit/test_rc3_increment.py",
     "tests/unit/test_repository_integrity.py",
     "tests/unit/test_reproducible_build.py",
-    "tests/unit/test_use_cases.py"
+    "tests/unit/test_use_cases.py",
+    "scripts/devops.py",
+    "scripts/delivery_artifact.py",
+    "scripts/devops_templates.py",
+    ".claude/skills/create-data-pipeline/references/knowledge-foundation.md",
+    "scripts/drawio_reference.py",
+    "docs/agentic/enterprise-cicd-guide.md",
+    "docs/agentic/microsoft-data-ai-foundation-guide.md"
   ],
   "shared_azure": [
     "scripts/platforms/azure_starter.py",
     "src/platform_runtime/snapshot.py",
-    "tests/unit/test_selected_azure_profile.py"
+    "tests/unit/test_selected_azure_profile.py",
+    "scripts/knowledge_foundation.py",
+    "scripts/graph_source.py",
+    "scripts/knowledge_publish.py",
+    "tests/unit/test_knowledge_foundation.py",
+    "infrastructure/knowledge-foundation/main.tf",
+    "infrastructure/knowledge-foundation/variables.tf",
+    "infrastructure/knowledge-foundation/README.md",
+    "scripts/knowledge_landing.py"
   ],
   "packs": {
     "aws-glue": [

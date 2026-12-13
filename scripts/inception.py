@@ -50,6 +50,7 @@ def snapshot(root):
     from scripts.increment import safe_file, digest
     root = Path(root).resolve()
     paths = [PLAN, BASE+'/platform-candidates.yaml', *(BASE+'/'+n for n in NOTES), 'docs/project/roadmap.md', 'docs/project/project-status.md']
+    if (root/'config/devops.yaml').exists(): paths.append('config/devops.yaml')
     for folder in ('docs/discovery/inputs', 'docs/discovery/meetings', 'docs/discovery/assessments'):
         base = root/folder
         if not base.exists(): continue
@@ -125,7 +126,10 @@ def assess(root):
     require(len(set(ids))==len(ids),'Duplicate technology options')
     selected=tech.get('selected'); require(selected is None or isinstance(selected,str) and selected in ids,'Selection must be assessed')
     require(text(tech.get('rationale')), 'Technology decision rationale required')
-    if p['project_type']!='assessment-only': require(selected in registry.PROFILE_IDS,'Select a supported profile for implementation; otherwise remain in assessment')
+    if p['project_type']!='assessment-only':
+        require(selected in registry.PROFILE_IDS,'Select a supported profile for implementation; otherwise remain in assessment')
+        from scripts.devops import read as read_devops
+        require(read_devops(root)['provider']!='pending','Select CI/CD provider before approval')
     increments=indexed(p.get('increments'),ID,'increment')
     if p['project_type']=='assessment-only': require(not increments,'Assessment-only has no implementation increments')
     else: require(bool(increments),'Propose at least one increment')

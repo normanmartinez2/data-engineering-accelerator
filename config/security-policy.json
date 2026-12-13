@@ -68,6 +68,10 @@
     {
       "regex": "\\b(?:scripts\\.activate_profile|scripts[/\\\\]activate_profile\\.py)\\b",
       "reason": "Human-only profile activation"
+    },
+    {
+      "regex": "\\b(?:scripts\\.knowledge_publish|scripts[/\\\\]knowledge_publish\\.py)\\s+publish\\b",
+      "reason": "Cloud index publication only by approved isolated operator/CI"
     }
   ],
   "protected_paths": [
@@ -149,7 +153,14 @@
     "scripts/init_project.py",
     "tests/unit/test_rc4_inception.py",
     "docs/discovery/inputs/**",
-    "docs/project/foundation/platform-candidates.yaml"
+    "docs/project/foundation/platform-candidates.yaml",
+    "config/devops.yaml",
+    "azure-pipelines*.yml",
+    "scripts/devops.py",
+    "scripts/devops_templates.py",
+    "scripts/knowledge_publish.py",
+    "scripts/delivery_artifact.py",
+    "tests/unit/test_knowledge_foundation.py"
   ],
   "permission_denies": [
     "Bash(terraform apply *)",

@@ -1,4 +1,4 @@
-# Enterprise Agentic Data Engineering Accelerator v1.0.0-rc4
+# Enterprise Agentic Data Engineering Accelerator v1.0.0-rc5
 
 **Release candidate — no cloud or native Claude Code certification yet.** See [enterprise release verification](docs/agentic/enterprise-release-guide.md).
 
@@ -93,3 +93,16 @@ Install `python -m pip install -e '.[verification]'` in an isolated environment,
 
 ## Start incremental development
 [Practical guide](docs/agentic/end-to-end-delivery-guide.md) · [DEV operator contract](docs/agentic/incremental-dev-guide.md). DEV tests happen inside G4, with independent increment approvals, scoped authorizations and QA. Existing workloads are published by a human operator; the broker does not deploy.
+
+## RC5 — DevOps provider and Microsoft knowledge foundation
+
+Use `config/devops.yaml` to identify the selected CI/CD provider. Read `docs/agentic/enterprise-cicd-guide.md` for initialization, branch policies, artifact binding and controlled delivery. During neutral Discovery, the provider can remain pending until human review. For Azure document/database/search scope read `docs/agentic/microsoft-data-ai-foundation-guide.md` on demand. No automatic cloud deployment or production certification.
+
+## RC5 quick start
+
+- Run the local [Project Setup Wizard](PROJECT-WIZARD.md) to choose neutral Discovery or a data profile and a CI/CD provider independently. `--cicd-provider github|azure-devops|existing|pending` (pending Discovery only).
+- [Practical delivery guide (Spanish)](docs/agentic/practical-delivery-guide.md), [Enterprise CI/CD](docs/agentic/enterprise-cicd-guide.md), [Microsoft Data & AI Foundation](docs/agentic/microsoft-data-ai-foundation-guide.md).
+- Azure profiles export an optional knowledge workload reference; the synthetic local lab does not require cloud. Only the optional Search DEV release is newly automated; native pipeline publication and production promotion remain separately authorized.
+
+### Interactive RC5 guide
+Open `Data_Engineering_Accelerator_RC5_Guia_Interactiva.html` offline for the Spanish field guide. Use the English Project Setup Wizard to actually create projects. The field guide only generates commands.

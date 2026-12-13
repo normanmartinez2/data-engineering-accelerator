@@ -45,3 +45,7 @@ The implementation repo retains the original reviewed narrative files as-is; pro
 ## Continue implementation
 
 Open the new implementation repository, prepare its own Python environment and run `scripts.profile validate` and `scripts.claude_preflight`. Select a real workpack using `scripts.increment list`. G0 refines that specific increment using the global discovery. Proceed G1–G3; enable DEV early; G4 is the story-level local/DEV feedback loop; G5 independent acceptance; G6 release readiness. Follow `incremental-dev-guide.md` and `end-to-end-delivery-guide.md`. Cloud publishing/execution remains operator-mediated and unverified in managed services. No UAT/PROD automatic dispatch.
+
+## RC5 — DevOps provider and Microsoft knowledge foundation
+
+Use `config/devops.yaml` to identify the selected CI/CD provider. Read `docs/agentic/enterprise-cicd-guide.md` for initialization, branch policies, artifact binding and controlled delivery. During neutral Discovery, the provider can remain pending until human review. For Azure document/database/search scope read `docs/agentic/microsoft-data-ai-foundation-guide.md` on demand. No automatic cloud deployment or production certification.

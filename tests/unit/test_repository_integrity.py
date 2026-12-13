@@ -35,6 +35,9 @@ def test_agents_and_workflows():
 def test_critical_baseline_paths():
     registry.validate_workspace(ROOT)
     for path in ['src/datalake/customers.py','src/sql/gold/customer_counts.sql','docs/agentic/end-to-end-delivery-guide.md','.github/workflows/ci.yml','docs/agentic/validation-v1.0.0-rc1.md']:
+        if path=='.github/workflows/ci.yml' and registry.config(ROOT)['workspace']=='project':
+            from scripts.devops import read
+            if read(ROOT)['provider']!='github': continue
         assert (ROOT/path).is_file(),path
     if registry.config(ROOT)['workspace']=='project' and registry.active(ROOT)['id']=='aws-glue':
         for env in ('dev','uat','prod'): assert (ROOT/f'infrastructure/environments/{env}/main.tf').is_file()

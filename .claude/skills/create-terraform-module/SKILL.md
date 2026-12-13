@@ -17,3 +17,5 @@ description: Create reusable Terraform module. Use for matching repository tasks
 Follow root/scoped CLAUDE.md and context plan. G2 is design; production implementation requires G0–G3 and an authorized story. Preserve approvals, use only selected profile, report actual failures/skips, no cloud writes or self-approval. Stop on missing inputs.
 
 On demand: [previous detailed procedure](references/full-procedure.md) (v0.5 reference; current guardrails take precedence).
+
+For a Microsoft knowledge workload, read `docs/agentic/microsoft-data-ai-foundation-guide.md` and the optional knowledge-foundation Terraform root when present. Do not deploy from Claude Code.

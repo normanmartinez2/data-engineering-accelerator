@@ -1,3 +1,7 @@
+# RC5 active delivery guide
+
+Read [Enterprise CI/CD](enterprise-cicd-guide.md) and [Microsoft Data & AI Foundation](microsoft-data-ai-foundation-guide.md) for RC5 provider selection and new references. These supersede older GitHub-only and deployment statements below. G0–G6 and RC4 Inception/RC3 continuous DEV remain active.
+
 # Guía práctica de desarrollo — v1.0-RC4
 
 ## De cero a un proyecto Data Engineering con Claude Code y pruebas continuas en DEV

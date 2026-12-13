@@ -69,8 +69,10 @@ def export_plan(root, name, cloud, platform):
     return {'schema_version':2,'workspace':'project','project':name,'cloud':cloud,'platform':platform,'profile':pid},files
 
 
-def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mode="standard",project_type='greenfield',client='',description=''):
+def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mode="standard",project_type='greenfield',client='',description='',cicd_provider='github',infrastructure_strategy='terraform',delivery_strategy='controlled'):
     from scripts.delivery_mode import describe
+    from scripts import devops
+    dc=devops.configuration(cicd_provider,infrastructure_strategy,delivery_strategy)
     describe(delivery_mode)
     root=Path(root).resolve(); dest=Path(destination).expanduser().resolve()
     if dest==root or dest.is_relative_to(root) or root.is_relative_to(dest):
@@ -78,10 +80,11 @@ def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mod
     if dest.exists() or dest.is_symlink(): raise registry.ProfileError(f'Destination already exists; no files changed: {dest}')
     if not dest.parent.is_dir(): raise registry.ProfileError('Destination parent must exist')
     if cloud is None and platform is None:
-        return initialize_discovery(root,name,dest,dry_run=dry_run,delivery_mode=delivery_mode,project_type=project_type,client=client,description=description)
+        return initialize_discovery(root,name,dest,dry_run=dry_run,delivery_mode=delivery_mode,project_type=project_type,client=client,description=description,cicd_provider=cicd_provider,infrastructure_strategy=infrastructure_strategy,delivery_strategy=delivery_strategy)
     if project_type=='assessment-only': raise registry.ProfileError('Assessment-only requires neutral discovery')
+    if cicd_provider=='pending': raise registry.ProfileError('Choose CI/CD provider for implementation')
     selection,files=export_plan(root,name,cloud,platform)
-    report={'selection':selection,'delivery_mode':delivery_mode,'destination':str(dest),'exported_template_files':len(files),'external_skills_installed':False,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
+    report={'selection':selection,'devops':dc,'delivery_mode':delivery_mode,'destination':str(dest),'exported_template_files':len(files),'external_skills_installed':False,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
     if dry_run: return report
     # Stage only our own new files; validate before publishing a complete directory.
     with tempfile.TemporaryDirectory(prefix='.accelerator-init-',dir=dest.parent) as temp:
@@ -112,7 +115,7 @@ def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mod
         d=registry.active(stage)
         status='Reference code/IaC; runtime validation remains required.' if d['status']=='reference' else 'Engineering starter: source templates and draft plans, no provisioned platform or active deployment workflow.'
         (stage/'README.md').write_text(
-            f'# {name}\n\nData Engineering Accelerator v1.0.0-rc4 · `{pid}` · Claude Code\n\n'
+            f'# {name}\n\nData Engineering Accelerator v1.0.0-rc5 · `{pid}` · Claude Code\n\n'
             f'Selected cloud: `{cloud}`; platform: `{platform}`; delivery mode: `{delivery_mode}`. {status} Selection is a candidate until human G2 approval.\n\n'
             '## Start in this repository\n\n'
             'Open VS Code at this root. Prepare Python 3.11 and Java 17 for local Spark.\n\n'
@@ -128,6 +131,7 @@ def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mod
         (stage/'profiles/README.md').write_text(f'# Selected technology profile: {pid}\n\nThis workspace contains only the selected profile, plus the shared Core. Read `{pid}/README.md`. Do not change cloud/platform by editing the selector; a migration requires approved design and testing.\n',encoding='utf-8',newline='\n')
         (stage/'docs/planning/current-status.md').write_text(f'# Current project status\n\n{name}: candidate `{pid}`. {status} No project gate approved. Use `python -m scripts.increment list` and the selected increment status. Next: review scope or use approved draft increments, then G0.\n',encoding='utf-8',newline='\n')
         (stage/'docs/planning/backlog.md').write_text('# Project backlog\n\nNo customer stories yet. Generate `docs/project/increments/<INC-ID>/stories.yaml` and the narrative backlog from approved requirements and design at G3. Synthetic demo and accelerator maintenance tasks are not customer scope.\n',encoding='utf-8',newline='\n')
+        devops.configure_project(stage,dc)
         registry.validate_workspace(stage,expected=selection['profile'])
         # Reserve the destination atomically; do not overwrite even an empty directory.
         try: dest.mkdir(exist_ok=False)
@@ -141,8 +145,9 @@ def initialize(root,name,cloud,platform,destination,*,dry_run=False,delivery_mod
     return report
 
 
-def initialize_discovery(root,name,destination,*,dry_run=False,delivery_mode='standard',project_type='greenfield',client='',description=''):
-    from scripts import inception
+def initialize_discovery(root,name,destination,*,dry_run=False,delivery_mode='standard',project_type='greenfield',client='',description='',cicd_provider='github',infrastructure_strategy='terraform',delivery_strategy='controlled'):
+    from scripts import inception,devops
+    dc=devops.configuration(cicd_provider,infrastructure_strategy,delivery_strategy)
     from scripts.delivery_mode import describe
     from scripts.increment import init_foundation
     describe(delivery_mode); name=registry.project_name(name)
@@ -154,14 +159,14 @@ def initialize_discovery(root,name,destination,*,dry_run=False,delivery_mode='st
     registry.validate_workspace(root)
     manifest=json.loads((root/MANIFEST).read_text(encoding='utf-8'))
     # Strict subset of the explicit common inventory: methodology only, no processing stack.
-    scripts={'__init__.py','profile_registry.py','profile.py','inception.py','increment.py','context_plan.py','delivery_mode.py','agent_guard.py','security_policy.py','claude_preflight.py','capabilities.py'}
+    scripts={'__init__.py','profile_registry.py','profile.py','inception.py','increment.py','context_plan.py','delivery_mode.py','agent_guard.py','security_policy.py','claude_preflight.py','capabilities.py','devops.py'}
     def include(rel):
         if rel.startswith(('.claude/','docs/','config/')):
             return not rel.startswith('docs/agentic/examples/') and not rel.startswith('docs/agentic/validation-')
         return rel in {'.gitignore','.gitattributes','.editorconfig','CLAUDE.md','README.md','profiles/core.yaml','profiles/README.md'} or rel in {'scripts/'+x for x in scripts}
     files={rel:_regular(root,rel) for rel in manifest['common'] if include(_exportable(rel))}
     selection={'schema_version':2,'workspace':'discovery','project':name,'cloud':None,'platform':None,'profile':None}
-    report={'selection':selection,'delivery_mode':delivery_mode,'project_type':project_type,'destination':str(dest),'exported_template_files':len(files),'increments':0,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
+    report={'selection':selection,'devops':dc,'delivery_mode':delivery_mode,'project_type':project_type,'destination':str(dest),'exported_template_files':len(files),'increments':0,'cloud_resources_created':False,'git_initialized':False,'dry_run':dry_run}
     if dry_run:return report
     with tempfile.TemporaryDirectory(prefix='.dea-discovery-',dir=dest.parent) as temp:
         stage=Path(temp)/'project'; stage.mkdir()
@@ -169,6 +174,7 @@ def initialize_discovery(root,name,destination,*,dry_run=False,delivery_mode='st
             target=stage/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,target)
         inception.write(stage/'config/project-profile.yaml',selection)
         inception.write(stage/'config/delivery-mode.yaml',{'schema_version':1,'mode':delivery_mode})
+        devops.write(stage,dc)
         init_foundation(stage); inception.initialize_records(stage,project_type,client,description)
         from scripts.capabilities import describe as describe_capabilities
         candidates=[]
@@ -205,6 +211,7 @@ def _choose(prompt,options):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--discovery',action='store_true',help='Initialize without cloud or platform'); p.add_argument('--project-type',choices=['greenfield','evolution','migration','assessment-only']); p.add_argument('--client',default=''); p.add_argument('--description',default=''); p.add_argument('--delivery-mode',choices=['lightweight','standard','enterprise']); p.add_argument('--name'); p.add_argument('--cloud',choices=['aws','azure']); p.add_argument('--platform',choices=['glue','native','fabric','databricks']); p.add_argument('--destination',type=Path); p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--cicd-provider',choices=['github','azure-devops','existing','pending']); p.add_argument('--infrastructure-strategy',choices=['terraform','existing','pending'],default='terraform'); p.add_argument('--delivery-strategy',choices=['controlled','manual','existing'],default='controlled')
     a=p.parse_args(argv)
     try:
         interactive=sys.stdin.isatty() and not all((a.name,a.destination,a.discovery or (a.cloud and a.platform)))
@@ -224,7 +231,8 @@ def main(argv=None):
             if not a.client: a.client=input('Client (optional alias): ').strip()
             if not a.description: a.description=input('Initial description (optional): ').strip()
         if not a.discovery and a.project_type=='assessment-only': raise registry.ProfileError('Assessment-only requires --discovery')
-        kwargs={'delivery_mode':a.delivery_mode,'project_type':a.project_type or 'greenfield','client':a.client,'description':a.description}
+        if not a.cicd_provider: a.cicd_provider=_choose('CI/CD provider: ',[(x,x) for x in ('github','azure-devops','existing')+ (('pending',) if a.discovery else ())]) if interactive else 'github'
+        kwargs={'cicd_provider':a.cicd_provider,'infrastructure_strategy':a.infrastructure_strategy,'delivery_strategy':a.delivery_strategy,'delivery_mode':a.delivery_mode,'project_type':a.project_type or 'greenfield','client':a.client,'description':a.description}
         if interactive and not a.dry_run:
             print(json.dumps(initialize(ROOT,a.name,a.cloud,a.platform,a.destination,dry_run=True,**kwargs),indent=2,ensure_ascii=False))
             if input('Create this new project? [y/N]: ').strip().lower() not in ('y','yes','s','si','sí'):

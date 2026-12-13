@@ -21,3 +21,5 @@ Follow root/scoped CLAUDE.md and context plan. G2 is design; production implemen
 On demand: [previous detailed procedure](references/full-procedure.md) (v0.5 reference; current guardrails take precedence).
 
 Compile the pipeline graph and assess required capabilities; `--target delta` includes Delta MERGE. Required gaps become approved design/backlog decisions, not assumed coverage.
+
+For an approved incremental DAG, optionally generate an editable Draw.io document with `python -m scripts.drawio_reference --manifest <approved-yaml> --destination <new.drawio>`. Inspect the XML and visually review the file in Draw.io. This helper covers DAGs, not arbitrary architecture diagrams; do not infer missing components.

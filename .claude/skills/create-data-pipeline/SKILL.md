@@ -19,3 +19,5 @@ Follow root/scoped CLAUDE.md and context plan. G2 is design; production implemen
 On demand: [previous detailed procedure](references/full-procedure.md) (v0.5 reference; current guardrails take precedence). [Technical patterns](references/technical-patterns.md).
 
 For metadata-driven incremental design, compile `scripts.pipeline_plan` and use `docs/agentic/capability-driven-engineering.md` on demand; reconcile the manifest with approved PL/DS/MAP/BR IDs. No generated cloud resources.
+
+For Microsoft document/database ingestion or AI Search, load `references/knowledge-foundation.md` on demand. Keep source authorization separate from ingestion identity.

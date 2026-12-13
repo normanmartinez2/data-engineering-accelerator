@@ -225,7 +225,10 @@ def validate_workspace(root=ROOT,expected=None):
         return {'id':None,'status':'factory','cloud':None}
     data=require_active(root,expected)
     if available_ids(root)!=(data['id'],): raise ProfileError('Project contains non-selected descriptors')
+    from scripts import devops
+    dc=devops.validate(root)
     for rel in data['required_paths']:
+        if rel.startswith('.github/workflows/') and dc['provider']!='github': continue
         if not _path(root,rel).exists(): raise ProfileError(f'Missing required asset: {rel}')
     specific=[s for entries in data['profile_skills'].values() for s in entries]
     for skill in specific: _skill(root,skill)
