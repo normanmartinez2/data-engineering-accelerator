@@ -1,0 +1,73 @@
+rules:
+- id: BR-001
+  status: draft
+  description: Trim ID and reject blank/null
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 1
+  behavior:
+    transform: trim; missing_customer_id
+  use_case_refs:
+  - UC-001
+- id: BR-002
+  status: draft
+  description: Normalize and validate email
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 2
+  behavior:
+    transform: trim lower; invalid_email
+  use_case_refs:
+  - UC-001
+- id: BR-003
+  status: draft
+  description: Normalize country and validate two letters
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 3
+  behavior:
+    transform: trim upper; invalid_country
+  use_case_refs:
+  - UC-001
+- id: BR-004
+  status: draft
+  description: Parse UTC timestamp
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 4
+  behavior:
+    transform: try_to_timestamp; invalid_timestamp
+  use_case_refs:
+  - UC-001
+- id: BR-005
+  status: draft
+  description: Keep latest valid; quarantine duplicates
+  requirement_refs:
+  - FR-001
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 5
+  behavior:
+    transform: timestamp desc, email asc, country asc; duplicate
+  use_case_refs:
+  - UC-001
+- id: BR-006
+  status: draft
+  description: Count clean customers per country
+  requirement_refs:
+  - FR-002
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 6
+  behavior:
+    transform: group by country count(*)
+  use_case_refs:
+  - UC-001

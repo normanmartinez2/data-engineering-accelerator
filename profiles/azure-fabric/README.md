@@ -1,0 +1,2 @@
+# Microsoft Fabric reference
+Batch Customer Order Analytics on OneLake Delta; three generated notebooks, a three-activity pipeline, offline create-only REST renderer, local Delta lab and independent QA. See `docs/agentic/fabric-reference-guide.md`. No Fabric deployment, Spark or native Claude certification is claimed. Shared local incremental engine remains SQLite, not Fabric native. No managed production release.

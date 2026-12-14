@@ -1,0 +1,22 @@
+stage: requirements
+gate: G1
+requires_approved:
+- G0
+agents:
+- business-analyst
+- observability-engineer
+skills:
+- requirements-engineering
+- extract-business-rules
+- create-use-case
+outputs:
+- requirements.yaml
+- rules.yaml
+- requirements-summary.md
+- use-cases.yaml
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G1
+stop_for_human_review: true
+deploy_allowed: false
+optional_skills:
+- observability-assessment

@@ -1,0 +1,31 @@
+stage: validation
+gate: G5
+requires_approved:
+- G0
+- G1
+- G2
+- G3
+- G4
+agents:
+- qa-engineer
+- security-reviewer
+- devops-engineer
+- observability-engineer
+skills:
+- review-security
+- review-data-quality
+- validate-traceability
+- review-definition-of-done
+- validate-transformation
+outputs:
+- traceability-report.md
+- definition-of-done-review.md
+- evidence.yaml
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G5
+stop_for_human_review: true
+deploy_allowed: false
+optional_skills:
+- optimize-spark-job
+- observability-testing
+- incident-analysis

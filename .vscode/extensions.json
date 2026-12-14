@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "hashicorp.terraform",
+    "openai.chatgpt",
+    "anthropic.claude-code",
+    "redhat.vscode-yaml"
+  ]
+}

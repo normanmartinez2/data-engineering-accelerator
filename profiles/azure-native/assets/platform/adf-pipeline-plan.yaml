@@ -1,0 +1,19 @@
+schema_version: 1
+kind: azure-native-reference-reviewed-put
+profile: azure-native
+status: reference
+stages:
+- bronze
+- silver
+- gold
+dependencies:
+  bronze: []
+  silver:
+  - bronze
+  gold:
+  - silver
+targets:
+- dev
+- uat
+deployment_enabled: false
+runtime_certified: false

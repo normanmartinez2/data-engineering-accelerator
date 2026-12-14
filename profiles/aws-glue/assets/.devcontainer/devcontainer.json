@@ -1,0 +1,7 @@
+{
+  "name": "Glue 5 local",
+  "image": "public.ecr.aws/glue/aws-glue-libs:5",
+  "containerEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}/src:${containerWorkspaceFolder}"
+  }
+}

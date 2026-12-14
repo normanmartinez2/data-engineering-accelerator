@@ -1,0 +1,3 @@
+# Azure Native infrastructure reference
+
+`azure/main.tf`, `variables.tf` and `example.tfvars.example` define the DEV/UAT AzureRM reference. Requires approved external private subnet/DNS zones and remote state, endpoint approval and separate Synapse RBAC for ADF. No secret values or live deployment. Terraform owns platform resources only; REST definitions own notebooks, linked service and pipeline. Follow `docs/agentic/azure-native-reference-guide.md` for staging, actual identity/network checks, validation and release. No production, no automatic apply. Provider validation and cloud execution remain pending.

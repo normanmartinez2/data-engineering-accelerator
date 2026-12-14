@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sequence": 2,
+  "sources": {
+    "customers": [
+      {
+        "customer_id": "C1",
+        "country": "FR",
+        "event_time": "2026-02-01T00:00:00Z"
+      }
+    ],
+    "products": [
+      {
+        "product_id": "P1",
+        "category": "Education",
+        "event_time": "2026-02-01T00:00:00Z"
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "O3",
+        "customer_id": "C1",
+        "product_id": "P1",
+        "amount_minor": 750,
+        "event_time": "2026-02-02T00:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+stories:
+- id: US-001
+  epic: EPIC-001
+  status: draft
+  description: Implement synthetic email normalization
+  owner_role: data-engineer
+  requirement_refs:
+  - FR-001
+  rule_refs:
+  - BR-001
+  mapping_refs:
+  - MAP-001
+  pipeline_refs:
+  - PL-001
+  test_refs:
+  - TC-001
+  depends_on: []
+  allowed_paths:
+  - src/datalake/example.py
+  - tests/unit/test_example.py
+  acceptance:
+  - TC-001 passes

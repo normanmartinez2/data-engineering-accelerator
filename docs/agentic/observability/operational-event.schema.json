@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "PIPELINE_STARTED",
+              "PIPELINE_COMPLETED",
+              "PIPELINE_FAILED",
+              "PIPELINE_CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pipeline_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "pipeline_run_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "pipeline_id",
+          "pipeline_run_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "JOB_STARTED",
+              "JOB_COMPLETED",
+              "JOB_FAILED",
+              "JOB_CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "job_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "job_run_id": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "job_run_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "PIPELINE_STARTED",
+              "JOB_STARTED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "STARTED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "PIPELINE_COMPLETED",
+              "JOB_COMPLETED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "SUCCESS"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "PIPELINE_FAILED",
+              "JOB_FAILED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "PIPELINE_CANCELLED",
+              "JOB_CANCELLED"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "CANCELLED"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Project contract starting point, not runtime emitter or proof of audit/security compliance. No free-form payloads. Review redaction and extensions in project. UTC timestamps require format validation.",
+  "properties": {
+    "attempt": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "code_version": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "component": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+    },
+    "correlation_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "environment": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 500,
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "event_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+    },
+    "event_timestamp": {
+      "format": "date-time",
+      "pattern": "Z$",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "PIPELINE_STARTED",
+        "PIPELINE_COMPLETED",
+        "PIPELINE_FAILED",
+        "PIPELINE_CANCELLED",
+        "JOB_STARTED",
+        "JOB_COMPLETED",
+        "JOB_FAILED",
+        "JOB_CANCELLED",
+        "DATASET_PROCESSED",
+        "DATA_QUALITY_RESULT",
+        "LINEAGE_RECORDED",
+        "SCHEMA_CHANGED",
+        "SECURITY_AUDIT",
+        "DEPLOYMENT",
+        "METRIC",
+        "ALERT",
+        "CUSTOM"
+      ]
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "pattern": "Z$",
+      "type": "string"
+    },
+    "job_id": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "job_run_id": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "maxProperties": 40,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "type": "object"
+    },
+    "native_run_id": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pipeline_id": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pipeline_run_id": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "severity": {
+      "enum": [
+        "DEBUG",
+        "INFO",
+        "WARN",
+        "ERROR",
+        "CRITICAL"
+      ]
+    },
+    "source_dataset": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_ref": {
+      "maxLength": 300,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "STARTED",
+        "SUCCESS",
+        "FAILED",
+        "CANCELLED",
+        "WARNING",
+        "UNKNOWN"
+      ]
+    },
+    "target_dataset": {
+      "maxLength": 160,
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_timestamp",
+    "project_id",
+    "environment",
+    "component",
+    "correlation_id",
+    "event_type",
+    "severity",
+    "status"
+  ],
+  "title": "DEA Operational Event baseline v1.0",
+  "type": "object"
+}

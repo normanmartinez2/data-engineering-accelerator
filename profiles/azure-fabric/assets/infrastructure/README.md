@@ -1,0 +1,2 @@
+# Fabric infrastructure boundary
+Tenant settings, capacity, DEV/UAT workspaces, identities, access, networking and runtime must be approved and provisioned externally. This profile renders Lakehouse/Notebook/DataPipeline create payloads; it does not provision Azure resources, capacity or workspace, and never deploys to PROD. Use dedicated empty reference Lakehouses. No Terraform equivalence is assumed.

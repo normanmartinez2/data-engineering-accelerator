@@ -1,0 +1,37 @@
+requirements:
+- id: FR-001
+  kind: functional
+  status: draft
+  description: Clean and validate customer rows; quarantine rejects.
+  owner: Synthetic owner (not approval)
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 1–5
+  acceptance:
+  - 6 input, 3 clean, 3 rejected; latest C001 wins
+  use_case_refs:
+  - UC-001
+- id: FR-002
+  kind: functional
+  status: draft
+  description: Publish valid customer counts per country.
+  owner: Synthetic owner (not approval)
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 6
+  acceptance:
+  - ES=2 and UY=1
+  use_case_refs:
+  - UC-001
+- id: NFR-001
+  kind: non-functional
+  status: draft
+  description: Sequential replay must preserve logical output.
+  owner: Synthetic owner (not approval)
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 7
+  acceptance:
+  - Two identical snapshots produce same logical result
+  use_case_refs:
+  - UC-001

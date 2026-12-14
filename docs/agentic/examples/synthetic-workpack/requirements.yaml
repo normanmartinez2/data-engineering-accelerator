@@ -1,0 +1,11 @@
+requirements:
+- id: FR-001
+  kind: functional
+  status: draft
+  description: Normalize email to lowercase and remove leading/trailing spaces
+  owner: Example business owner
+  source_refs:
+  - source_id: DOC-001
+    locator: Rule 1
+  acceptance:
+  - Input " A@EXAMPLE.TEST " maps to "a@example.test"

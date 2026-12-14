@@ -1,0 +1,3 @@
+# Project foundation and increments (RC4)
+
+Start neutral if platform or use cases are unknown. Use `foundation/inception.yaml`, global context, source documents and human review; no workpacks yet. See `docs/agentic/project-inception-guide.md`. Activation creates reviewed roadmap drafts, no approved gates. In implementation use `scripts.increment list` to select the actual increment. For a known-scope direct project create a draft with `scripts.increment create --id <INC-ID> --title <TITLE>`. Foundation holds shared decisions and environment readiness; each increment holds its own canonical records, stories, gates, QA and run receipts. Root workpack YAML retained for compatibility is not authoritative. Never copy legacy approvals to new increments without human review.

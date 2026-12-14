@@ -1,0 +1,35 @@
+schema_version: 1
+pipelines:
+  - id: dim_customer
+    operation: scd2
+    depends_on: []
+    source: customers
+    key: customer_id
+    event_time: event_time
+    columns: [customer_id, country, event_time]
+    column_types: {customer_id: string, country: string, event_time: string}
+  - id: dim_product
+    operation: scd1
+    depends_on: []
+    source: products
+    key: product_id
+    event_time: event_time
+    columns: [product_id, category, event_time]
+    column_types: {product_id: string, category: string, event_time: string}
+  - id: fact_orders
+    operation: upsert
+    depends_on: [dim_customer, dim_product]
+    source: orders
+    lookups: {dim_product: product_id}
+    key: order_id
+    event_time: event_time
+    columns: [order_id, customer_id, product_id, amount_minor, event_time]
+    column_types: {order_id: string, customer_id: string, product_id: string, amount_minor: integer, event_time: string}
+  - id: gold_country
+    operation: aggregate
+    depends_on: [dim_customer, fact_orders]
+    dimension: dim_customer
+    fact: fact_orders
+    join_key: customer_id
+    group_by: country
+    amount: amount_minor

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.parquet binary
+*.whl binary
+
+# Preserve approved upstream skill/notice bytes for hash lock
+/.claude/skills/databricks-*/** -text
+/docs/third-party/databricks-agent-skills/** -text
+
+# Evidence bytes must never be normalized by Git.
+*.log -text
+*.sqlite binary

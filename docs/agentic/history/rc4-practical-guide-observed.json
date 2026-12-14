@@ -1,0 +1,165 @@
+{
+  "synthetic_review_fixture": true,
+  "native_claude_executed": false,
+  "cloud_executed": false,
+  "checks": [
+    {
+      "module_args": [
+        "scripts.init_project",
+        "--discovery",
+        "--name",
+        "client-analytics",
+        "--project-type",
+        "greenfield",
+        "--delivery-mode",
+        "standard",
+        "--destination",
+        "/tmp/rc4-guide-discovery"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"selection\": {\n    \"schema_version\": 2,\n    \"workspace\": \"discovery\",\n    \"project\": \"client-analytics\",\n    \"cloud\": null,\n    \"platform\": null,\n    \"profile\": null\n  },\n  \"delivery_mode\": \"standard\",\n  \"project_type\": \"greenfield\",\n  \"destination\": \"/tmp/rc4-guide-discovery\",\n  \"exported_template_files\": 178,\n  \"increments\": 0,\n  \"cloud_resources_created\": false,\n  \"git_initialized\": false,\n  \"dry_run\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.profile",
+        "validate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"profile\": null,\n  \"status\": \"discovery\",\n  \"structural_validation\": \"passed\",\n  \"runtime_certified\": false,\n  \"cloud_release_authorized\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.inception",
+        "status"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"phase\": \"global-discovery\",\n  \"profile\": null,\n  \"project_type\": \"greenfield\",\n  \"proposed_use_cases\": 0,\n  \"proposed_increments\": 0,\n  \"implementation_increments\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.context_plan",
+        "--global-discovery"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"phase\": \"global-discovery\",\n  \"profile\": null,\n  \"increment\": null,\n  \"bootstrap\": [\n    \"CLAUDE.md\",\n    \"config/project-profile.yaml\",\n    \"docs/project/project-status.md\",\n    \"docs/project/foundation/inception.yaml\"\n  ],\n  \"task_paths\": [\n    \"docs/project/foundation/platform-candidates.yaml\",\n    \"docs/discovery/inputs/\",\n    \"docs/discovery/meetings/\",\n    \"docs/discovery/assessments/\",\n    \"docs/project/foundation/discovery.md\",\n    \"docs/project/foundation/architecture.md\",\n    \"docs/project/foundation/security.md\",\n    \"docs/project/roadmap.md\"\n  ],\n  \"skills\": [\n    \"discovery-assessment\",\n    \"analyze-source-system\",\n    \"requirements-engineering\",\n    \"create-use-case\",\n    \"architecture-review\",\n    \"review-security\",\n    \"analyze-dependencies\",\n    \"create-adr\"\n  ],\n  \"roles\": [\n    \"business-analyst\",\n    \"data-architect\",\n    \"security-reviewer\",\n    \"delivery-planner\",\n    \"cloud-infrastructure\"\n  ],\n  \"human_review_required\": true,\n  \"deployment_authorized\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.claude_preflight"
+      ],
+      "exit": 0,
+      "stdout": "Hook smoke: 4 checks passed with /opt/pyvenv/bin/python\nNOTE: factory/structural tooling only; physical project runtime requires Python 3.11.\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.inception",
+        "review-draft"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"project_type\": \"greenfield\",\n  \"selected_profile\": \"azure-databricks\",\n  \"increments\": [\n    {\n      \"id\": \"INC-001-customers\",\n      \"title\": \"Customer Analytics\",\n      \"outcome\": \"Validated Bronze, Silver and Gold customer counts\",\n      \"use_case_refs\": [\n        \"UC-001\"\n      ],\n      \"depends_on\": []\n    }\n  ],\n  \"use_cases\": [\n    {\n      \"id\": \"UC-001\",\n      \"title\": \"Customer distribution\",\n      \"objective\": \"Count valid customers by country\",\n      \"owner\": \"Synthetic commercial owner\",\n      \"priority\": 1,\n      \"priority_reason\": \"First small vertical slice\",\n      \"source_refs\": [\n        \"SRC-001\"\n      ]\n    }\n  ],\n  \"snapshot_sha256\": \"782b7834480eb39224e0865c83a25a70e5580d2d4b9be89af2f4759d8cf631db\",\n  \"source_files\": {\n    \"docs/discovery/assessments/README.md\": \"c7d43d3e528e84c331e4359020d56db71b8efeea2b063fc513a2079a27fa027e\",\n    \"docs/discovery/inputs/README.md\": \"00117cd0ff329e7321236bd243f4f1e12468c413e4a3b2723c3f9d929d5d0ba3\",\n    \"docs/discovery/inputs/brief.md\": \"4408c859fb97c7a0bb494fd4a9d1cccfa7f17d28e6ee46131a9ad6af5529c2f5\",\n    \"docs/discovery/meetings/README.md\": \"c7d43d3e528e84c331e4359020d56db71b8efeea2b063fc513a2079a27fa027e\",\n    \"docs/project/foundation/architecture.md\": \"2ff9123ab9cfcdc517999ce0f5494c0ac615abfbf60b86465750507fbf9869d6\",\n    \"docs/project/foundation/discovery.md\": \"65b1eaeb9fd9c44c4295b9c78f9908d65a9312555bf155546d132921b9a7e844\",\n    \"docs/project/foundation/inception.yaml\": \"8ea662970b1b00d734fb4609bf3129c3fee18875ecb44f114575d01ff001b4a4\",\n    \"docs/project/foundation/platform-candidates.yaml\": \"80f94ecd60843bbdb155720be8ccd8d2ac321580dadf8e7cccb6bce6869e87bb\",\n    \"docs/project/foundation/security.md\": \"5ae84240108849c4f9cd6a21dcf9eacf9c095241b48b6eacbe9f70a610ff8439\",\n    \"docs/project/project-status.md\": \"2f7b411b5896f9bba33ad5d4cb6b2fa326bef18248e2f114022920072e0dfac6\",\n    \"docs/project/roadmap.md\": \"1bad86201b532ac7a25a2d6c23c10273573e59cee3dd628e0ff602b6ff07df35\"\n  },\n  \"approval_granted\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.inception",
+        "check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"project_type\": \"greenfield\",\n  \"selected_profile\": \"azure-databricks\",\n  \"increments\": [\n    {\n      \"id\": \"INC-001-customers\",\n      \"title\": \"Customer Analytics\",\n      \"outcome\": \"Validated Bronze, Silver and Gold customer counts\",\n      \"use_case_refs\": [\n        \"UC-001\"\n      ],\n      \"depends_on\": []\n    }\n  ],\n  \"use_cases\": [\n    {\n      \"id\": \"UC-001\",\n      \"title\": \"Customer distribution\",\n      \"objective\": \"Count valid customers by country\",\n      \"owner\": \"Synthetic commercial owner\",\n      \"priority\": 1,\n      \"priority_reason\": \"First small vertical slice\",\n      \"source_refs\": [\n        \"SRC-001\"\n      ]\n    }\n  ],\n  \"snapshot_sha256\": \"782b7834480eb39224e0865c83a25a70e5580d2d4b9be89af2f4759d8cf631db\",\n  \"source_files\": {\n    \"docs/discovery/assessments/README.md\": \"c7d43d3e528e84c331e4359020d56db71b8efeea2b063fc513a2079a27fa027e\",\n    \"docs/discovery/inputs/README.md\": \"00117cd0ff329e7321236bd243f4f1e12468c413e4a3b2723c3f9d929d5d0ba3\",\n    \"docs/discovery/inputs/brief.md\": \"4408c859fb97c7a0bb494fd4a9d1cccfa7f17d28e6ee46131a9ad6af5529c2f5\",\n    \"docs/discovery/meetings/README.md\": \"c7d43d3e528e84c331e4359020d56db71b8efeea2b063fc513a2079a27fa027e\",\n    \"docs/project/foundation/architecture.md\": \"2ff9123ab9cfcdc517999ce0f5494c0ac615abfbf60b86465750507fbf9869d6\",\n    \"docs/project/foundation/discovery.md\": \"65b1eaeb9fd9c44c4295b9c78f9908d65a9312555bf155546d132921b9a7e844\",\n    \"docs/project/foundation/inception.yaml\": \"8ea662970b1b00d734fb4609bf3129c3fee18875ecb44f114575d01ff001b4a4\",\n    \"docs/project/foundation/platform-candidates.yaml\": \"80f94ecd60843bbdb155720be8ccd8d2ac321580dadf8e7cccb6bce6869e87bb\",\n    \"docs/project/foundation/security.md\": \"5ae84240108849c4f9cd6a21dcf9eacf9c095241b48b6eacbe9f70a610ff8439\",\n    \"docs/project/project-status.md\": \"2f7b411b5896f9bba33ad5d4cb6b2fa326bef18248e2f114022920072e0dfac6\",\n    \"docs/project/roadmap.md\": \"1bad86201b532ac7a25a2d6c23c10273573e59cee3dd628e0ff602b6ff07df35\"\n  },\n  \"approval_granted\": false,\n  \"review_verified\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.activate_profile",
+        "--source",
+        "/tmp/rc4-guide-discovery",
+        "--destination",
+        "/tmp/rc4-guide-implementation",
+        "--dry-run"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"client-analytics\",\n  \"profile\": \"azure-databricks\",\n  \"destination\": \"/tmp/rc4-guide-implementation\",\n  \"snapshot_sha256\": \"782b7834480eb39224e0865c83a25a70e5580d2d4b9be89af2f4759d8cf631db\",\n  \"draft_increments\": [\n    \"INC-001-customers\"\n  ],\n  \"dry_run\": true,\n  \"cloud_resources_created\": false,\n  \"gates_approved\": false,\n  \"source_modified\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.activate_profile",
+        "--source",
+        "/tmp/rc4-guide-discovery",
+        "--destination",
+        "/tmp/rc4-guide-implementation"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"project\": \"client-analytics\",\n  \"profile\": \"azure-databricks\",\n  \"destination\": \"/tmp/rc4-guide-implementation\",\n  \"snapshot_sha256\": \"782b7834480eb39224e0865c83a25a70e5580d2d4b9be89af2f4759d8cf631db\",\n  \"draft_increments\": [\n    \"INC-001-customers\"\n  ],\n  \"dry_run\": false,\n  \"cloud_resources_created\": false,\n  \"gates_approved\": false,\n  \"source_modified\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.profile",
+        "validate"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"profile\": \"azure-databricks\",\n  \"status\": \"reference\",\n  \"structural_validation\": \"passed\",\n  \"runtime_certified\": false,\n  \"cloud_release_authorized\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.profile",
+        "run",
+        "validate-metadata"
+      ],
+      "exit": 0,
+      "stdout": "Databricks reference metadata checks passed (not vendor validation).\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.profile",
+        "run",
+        "build"
+      ],
+      "exit": 0,
+      "stdout": "Databricks reference metadata checks passed (not vendor validation).\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.increment",
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"increments\": {\n    \"INC-001-customers\": []\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.context_plan",
+        "--increment",
+        "INC-001-customers",
+        "--gate",
+        "G0"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"increment\": \"INC-001-customers\",\n  \"workpack\": \"docs/project/increments/INC-001-customers\",\n  \"delivery_mode\": \"standard\",\n  \"review_sessions\": [\n    {\n      \"name\": \"gate-0\",\n      \"gates\": [\n        \"G0\"\n      ]\n    },\n    {\n      \"name\": \"gate-1\",\n      \"gates\": [\n        \"G1\"\n      ]\n    },\n    {\n      \"name\": \"gate-2\",\n      \"gates\": [\n        \"G2\"\n      ]\n    },\n    {\n      \"name\": \"gate-3\",\n      \"gates\": [\n        \"G3\"\n      ]\n    },\n    {\n      \"name\": \"gate-4\",\n      \"gates\": [\n        \"G4\"\n      ]\n    },\n    {\n      \"name\": \"gate-5\",\n      \"gates\": [\n        \"G5\"\n      ]\n    },\n    {\n      \"name\": \"gate-6\",\n      \"gates\": [\n        \"G6\"\n      ]\n    }\n  ],\n  \"gate\": \"G0\",\n  \"profile\": \"azure-databricks\",\n  \"bootstrap\": [\n    \"config/delivery-mode.yaml\",\n    \"CLAUDE.md\",\n    \"config/project-profile.yaml\",\n    \"docs/standards/context-loading.md\",\n    \"docs/project/increments/INC-001-customers/status.md\",\n    \"docs/project/increments/INC-001-customers/gates.yaml\",\n    \"docs/project/project-status.md\",\n    \"docs/project/foundation/architecture.md\",\n    \"docs/project/increments/INC-001-customers/increment.yaml\",\n    \"docs/project/foundation/inception.yaml\",\n    \"docs/project/foundation/activation.yaml\"\n  ],\n  \"task_paths\": [\n    \"docs/project/increments/INC-001-customers/sources.yaml\",\n    \"docs/project/increments/INC-001-customers/gaps.yaml\",\n    \"docs/project/foundation/discovery.md\",\n    \"docs/agentic/workflows/discovery.yaml\"\n  ],\n  \"technology\": [\n    \"profiles/azure-databricks/capabilities.yaml\",\n    \"profiles/azure-databricks/README.md\",\n    \"docs/standards/platform-boundaries.md\"\n  ],\n  \"candidate_skills\": [\n    \"discovery-assessment\"\n  ],\n  \"candidate_roles\": [\n    \"business-analyst\",\n    \"data-architect\",\n    \"data-engineer\",\n    \"security-reviewer\",\n    \"qa-engineer\",\n    \"cloud-infrastructure\"\n  ],\n  \"selected_story\": null,\n  \"missing_paths\": [],\n  \"on_demand\": [\n    \"docs/agentic/end-to-end-delivery-guide.md\",\n    \"docs/agentic/artifact-catalog.md\",\n    \"docs/agentic/quality-gates.md\",\n    \"selected skill references and scoped CLAUDE.md\"\n  ],\n  \"excluded\": [\n    \"docs/agentic/history/\",\n    \"historical validation reports\",\n    \"other platform profiles\",\n    \"unrelated skills\",\n    \"private source contents (unless authorized)\"\n  ],\n  \"instructions\": \"Read only matching records and their dependencies. This plan is advisory, never an approval or execution. Check actual human gates and allowed paths before changes.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "module_args": [
+        "scripts.increment",
+        "check",
+        "--id",
+        "INC-001-customers",
+        "--gate",
+        "G0"
+      ],
+      "exit": 2,
+      "stdout": "{\n  \"ready\": false,\n  \"errors\": [\n    \"No authorized source registered\",\n    \"Missing narrative: discovery-assessment.md\"\n  ],\n  \"approval_granted\": false\n}\n",
+      "stderr": ""
+    }
+  ]
+}

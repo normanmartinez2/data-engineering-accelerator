@@ -1,0 +1,20 @@
+schema_version: 1
+kind: fabric-reference-create-only
+profile: azure-fabric
+status: reference
+stages:
+- bronze
+- silver
+- gold
+dependencies:
+  bronze: []
+  silver:
+  - bronze
+  gold:
+  - silver
+targets:
+- dev
+- uat
+lakehouse_schemas: false
+deployment_enabled: false
+runtime_certified: false

@@ -1,0 +1,14 @@
+{
+  "dim_customer": [
+    {"customer_id":"C1","country":"ES","event_time":"2026-01-01T00:00:00Z","valid_from":"2026-01-01T00:00:00Z","valid_to":"2026-02-01T00:00:00Z","is_current":false,"last_event":"2026-01-01T00:00:00Z"},
+    {"customer_id":"C1","country":"FR","event_time":"2026-02-01T00:00:00Z","valid_from":"2026-02-01T00:00:00Z","valid_to":null,"is_current":true,"last_event":"2026-03-01T00:00:00Z"},
+    {"customer_id":"C2","country":"UY","event_time":"2026-01-01T00:00:00Z","valid_from":"2026-01-01T00:00:00Z","valid_to":null,"is_current":true,"last_event":"2026-01-01T00:00:00Z"}
+  ],
+  "dim_product": [{"product_id":"P1","category":"Education","event_time":"2026-02-01T00:00:00Z","last_event":"2026-02-01T00:00:00Z"}],
+  "fact_orders": [
+    {"order_id":"O1","customer_id":"C1","product_id":"P1","amount_minor":1250,"event_time":"2026-01-02T00:00:00Z","last_event":"2026-01-02T00:00:00Z"},
+    {"order_id":"O2","customer_id":"C2","product_id":"P1","amount_minor":2000,"event_time":"2026-01-02T00:00:00Z","last_event":"2026-01-02T00:00:00Z"},
+    {"order_id":"O3","customer_id":"C1","product_id":"P1","amount_minor":1000,"event_time":"2026-03-02T00:00:00Z","last_event":"2026-03-02T00:00:00Z"}
+  ],
+  "gold_country": [{"country":"ES","order_count":1,"revenue_minor":1250},{"country":"FR","order_count":1,"revenue_minor":1000},{"country":"UY","order_count":1,"revenue_minor":2000}]
+}

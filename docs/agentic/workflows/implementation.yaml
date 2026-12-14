@@ -1,0 +1,37 @@
+stage: implementation
+gate: G4
+requires_approved:
+- G0
+- G1
+- G2
+- G3
+agents:
+- data-engineer
+- cloud-infrastructure
+- devops-engineer
+- qa-engineer
+- observability-engineer
+skills:
+- create-pyspark-transformation
+- create-sql-transformation
+- create-data-pipeline
+- create-terraform-module
+- review-definition-of-done
+- validate-transformation
+outputs:
+- evidence.yaml
+- definition-of-done-review.md
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G4
+stop_for_human_review: true
+deploy_allowed: false
+skill_selection: Select PySpark and/or SQL based on approved mapping. Resolve technology
+  skills from the active profile; use only relevant skills. No unapproved cloud execution.
+optional_skills:
+- optimize-spark-job
+- pipeline-instrumentation
+- monitoring-and-alerting
+- observability-testing
+profile_skills: resolve-active-profile
+dev_execution: Separate human operator; reviewed DEV binding and scoped authorization;
+  no agent credentials or deployment.

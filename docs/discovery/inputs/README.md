@@ -1,0 +1,2 @@
+# Discovery inputs (local only)
+Place approved original architecture, scope, source and rule documents here. Do not change originals. Do not upload secrets, live PII or unauthorized client documents to GitHub or AI. This directory is ignored except this README. Record source IDs, version, owner, and exact section/page/row locators in the project workpack. If documents are not permitted for AI processing, use authorized sanitized summaries or mark the source inaccessible.

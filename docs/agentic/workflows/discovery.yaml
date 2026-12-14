@@ -1,0 +1,23 @@
+stage: discovery
+gate: G0
+requires_approved: []
+agents:
+- business-analyst
+- data-architect
+- data-engineer
+- security-reviewer
+- qa-engineer
+- cloud-infrastructure
+- observability-engineer
+skills:
+- discovery-assessment
+outputs:
+- sources.yaml
+- gaps.yaml
+- discovery-assessment.md
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G0
+stop_for_human_review: true
+deploy_allowed: false
+optional_skills:
+- observability-assessment

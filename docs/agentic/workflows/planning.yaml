@@ -1,0 +1,29 @@
+stage: planning
+gate: G3
+requires_approved:
+- G0
+- G1
+- G2
+agents:
+- delivery-planner
+- data-architect
+- qa-engineer
+- observability-engineer
+skills:
+- generate-backlog
+- analyze-dependencies
+- create-implementation-plan
+- validate-traceability
+outputs:
+- stories.yaml
+- dependencies.md
+- implementation-plan.md
+workpack: docs/project/increments/<INC-ID>
+validate: python -m scripts.increment check --id <INC-ID> --gate G3
+stop_for_human_review: true
+deploy_allowed: false
+dev_execution: Separate human operator; reviewed DEV binding and scoped authorization;
+  no agent credentials or deployment.
+optional_skills:
+- observability-design
+- observability-testing

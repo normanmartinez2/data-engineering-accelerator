@@ -1,0 +1,70 @@
+schema_version: 1
+pipelines:
+- id: equipment_history
+  operation: scd2
+  depends_on: []
+  source: equipment
+  key: equipment_id
+  event_time: event_time
+  columns:
+  - equipment_id
+  - site
+  - event_time
+  column_types:
+    equipment_id: string
+    site: string
+    event_time: string
+- id: sensor_readings
+  operation: upsert
+  depends_on:
+  - equipment_history
+  source: sensors
+  key: reading_id
+  event_time: event_time
+  columns:
+  - reading_id
+  - equipment_id
+  - vibration_milli
+  - event_time
+  column_types:
+    reading_id: string
+    equipment_id: string
+    vibration_milli: integer
+    event_time: string
+- id: maintenance_fact
+  operation: upsert
+  depends_on:
+  - equipment_history
+  source: maintenance
+  key: event_id
+  event_time: event_time
+  columns:
+  - event_id
+  - equipment_id
+  - cost_minor
+  - event_time
+  column_types:
+    event_id: string
+    equipment_id: string
+    cost_minor: integer
+    event_time: string
+- id: cost_by_site
+  operation: aggregate
+  depends_on:
+  - equipment_history
+  - maintenance_fact
+  dimension: equipment_history
+  fact: maintenance_fact
+  join_key: equipment_id
+  group_by: site
+  amount: cost_minor
+- id: vibration_by_site
+  operation: aggregate
+  depends_on:
+  - equipment_history
+  - sensor_readings
+  dimension: equipment_history
+  fact: sensor_readings
+  join_key: equipment_id
+  group_by: site
+  amount: vibration_milli

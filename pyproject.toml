@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "data-engineering-accelerator"
+version = "1.0.0rc9.post2"
+requires-python = ">=3.11,<3.15"
+dependencies = ["PyYAML>=6,<7"]
+[project.optional-dependencies]
+knowledge = ["pypdf>=5,<7", "python-docx>=1,<2", "openpyxl>=3.1,<4", "python-pptx>=1,<2"]
+test = ["pytest>=8,<9", "ruff>=0.9,<1", "nbformat>=5,<6"]
+aws-test = ["boto3>=1.35,<2"]
+verification = ["pytest>=8,<9", "boto3>=1.35,<2", "nbformat>=5,<6", "jsonschema>=4.23,<5"]
+delta = ["delta-spark==3.2.1"]
+spark = ["pyspark==3.5.4"]
+notebook = ["ipykernel>=6,<8", "nbformat>=5,<6", "nbclient>=0.10,<1"]
+parquet = ["pyarrow>=16,<22"]
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["datalake*", "platform_runtime*"]
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 120

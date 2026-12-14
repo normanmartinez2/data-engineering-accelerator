@@ -1,0 +1,26 @@
+schema_version: 1
+profile: azure-fabric
+status: reference
+format: delta
+stages:
+  bronze: []
+  silver:
+  - bronze
+  quarantine:
+  - silver
+  gold:
+  - silver
+environments:
+- dev
+- uat
+resource_ownership:
+  platform: Fabric tenant/capacity/workspace administrators and approved automation
+  application: Reviewed Fabric REST item definitions; no automatic create/update or
+    execution
+runtime_parameters:
+  source: null
+  bronze: null
+  silver: null
+  quarantine: null
+  gold: null
+cloud_deployment_ready: false

@@ -1,0 +1,131 @@
+{
+  "added": {
+    ".claude/skills/create-data-pipeline/references/knowledge-foundation.md": "70b51261d8bca54d7d36295242f0c5b5df1b2df2719a51a4a0df190ea5c2990c",
+    "Data_Engineering_Accelerator_RC5_Guia_Interactiva.html": "6624e47622e705622bbd79f1f4987d899c2aeffcc2ab33de558a23782960f5db",
+    "docs/agentic/enterprise-cicd-guide.md": "c53eb5636580fc867dd2421610e35b89e96926473abae21ace15aab9bd9269d8",
+    "docs/agentic/history/end-to-end-delivery-guide-v1.0.0-rc4.md": "dcb23ca78601e7a8f4a89bb8541bd091ff43b50d36137c477389ed97ba2cfa60",
+    "docs/agentic/microsoft-data-ai-foundation-guide.md": "f66a053b8703b72d6a73bb62fa6c7dc2d13a3aa0c0830794dddaea6a9bea1efc",
+    "docs/agentic/practical-delivery-guide.md": "9d1b825d12719d8b8f680e24d6afe2d717ef7bee0d11fa473a44229caa27ab17",
+    "docs/agentic/validation-v1.0.0-rc5.md": "8d283df78318bb1c07e65f546d599058fd60bd6c52812989742a6fdec64d88d8",
+    "profiles/shared/azure-spark/assets/infrastructure/knowledge-foundation/README.md": "59aabd11dd355dcab3c43111eb452b3b7c235b384733f6351582f521985d1189",
+    "profiles/shared/azure-spark/assets/infrastructure/knowledge-foundation/main.tf": "e20174d7bd3a12b1d6e78de546aa38046a36f480414bce75610adcc97dd77346",
+    "profiles/shared/azure-spark/assets/infrastructure/knowledge-foundation/variables.tf": "c1bcceeb3130683098a85723ce89ce1c9ccf48c1b76d2d48d2eb752058f801af",
+    "profiles/shared/azure-spark/assets/scripts/graph_source.py": "3af661fd38cfc4fc9ab5be39ac9fd509fae46cebd96e5d503470a7dfe13f0fe2",
+    "profiles/shared/azure-spark/assets/scripts/knowledge_foundation.py": "c3c1a95a38ba14c700bf07f2641ca3d995deaaacb9914231fb78a02520e8699a",
+    "profiles/shared/azure-spark/assets/scripts/knowledge_landing.py": "cfa6397051f099f838274644216b67ba6101d1a9a333b12049a9e81e5afd70e7",
+    "profiles/shared/azure-spark/assets/scripts/knowledge_publish.py": "17871ff50d6bfbdf1848bb3d985b75e1e1be650c3450cb3f66d970388a69e8ae",
+    "profiles/shared/azure-spark/assets/tests/unit/test_knowledge_foundation.py": "16fb3c48780e7db53ef9c5e8288cf7db1950fdcedf6a6d7dd5564bdb3a9f8d80",
+    "scripts/delivery_artifact.py": "d2e9146747f5912a0bb8ca1f93e5726edbe57aaf83057bc9b249fc6c26fa35d9",
+    "scripts/devops.py": "bf5d6ac85b4229e6c1d9de163486b4a2eaad2c0b046d13855ab5e4d5895d9eee",
+    "scripts/devops_templates.py": "a2ea9d475dba9c5bf1a05fc5d9a0bdad502cff05a9331c5249e3c97550da697c",
+    "scripts/drawio_reference.py": "aca338ae11d82c48bcf36760129161a4f9e4c0fe59291340d2151a14130acaf9",
+    "tests/unit/test_rc5_devops.py": "40a31a34cb4d937069941e49bbe34ba5174d0e7303dc533f735ff17572efb848"
+  },
+  "baseline": "RC4 with Project Setup Wizard",
+  "baseline_files": 565,
+  "modified": {
+    ".claude/agents/devops-engineer.md": {
+      "after": "51449b48cc92dcdb9c320bfbc8d8376534b1960152c13535d1ccaced95398f80",
+      "before": "bb267ed9e467830be65a62de0487b982362344303cf83f50eefaf523edfe43e4"
+    },
+    ".claude/settings.json": {
+      "after": "cde81f6c983dcf3f98a7b0473aaccfb4039495725d084d5c8ce87386a2f5853f",
+      "before": "b1a13a80b304f13e89867057642de8de33cc2f47ff774d7ff50ac8b81e11313d"
+    },
+    ".claude/skills/architecture-review/SKILL.md": {
+      "after": "9cf0e116677ebb1c8cb4d6b6d8fe6da89a54fb25959ad112d37f2960d664a565",
+      "before": "0883f12167a38029f5acab92782f8abcf0cc896eef17790579abd03895c233fe"
+    },
+    ".claude/skills/create-data-pipeline/SKILL.md": {
+      "after": "e5c969b4f948d92588820edeff41e0978a6b1440e8b596a6fcb0401d416e0be2",
+      "before": "ac0289dcb03f3d7144b4264cbb51ecc27498bd9b5ff7acad40f23bb7b4f67f1d"
+    },
+    ".claude/skills/create-terraform-module/SKILL.md": {
+      "after": "b8e82ee2969d8d81fa5fea32c2f898916691f7d927c0b749a1eebc770b46f7d5",
+      "before": "629ee490d3302f87952df520068783f65498019283232e759c53e99f3394a858"
+    },
+    ".claude/skills/review-security/SKILL.md": {
+      "after": "2212141572399cbfa740064418c16f49bab378346d14b04cedb6b9672dfbd8ba",
+      "before": "3aeaf75800f971d1f7343b5e94cb204d4fa0fd8e27a76de6b9305acd74a85f38"
+    },
+    "CHANGELOG.md": {
+      "after": "7eae788bd5abffb447737b90af3fe4b580a1a9ab4c9e78c1912fc1eb18716e10",
+      "before": "4be419f19860aeadb45bd0cb0f7eddcae32a1d1c157aa7083ba72752fa498ac3"
+    },
+    "CLAUDE.md": {
+      "after": "bb9183a73d642ff71459db3f35125f9eaf347bce9bb1fe6fa744e7e1ed4c5944",
+      "before": "382c23a8bc2949c3efd9f587b2168594a75aeddb5f7dd4a49a7dbb6aea8aee1f"
+    },
+    "PROJECT-WIZARD.md": {
+      "after": "40b1277c342180385ed5077be49d42158b6e9e8b584cff44d0e168ebcb12fef4",
+      "before": "bffdfae4bf9881566a7dc0b49424f3ed7d5b8a306b0a33b90c818f43bfddeaca"
+    },
+    "README.md": {
+      "after": "5a1d4dfdf6e1631ab6e6d4587384d8a0b4b1741b982e111510f9757d6e7f55f4",
+      "before": "13b4332f3629a42b1c56873b1fa2f1c6c73ca621825735fea4637f48d0d4c2c9"
+    },
+    "Start_Project_Wizard.cmd": {
+      "after": "345c6d3ccbbb27b72372477c63a630fe868ae0df7e64095bc3c7ee92c74acaa8",
+      "before": "31b2a88bb82b301fd8a197e19ac67eedf64548bda1c461ac8df85b61962dd140"
+    },
+    "config/security-policy.json": {
+      "after": "dca0a163acb97bfc191abcd0c9bbdc7f524d13a6c829f8aa1576053427b3bdb6",
+      "before": "d7810d2fc531a41a501626f3343622d4987c8aec530045b8e50ef482ca22e5bb"
+    },
+    "docs/agentic/end-to-end-delivery-guide.md": {
+      "after": "10fa81f365a5ed5d955e84cfc55c227d7d661b07244f78ba53b13ffe8a470515",
+      "before": "dcb23ca78601e7a8f4a89bb8541bd091ff43b50d36137c477389ed97ba2cfa60"
+    },
+    "docs/agentic/enterprise-release-guide.md": {
+      "after": "80799c7a1d630057ac5f8bd0a91abababd757d891a107992a83a074aa0de2a04",
+      "before": "b4b976891547a67a9a0951a435bee970fac03dd3fd2f0392fecc4beabe047d0b"
+    },
+    "docs/agentic/project-inception-guide.md": {
+      "after": "8dfa2070ba58b9631aca1fb20dd53020abcfcd3d02ba0c95c421bd500d932636",
+      "before": "668eede068ce849811384e6fa76006e4b3b6d80c0462909caa6140ef4cc3fd06"
+    },
+    "profiles/export-manifest.json": {
+      "after": "2166a0f91265105e8ad81415a8338911f0a752cbd07e20bb003f45831d0fbdc8",
+      "before": "8489a9ba00575fddb1ad52a589980b452309623ee07570a5a313285b1a63e639"
+    },
+    "project-wizard.html": {
+      "after": "45b14f71fa54cc9df66c7c2a15b9ff106e92f9958aa73c652af77a4f595a68cd",
+      "before": "a434959660ad0f15fde5d8c414430ba98dfad70ff8a0ae2a8ea73338b44235ee"
+    },
+    "pyproject.toml": {
+      "after": "78f6cb76458a46785c4321cf3851ae05ed901a2cd2a01565418914727a7483e2",
+      "before": "e14cd1af6ee1d44b84bf5311a616ede14607aad86274981956586b468de521e7"
+    },
+    "scripts/activate_profile.py": {
+      "after": "0849f4fe91b3c4e56f6c7c77b7b303a8f771807da693c0eb749367e8c2affd84",
+      "before": "c51a2f07d929725c5d942ce54f0d832e33a24c18b7c09a00f8dc948bbed1979c"
+    },
+    "scripts/inception.py": {
+      "after": "b302442b5e12ea3a69d571d1126d57dfd104e9e266dd4df0c9c5c5539fa14bbe",
+      "before": "d0341bd0c9956675adcf22691902e151a3857a93183523d82ccb37dab29027d0"
+    },
+    "scripts/init_project.py": {
+      "after": "eb8954a6c1f13efabdc20a49fb9511ba8d094f8fe502e05eeed09a0a0316dbd2",
+      "before": "b480dc47171047583b9123a1ab0e001afa69d303b686fefc4d29d2b22f838909"
+    },
+    "scripts/profile_registry.py": {
+      "after": "ed49ebc56aced37a2ef408906b6068f375d05a1733f5ad1a894f5884164a3891",
+      "before": "591c3deaa8ce2bed19c16a47972f70eb89903975584657f284f9edf6bc1abe73"
+    },
+    "scripts/project_wizard.py": {
+      "after": "de6160ed3a33770ade53b3e3788ad3cd243c9958b520cd84bd2ee9051973b279",
+      "before": "431eba656c5c63b2da19d2c5b726b40172f9b89545e1e725f66f32c2320ddbeb"
+    },
+    "scripts/release_check.py": {
+      "after": "3a288a2e6bbaba433e2b9099f0e4c51e0055ce03bc60b99d097e7d4b28d044b3",
+      "before": "f30b7c81b3f3f491c0e5ec359052ce7011b219eee1ea61e695d0c6053f07c796"
+    },
+    "tests/unit/test_repository_integrity.py": {
+      "after": "3f1fa89f131e22633ef6a3d12c33449b87f6e15b57e7acd80049ce3cf8de9a71",
+      "before": "f39a0fec88fc21fd6ed0af0e94af88c222fc22eebcd19f5bbc5595b6254be594"
+    }
+  },
+  "note": "Inventory itself excluded from content hashes.",
+  "removed": [],
+  "unchanged": 540
+}

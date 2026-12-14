@@ -1,0 +1,22 @@
+name: customers
+mode: serialized-full-snapshot
+stages:
+  bronze:
+    source_layer: bronze
+    source_prefix: raw/customers/customers.csv
+    target_layer: bronze
+    target_prefix: staged/customers/
+    depends_on: []
+  silver:
+    source_layer: bronze
+    source_prefix: staged/customers/
+    target_layer: silver
+    target_prefix: customers/
+    depends_on: [bronze]
+  gold:
+    source_layer: silver
+    source_prefix: customers/
+    target_layer: gold
+    target_prefix: customer_analytics/
+    depends_on: [silver]
+quarantine_prefix: customers/

@@ -1,0 +1,65 @@
+resources:
+  jobs:
+    customer_order_reference:
+      name: ${bundle.target}-${var.catalog}-customer-order-reference
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      tasks:
+      - task_key: bronze
+        existing_cluster_id: ${var.cluster_id}
+        timeout_seconds: 1200
+        max_retries: 0
+        python_wheel_task:
+          package_name: dea_databricks_reference
+          entry_point: run
+          parameters:
+          - --stage
+          - bronze
+          - --catalog
+          - ${var.catalog}
+          - --target
+          - ${bundle.target}
+          - --confirm-synthetic
+          - 'yes'
+        libraries:
+        - whl: ../dist/dea_databricks_reference-0.7.0-py3-none-any.whl
+      - task_key: silver
+        existing_cluster_id: ${var.cluster_id}
+        timeout_seconds: 1200
+        max_retries: 0
+        python_wheel_task:
+          package_name: dea_databricks_reference
+          entry_point: run
+          parameters:
+          - --stage
+          - silver
+          - --catalog
+          - ${var.catalog}
+          - --target
+          - ${bundle.target}
+          - --confirm-synthetic
+          - 'yes'
+        libraries:
+        - whl: ../dist/dea_databricks_reference-0.7.0-py3-none-any.whl
+        depends_on:
+        - task_key: bronze
+      - task_key: gold
+        existing_cluster_id: ${var.cluster_id}
+        timeout_seconds: 1200
+        max_retries: 0
+        python_wheel_task:
+          package_name: dea_databricks_reference
+          entry_point: run
+          parameters:
+          - --stage
+          - gold
+          - --catalog
+          - ${var.catalog}
+          - --target
+          - ${bundle.target}
+          - --confirm-synthetic
+          - 'yes'
+        libraries:
+        - whl: ../dist/dea_databricks_reference-0.7.0-py3-none-any.whl
+        depends_on:
+        - task_key: silver

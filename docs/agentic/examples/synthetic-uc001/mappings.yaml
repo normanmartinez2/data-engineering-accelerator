@@ -1,0 +1,53 @@
+mappings:
+- id: MAP-001
+  status: draft
+  source_dataset: DS-002
+  target_dataset: DS-003
+  rule_refs:
+  - BR-001
+  - BR-002
+  - BR-003
+  - BR-004
+  - BR-005
+  fields:
+  - source: customer_id
+    target: customer_id
+    transform: trim and validate
+    rule_refs:
+    - BR-001
+  - source: email
+    target: email
+    transform: trim lower validate
+    rule_refs:
+    - BR-002
+  - source: country
+    target: country
+    transform: trim upper validate
+    rule_refs:
+    - BR-003
+  - source: updated_at
+    target: updated_at
+    transform: parse UTC
+    rule_refs:
+    - BR-004
+  use_case_refs:
+  - UC-001
+- id: MAP-002
+  status: draft
+  source_dataset: DS-003
+  target_dataset: DS-005
+  rule_refs:
+  - BR-006
+  fields:
+  - source: country
+    target: country
+    transform: group key
+    rule_refs:
+    - BR-006
+  - source: null
+    target: customer_count
+    transform: count(*) by country
+    rule_refs:
+    - BR-006
+  use_case_refs:
+  - UC-001

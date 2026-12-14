@@ -1,0 +1,25 @@
+schema_version: 1
+profile: azure-native
+status: reference
+format: delta
+stages:
+  bronze: []
+  silver:
+  - bronze
+  quarantine:
+  - silver
+  gold:
+  - silver
+environments:
+- dev
+- uat
+resource_ownership:
+  platform: AzureRM Terraform; external landing zone and private endpoint approvals
+  application: Reviewed Synapse and ADF REST PUT definitions; no automatic create/update/run
+runtime_parameters:
+  source: null
+  bronze: null
+  silver: null
+  quarantine: null
+  gold: null
+cloud_deployment_ready: false

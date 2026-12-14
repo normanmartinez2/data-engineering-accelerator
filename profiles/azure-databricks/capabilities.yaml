@@ -1,0 +1,80 @@
+schema_version: 1
+profile: azure-databricks
+capabilities:
+  object_storage:
+    state: reference
+    implementation: ADLS Gen2 Terraform, managed and landing containers
+  batch_ingestion:
+    state: reference
+    implementation: CSV to managed Delta Bronze tables via UC Volume
+  streaming_ingestion:
+    state: not_supported
+    implementation: Not implemented
+  cdc:
+    state: not_supported
+    implementation: Not implemented
+  distributed_processing:
+    state: reference
+    implementation: Spark batch tasks on approved UC-enabled compute
+  python:
+    state: reference
+    implementation: Installable reference wheel with Spark functions
+  sql:
+    state: reference
+    implementation: Common Spark SQL and managed Delta table queries
+  table_format:
+    state: reference
+    implementation: Delta managed tables
+  transactional_tables:
+    state: reference
+    implementation: Delta snapshot overwrite plus bounded local MERGE reference; cloud
+      incremental delivery not certified
+  catalog:
+    state: reference
+    implementation: UC Terraform credential, locations, catalog, schemas and volume
+  lineage:
+    state: planned
+    implementation: UC can capture supported operations; no lineage evidence yet
+  orchestration:
+    state: reference
+    implementation: Lakeflow Jobs Bronze -> Silver -> Gold DAG
+  quarantine:
+    state: reference
+    implementation: Order row-level rejection logic and table
+  reconciliation:
+    state: reference
+    implementation: Independent physical Delta table acceptance checks
+  identity:
+    state: reference
+    implementation: Managed identity access connector and explicit UC grants
+  observability:
+    state: starter
+    implementation: Task logs and run history; no monitoring or alerts provisioned
+  infrastructure_as_code:
+    state: reference
+    implementation: Separate AzureRM and Databricks workspace Terraform roots
+  application_deployment:
+    state: reference
+    implementation: Declarative Automation Bundle with wheel; human-run only
+  incremental_batch:
+    state: reference
+    implementation: Ordered bounded local microbatch; cloud checkpoint integration
+      pending
+  scd_type_1:
+    state: reference
+    implementation: Bounded local SCD1 projection
+  scd_type_2:
+    state: reference
+    implementation: Bounded local SCD2 half-open interval history
+  keyed_upsert:
+    state: reference
+    implementation: Bounded local keyed upsert
+  multi_pipeline:
+    state: reference
+    implementation: Metadata DAG and atomic local SQLite execution
+  delta_merge:
+    state: reference
+    implementation: Delta MERGE projection writer; target runtime validation pending
+  historical_join:
+    state: reference
+    implementation: Bounded local fact-to-SCD2 as-of join; cloud adaptation not certified

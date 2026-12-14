@@ -1,0 +1,7 @@
+implemented:
+  - missing_customer_id
+  - invalid_timestamp
+  - invalid_country
+  - invalid_email
+  - duplicate
+not_implemented: [freshness_monitoring, ISO_country_lookup, schema_evolution]

@@ -1,0 +1,2 @@
+# Runbook
+If workflow fails, inspect CloudWatch Glue logs without exposing records. Check IAM, KMS, object version, CSV header and schema. Stop concurrent producers/consumers; diagnose and rerun full snapshot after approval. No atomic publication is provided; recover previous object versions if needed, following approved recovery process. Quarantine is confidential. Do not delete versions without retention approval.

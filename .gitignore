@@ -1,0 +1,56 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+**/.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+backend.hcl
+build/
+dist/
+data/local/
+logs/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# v0.2: local client evidence and derived workpack (explicitly approve sanitized versioning)
+/docs/discovery/inputs/*
+!/docs/discovery/inputs/README.md
+/docs/project/*
+!/docs/project/README.md
+!/docs/project/CLAUDE.md
+/.accelerator-upgrade-backups/
+
+# v0.3 local notebook execution and generated evidence
+.ipynb_checkpoints/
+/notebooks/local/
+
+# RC4 private client notes and assessments
+/docs/discovery/meetings/
+/docs/discovery/assessments/
+
+# RC6 knowledge: only the generic README is shareable by default
+/knowledge/*
+!/knowledge/README.md
+
+# RC8: local transaction/review receipts and maintenance drafts
+/.dea/transaction.json
+/.dea/maintenance.json
+/.dea/reviews/
+/maintenance/
+/extensions/
+
+# RC9 instance: no client project or local native extension in the official product Git history.
+/.dea/instance*.json
+/.claude/agents/local-*.md
+/.claude/skills/local-*/
+# The release is distributed as a ZIP; root Git is not needed for delivery.

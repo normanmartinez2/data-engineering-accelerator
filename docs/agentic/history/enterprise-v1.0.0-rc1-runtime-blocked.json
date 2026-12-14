@@ -1,0 +1,27 @@
+{
+  "assistant_execution_verified": false,
+  "cloud_certified": false,
+  "enterprise_release_authorized": false,
+  "error": "Release report does not represent a completed tier",
+  "local_parity_passed": false,
+  "profiles": {
+    "aws-glue": {
+      "error": "Certification requires Python 3.11",
+      "status": "failed"
+    },
+    "azure-databricks": {
+      "error": "Certification requires Python 3.11",
+      "status": "failed"
+    },
+    "azure-fabric": {
+      "error": "Certification requires Python 3.11",
+      "status": "failed"
+    },
+    "azure-native": {
+      "error": "Certification requires Python 3.11",
+      "status": "failed"
+    }
+  },
+  "tier": "runtime",
+  "version": "1.0.0-rc1"
+}

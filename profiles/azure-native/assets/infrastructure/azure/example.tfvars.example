@@ -1,0 +1,16 @@
+# Illustrative placeholders only; supply real approved values, no secrets.
+subscription_id = "REPLACE"
+location = "westeurope"
+project = "retail"
+unique_suffix = "a123"
+environment = "dev"
+operator_subnet_id = "REPLACE"
+private_dns_zone_ids = {
+  dfs = "REPLACE-with-privatelink.dfs.core.windows.net-zone-id"
+  blob = "REPLACE-with-privatelink.blob.core.windows.net-zone-id"
+  dev = "REPLACE-with-privatelink.dev.azuresynapse.net-zone-id"
+}
+admin_group_name = "REPLACE"
+admin_group_object_id = "REPLACE"
+landing_operator_object_id = "REPLACE"
+qa_group_object_id = "REPLACE"
